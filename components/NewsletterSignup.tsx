@@ -1,0 +1,63 @@
+"use client";
+
+import { useState } from "react";
+import { motion } from "framer-motion";
+
+export default function NewsletterSignup() {
+  const [email, setEmail] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (email.trim()) {
+      // TODO: Integrate with backend (e.g. Formspree) for email collection
+      setSubmitted(true);
+    }
+  };
+
+  return (
+    <motion.section
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      className="rounded-xl border border-gold/30 bg-charcoal-light p-8 shadow-xl md:p-10"
+    >
+      <div className="mx-auto max-w-xl text-center">
+        <h2 className="font-serif text-2xl text-cream md:text-3xl">
+          Be the first to know when we open
+        </h2>
+        <p className="mt-3 text-cream/80">
+          Join our mailing list for exclusive updates and opening announcements.
+        </p>
+
+        {submitted ? (
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="mt-6 rounded-lg bg-gold/20 py-4 font-medium text-gold-light"
+          >
+            Thank you! We&apos;ll be in touch soon.
+          </motion.p>
+        ) : (
+          <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Enter your email"
+              required
+              className="flex-1 rounded-lg border border-cream/20 bg-charcoal px-4 py-3 text-cream placeholder:text-cream/50 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+            />
+            <button
+              type="submit"
+              className="rounded-lg bg-gold px-6 py-3 font-medium text-charcoal transition-colors hover:bg-gold-light focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-charcoal-light"
+            >
+              Subscribe
+            </button>
+          </form>
+        )}
+      </div>
+    </motion.section>
+  );
+}
