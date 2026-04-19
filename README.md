@@ -2,6 +2,8 @@
 
 The official website for Cinnamon Grill and Bar — an Indian fusion restaurant and bar at 275 Route 10 East, Suite 230, Succasunna, NJ. Opening Spring 2026.
 
+Hours: Open Daily 11:30 AM – 12:00 AM.
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
