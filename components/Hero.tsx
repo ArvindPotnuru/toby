@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
 
 const containerVariants = {
@@ -38,9 +37,9 @@ export default function Hero() {
         >
           <motion.span
             variants={itemVariants}
-            className="inline-flex rounded-full border border-gold/60 px-5 py-1.5 text-sm font-medium text-gold-light tracking-wider uppercase"
+            className="inline-flex rounded-full border border-gold/60 px-5 py-1.5 text-sm font-medium text-gold-light tracking-[0.3em] uppercase"
           >
-            Opening Spring 2026
+            Coming Soon
           </motion.span>
 
           <motion.h1
@@ -57,14 +56,12 @@ export default function Hero() {
             Indian Fusion &bull; Grill & Bar &bull; Succasunna, NJ
           </motion.p>
 
-          <motion.div variants={itemVariants} className="pt-4">
-            <Link
-              href="/menu"
-              className="inline-block rounded-md bg-gold px-8 py-3 font-medium text-charcoal transition-colors hover:bg-gold-light focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-charcoal"
-            >
-              View Our Menu
-            </Link>
-          </motion.div>
+          <motion.p
+            variants={itemVariants}
+            className="font-serif italic text-base md:text-lg text-gold-light/90 pt-2"
+          >
+            Opening Spring 2026
+          </motion.p>
         </motion.div>
       </div>
 

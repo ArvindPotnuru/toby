@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { siteConfig } from "@/lib/seo-config";
 
 const values = [
   {
@@ -150,7 +151,7 @@ export default function AboutPage() {
           </h2>
           <p className="text-cream/80 text-lg leading-relaxed">
             Our team is hard at work preparing an extraordinary dining
-            experience at 275 Route 10 East, Succasunna, NJ. From crafting the
+            experience at {siteConfig.address.full}. From crafting the
             perfect ambiance to perfecting every recipe on our menu, every detail
             is being designed with you in mind. Stay tuned — something special is
             coming.

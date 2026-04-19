@@ -1,13 +1,4 @@
-import Link from "next/link";
 import { siteConfig } from "@/lib/seo-config";
-
-const footerLinks = [
-  { href: "/", label: "Home" },
-  { href: "/menu", label: "Menu" },
-  { href: "/about", label: "About" },
-  { href: "/events", label: "Events" },
-  { href: "/contact", label: "Contact" },
-];
 
 function InstagramIcon() {
   return (
@@ -72,8 +63,8 @@ export default function Footer() {
   return (
     <footer className="bg-charcoal-light border-t-2 border-gold/30">
       <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-12">
-          <div className="lg:col-span-2">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-12">
+          <div>
             <h2 className="font-serif text-2xl text-cream mb-4">
               {siteConfig.name}
             </h2>
@@ -83,25 +74,9 @@ export default function Footer() {
             <p className="text-cream/80 text-sm mt-2">{siteConfig.hours}</p>
           </div>
 
-          <div>
-            <h3 className="font-serif text-lg text-cream mb-4">Quick Links</h3>
-            <ul className="space-y-2">
-              {footerLinks.map(({ href, label }) => (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    className="text-cream/80 hover:text-gold-light text-sm transition-colors"
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
+          <div className="md:text-right">
             <h3 className="font-serif text-lg text-cream mb-4">Follow Us</h3>
-            <div className="flex gap-4">
+            <div className="flex gap-4 md:justify-end">
               <a
                 href="#"
                 aria-label="Instagram"
@@ -131,10 +106,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-cream/10">
-          <p className="text-cream/60 text-sm text-center">
-            We accept: Mastercard, Visa & American Express
-          </p>
-          <p className="text-cream/50 text-sm text-center mt-2">
+          <p className="text-cream/50 text-sm text-center">
             © 2026 {siteConfig.name}. All rights reserved.
           </p>
         </div>

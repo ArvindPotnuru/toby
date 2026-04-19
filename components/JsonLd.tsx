@@ -28,7 +28,7 @@ export default function JsonLd() {
         "Sunday",
       ],
       opens: "11:30",
-      closes: "01:00",
+      closes: "00:00",
     },
     priceRange: "$$",
     paymentAccepted: "Mastercard, Visa, American Express",
