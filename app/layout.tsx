@@ -25,6 +25,9 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   metadataBase: new URL(siteConfig.url),
+  verification: {
+    google: "zDbdPLmgith85CUwdUFHAPzRJDTx5W8osRGZ2l0fQao",
+  },
   ...(SITE_LIVE
     ? {}
     : { robots: { index: false, follow: false } }),
