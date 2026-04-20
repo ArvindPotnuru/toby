@@ -3,15 +3,60 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 
+const FORM_ENDPOINT =
+  "https://formsubmit.co/ajax/cinnamongrillandbar@gmail.com";
+
+type Status = "idle" | "loading" | "success" | "error";
+
 export default function NewsletterSignup() {
   const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
+  const [status, setStatus] = useState<Status>("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (email.trim()) {
-      // TODO: Integrate with backend (e.g. Formspree) for email collection
-      setSubmitted(true);
+
+    if (honeypot) return;
+    if (!email.trim()) return;
+
+    setStatus("loading");
+    setErrorMessage("");
+
+    try {
+      const response = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          email: email.trim(),
+          _subject: "New newsletter signup — Cinnamon Grill and Bar",
+          _template: "table",
+          _captcha: "false",
+          source: "cinnamongrillandbar.com newsletter signup",
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok || data.success === "false") {
+        throw new Error(
+          data.message ||
+            "We couldn't sign you up just now. Please try again in a moment."
+        );
+      }
+
+      setStatus("success");
+      setEmail("");
+    } catch (err) {
+      const message =
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again.";
+      setErrorMessage(message);
+      setStatus("error");
     }
   };
 
@@ -31,7 +76,7 @@ export default function NewsletterSignup() {
           Join our mailing list for exclusive updates and opening announcements.
         </p>
 
-        {submitted ? (
+        {status === "success" ? (
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -40,22 +85,51 @@ export default function NewsletterSignup() {
             Thank you! We&apos;ll be in touch soon.
           </motion.p>
         ) : (
-          <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <form
+            onSubmit={handleSubmit}
+            className="mt-6 flex flex-col gap-3 sm:flex-row"
+            noValidate
+          >
+            <input
+              type="text"
+              name="_honey"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              className="hidden"
+              aria-hidden="true"
+            />
+
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
               required
-              className="flex-1 rounded-lg border border-cream/20 bg-charcoal px-4 py-3 text-cream placeholder:text-cream/50 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+              disabled={status === "loading"}
+              aria-label="Email address"
+              className="flex-1 rounded-lg border border-cream/20 bg-charcoal px-4 py-3 text-cream placeholder:text-cream/50 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold disabled:opacity-60"
             />
             <button
               type="submit"
-              className="rounded-lg bg-gold px-6 py-3 font-medium text-charcoal transition-colors hover:bg-gold-light focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-charcoal-light"
+              disabled={status === "loading"}
+              className="rounded-lg bg-gold px-6 py-3 font-medium text-charcoal transition-colors hover:bg-gold-light focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-charcoal-light disabled:cursor-not-allowed disabled:opacity-70"
             >
-              Subscribe
+              {status === "loading" ? "Subscribing…" : "Subscribe"}
             </button>
           </form>
+        )}
+
+        {status === "error" && (
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            role="alert"
+            className="mt-4 text-sm text-red-300"
+          >
+            {errorMessage}
+          </motion.p>
         )}
       </div>
     </motion.section>
