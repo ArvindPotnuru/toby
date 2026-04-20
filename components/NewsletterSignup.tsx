@@ -4,7 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 
 const FORM_ENDPOINT =
-  "https://formsubmit.co/ajax/cinnamongrillandbar@gmail.com";
+  "https://formsubmit.co/ajax/fde59f564c51d4489f349d64c77576c7";
 
 type Status = "idle" | "loading" | "success" | "error";
 
