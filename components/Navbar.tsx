@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
+import { siteConfig } from "@/lib/seo-config";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -25,7 +26,7 @@ export default function Navbar() {
         href="/"
         className="font-serif text-xl md:text-2xl text-cream hover:text-gold-light transition-colors"
       >
-        Cinnamon Grill and Bar
+        {siteConfig.name}
       </Link>
     </nav>
   );

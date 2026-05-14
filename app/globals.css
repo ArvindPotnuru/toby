@@ -1,14 +1,15 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-burgundy: #8B0000;
-  --color-burgundy-dark: #6B0000;
-  --color-gold: #DAA520;
-  --color-gold-light: #E8C547;
-  --color-cream: #FFF8DC;
-  --color-charcoal: #1a1a1a;
-  --color-charcoal-light: #2a2a2a;
-  --color-warm-brown: #5C3317;
+  /* Terracotta & brass on warm espresso — Italian-American trattoria mood */
+  --color-burgundy: #c44d3a;
+  --color-burgundy-dark: #9a3b2d;
+  --color-gold: #c9a227;
+  --color-gold-light: #dcc456;
+  --color-cream: #f7f0e6;
+  --color-charcoal: #1c1815;
+  --color-charcoal-light: #2d2823;
+  --color-warm-brown: #5c4a3a;
   --font-serif: "Playfair Display", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
 }

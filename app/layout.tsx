@@ -20,7 +20,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name} | Indian Fusion Restaurant & Bar | Succasunna, NJ`,
+    default: `${siteConfig.name} | ${siteConfig.cuisine} | Succasunna, NJ`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,

@@ -65,8 +65,8 @@ export default function MenuPage() {
           Our Menu
         </h1>
         <p className="text-cream/70 max-w-xl mx-auto">
-          Indian fusion cuisine crafted with authentic spices and modern
-          techniques. Every dish tells a story.
+          Italian-American fusion — scratch sauces, house pasta, and grill
+          signatures alongside classics done right. Every dish tells a story.
         </p>
       </motion.div>
 
@@ -130,9 +130,10 @@ export default function MenuPage() {
           className="mt-16 rounded-xl border border-gold/30 bg-charcoal-light p-6 md:p-8 text-center"
         >
           <p className="text-cream/80 leading-relaxed">
-            All items can be cooked mild, medium or spicy. All entrees are served
-            with basmati rice. Please inform your server about any dietary
-            restrictions or allergies.
+            Modifications and substitutions may be accommodated when possible.
+            Consuming raw or undercooked meats, seafood, shellfish, or eggs may
+            increase risk of foodborne illness. Please inform your server of any
+            allergies.
           </p>
         </motion.div>
       </div>

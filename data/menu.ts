@@ -19,793 +19,390 @@ export type MenuSection = {
 
 export const menuSections: MenuSection[] = [
   {
-    id: "soup",
-    title: "Soup",
-    items: [
-      {
-        name: "Tomato Soup",
-        price: 8.0,
-        description:
-          "A refreshing tomato soup subtly flavored with fresh herbs & spices",
-      },
-    ],
-  },
-  {
-    id: "appetizers",
-    title: "Appetizers",
+    id: "zuppe-insalate",
+    title: "Zuppe & Insalate",
     subsections: [
       {
-        title: "Vegetarian",
+        title: "Soups",
         items: [
           {
-            name: "Crispy Samosa",
-            price: 7.0,
-            description:
-              "Crispy hand stuffed dumplings filled with potatoes, peas and cashews",
-          },
-          {
-            name: "Palak Tikki",
-            price: 7.0,
-            description:
-              "Delicate spinach and potato patties seasoned with aromatic spices, served golden crisp",
-          },
-          {
-            name: "Crispy Fried Eggplant, Potato & Cauliflower",
-            price: 7.0,
-            description:
-              "A savory medley of vegetables lightly spiced and deep fried to perfection",
-          },
-          {
-            name: "Samosa Chaat",
-            price: 10.0,
-            description:
-              "Crushed samosas topped with chickpeas, yogurt, chutneys and aromatic spices",
-          },
-          {
-            name: "Papdi Chaat",
+            name: "Italian Wedding Soup",
             price: 9.0,
             description:
-              "A light, refreshing mixture of crisps, potatoes & chickpeas in a tamarind sauce",
+              "Mini meatballs, escarole, acini di pepe, and parmesan broth",
           },
           {
-            name: "Grilled Paneer",
-            price: 11.0,
-            description:
-              "An exotic Indian flavored homemade cottage cheese kabob grilled in the clay oven",
-          },
-          {
-            name: "Achari Masala Mushroom",
-            price: 10.0,
-            description:
-              "Mushrooms marinated in spicy pickling seasonings & roasted in the clay oven",
-          },
-        ],
-      },
-      {
-        title: "Non-Vegetarian",
-        items: [
-          {
-            name: "Spiced Fish Cake",
-            price: 11.0,
-            description:
-              "Tender flaked fish blended with aromatic spices, gently pan-fried until golden",
-          },
-          {
-            name: "Chicken Pakoda",
-            price: 9.0,
-            description:
-              "Delicately deep-fried chicken breast with mild spices served with a special house sauce",
-          },
-          {
-            name: "Crab Masala",
-            price: 11.0,
-            description:
-              "Tender, fresh flaked crab meat gently cooked with onions, tomato & coriander leaves",
-          },
-          {
-            name: "Machli Ke Tikke",
-            price: 12.0,
-            description:
-              "Cubes of fish fillet marinated in yogurt & spices with a subtle flavor of ajwan & cinnamon (3 pc)",
-          },
-          {
-            name: "Tandoori Prawns",
-            price: 12.0,
-            description:
-              "King prawns marinated in yogurt, ginger & mace, cooked in the clay oven (4 pc)",
-          },
-          {
-            name: "Atish Kebabs",
-            price: 11.0,
-            description:
-              "Skewered rolls of tender, spiced ground lamb, cooked in the clay oven",
-          },
-          {
-            name: "Haryali Murgh",
-            price: 10.0,
-            description:
-              "Boneless pieces of chicken marinated in mint & coriander, cooked in the tandoor",
-          },
-          {
-            name: "Stuffed Eggplant with Lamb",
-            price: 14.0,
-            description:
-              "Baby eggplant stuffed with spiced ground lamb, slow cooked to perfection",
-          },
-          {
-            name: "Murgh Malai Kebabs",
-            price: 11.0,
-            description:
-              "Boneless chicken breast marinated in ginger & garlic, flavored with cardamom & cinnamon",
-          },
-          {
-            name: "Cocktail Seekh Kebab",
-            price: 12.0,
-            description:
-              "Skewered rolls of tender, spiced ground meat cooked in the clay oven",
-          },
-          {
-            name: "Chicken Wings",
+            name: "Tomato Basil",
             price: 8.0,
             description:
-              "Tender chicken wings marinated in Indian spices and roasted until crispy",
+              "San Marzano tomatoes, fresh basil, crostini, and olive oil",
           },
+        ],
+      },
+      {
+        title: "Salads",
+        items: [
           {
-            name: "Fried Shrimp Basket",
+            name: "House Chopped",
             price: 14.0,
             description:
-              "Jumbo shrimp lightly battered and fried to golden perfection with house dipping sauce",
+              "Iceberg, salami, provolone, pepperoncini, chickpeas, Italian vinaigrette",
+          },
+          {
+            name: "Classic Caesar",
+            price: 13.0,
+            description:
+              "Romaine, shaved parmesan, garlic croutons, house Caesar dressing",
+          },
+          {
+            name: "Caprese",
+            price: 15.0,
+            description:
+              "Fresh mozzarella, heirloom tomato, basil, balsamic glaze, EVOO",
+          },
+          {
+            name: "Arugula & Prosciutto",
+            price: 16.0,
+            description:
+              "Baby arugula, thin-sliced prosciutto, lemon vinaigrette, pecorino",
           },
         ],
       },
     ],
   },
   {
-    id: "chicken",
-    title: "Murgh (Chicken) Entrees",
+    id: "antipasti",
+    title: "Antipasti",
     items: [
       {
-        name: "Chicken Makhani",
-        price: 20.0,
+        name: "Whipped Ricotta Crostini",
+        price: 14.0,
         description:
-          "Tender morsels of chicken roasted in the clay oven and tossed in a rich creamy spiced tomato sauce",
+          "Honey, cracked pepper, toasted focaccia, fresh herbs",
       },
       {
-        name: "Chicken Tikka Masala",
-        price: 20.0,
+        name: "Fried Mozzarella Sticks",
+        price: 13.0,
         description:
-          "The most popular Indian dish, cooked in a mildly spiced tomato onion gravy with peppers and cilantro",
+          "Beer-battered mozzarella, marinara, grated parmesan",
       },
       {
-        name: "Methhi Masala Murgh",
-        price: 18.0,
+        name: "Italian Meatballs",
+        price: 15.0,
         description:
-          "Boneless chicken cooked with fenugreek leaves and aromatic spices",
+          "Nonna-style beef & pork meatballs, Sunday gravy, whipped ricotta",
       },
       {
-        name: "Murgh Korma",
-        price: 20.0,
-        description:
-          "Tender chicken in a silky creamy sauce flavored with cardamom, dried fruits and nuts",
-      },
-      {
-        name: "Murgh Tariwala",
-        price: 18.0,
-        description:
-          "A tangy chicken curry cooked in a light sauce with freshly ground spices",
-      },
-      {
-        name: "Saagwala Chicken",
-        price: 18.0,
-        description:
-          "Boneless pieces of chicken sauteed with sweet spinach and enhanced with aromatic spices",
-      },
-      {
-        name: "Murgh Kadai",
-        price: 18.0,
-        description:
-          "Chicken sauteed in an Indian wok with hot green peppers and blend of spices",
-      },
-      {
-        name: "Chicken Vindaloo",
-        price: 18.0,
-        description:
-          "Famously hot spiced pieces of tender chicken cooked with potatoes in a tangy sauce",
-      },
-      {
-        name: "Rajasthani Murgh Masala",
-        price: 20.0,
-        description:
-          "A specialty from our Chef's hometown — boneless chicken cooked in a fiery sauce with peanuts and cilantro",
-      },
-    ],
-  },
-  {
-    id: "seafood",
-    title: "Seafood Specialties",
-    items: [
-      {
-        name: "Rajasthani Fish Curry",
-        price: 20.0,
-        description:
-          "Fish fillet marinated in a coconut pepper sauce, simmered over slow fire, garnished with fried green chilies",
-      },
-      {
-        name: "Fish Jalpari",
-        price: 20.0,
-        description:
-          "Fish fillet marinated in a coconut pepper sauce, simmered over slow fire, garnished with cilantro",
-      },
-      {
-        name: "Shrimp Bhuna Masala",
-        price: 20.0,
-        description:
-          "Shrimp tossed in an Indian wok with freshly ground spices and herbs",
-      },
-      {
-        name: "Shrimp Korma",
-        price: 21.0,
-        description:
-          "Shrimp cooked in the Chef's special creamy korma sauce with fresh cilantro leaves",
-      },
-      {
-        name: "Goan Fish Curry",
-        price: 21.0,
-        description:
-          "Fish cooked in a tangy coconut and tamarind sauce, a coastal specialty",
-      },
-      {
-        name: "Shrimp Vindaloo",
-        price: 20.0,
-        description:
-          "Jumbo shrimp cooked in a fiery sauce with potatoes and garnished with ginger and cilantro",
-      },
-    ],
-  },
-  {
-    id: "lamb-goat",
-    title: "Lamb & Goat Entrees",
-    items: [
-      {
-        name: "Nawabi Lamb R. Josh",
+        name: "Charred Octopus",
         price: 22.0,
         description:
-          "A classic Kashmiri lamb curry cooked with aromatic spices in a rich, flavorful sauce",
+          "Fingerling potatoes, olives, cherry peppers, lemon conserva",
       },
       {
-        name: "Lamb Masala",
-        price: 22.0,
-        description:
-          "Tender chunks of lamb cooked in a special masala sauce with onions, tomatoes and spices",
-      },
-      {
-        name: "Lamb Vindaloo",
-        price: 22.0,
-        description:
-          "The fiery hot dish from Goa made with succulent lamb in a tangy sauce",
-      },
-      {
-        name: "Saagwala Lamb",
-        price: 22.0,
-        description:
-          "Tender pieces of lamb sauteed with fresh spinach — a Northern Indian specialty",
-      },
-      {
-        name: "Lamb Kadai",
-        price: 22.0,
-        description:
-          "Succulent chunks of lamb tossed in an Indian wok with bell peppers, red chilies and ginger",
-      },
-      {
-        name: "Shahi Lamb Korma",
-        price: 23.0,
-        description:
-          "Tender chunks of lamb cooked in a special silky korma sauce, garnished with dried fruits and nuts",
-      },
-      {
-        name: "Lal Mass (Goat)",
-        price: 23.0,
-        description:
-          "Specialty of Rajasthan — goat cooked in a special tangy sauce garnished with ginger and cilantro",
-      },
-      {
-        name: "Goat Masaledar",
-        price: 22.0,
-        description:
-          "Fresh cut goat with bone cooked over a slow fire with ginger, peppers, garnished with cilantro",
-      },
-      {
-        name: "Chutpata Goat",
-        price: 22.0,
-        description:
-          "Tender goat with bone cooked in a pickling sauce reduction, garnished with cilantro and fried green chilies",
-      },
-      {
-        name: "Goat Tariwala",
-        price: 22.0,
-        description:
-          "Goat with bone cooked in a light curry sauce with freshly ground spices and cilantro",
-      },
-      {
-        name: "Keema Matar Masala",
-        price: 23.0,
-        description:
-          "Spiced ground meat cooked with tender green peas in a savory curry sauce",
-      },
-    ],
-  },
-  {
-    id: "vegetarian",
-    title: "Vegetarian Entrees",
-    items: [
-      {
-        name: "Navratan Korma",
+        name: "Eggplant Rollatini",
         price: 16.0,
         description:
-          "Mixed vegetables cooked to tenderness in a creamy sauce with dried nuts and sliced almonds",
+          "Thin-sliced eggplant, ricotta, mozzarella, marinara bake",
       },
       {
-        name: "Palak Paneer",
-        price: 16.0,
+        name: "Grilled Artichokes",
+        price: 14.0,
         description:
-          "Homemade cottage cheese cooked with sweet tender spinach, garnished with ginger and cilantro",
+          "Herb-lemon butter, pecorino Romano",
       },
       {
-        name: "Mixed Vegetable Curry",
-        price: 15.0,
-        description:
-          "Fresh seasonal vegetables cooked with onions, tomatoes, bell peppers and freshly ground spices",
-      },
-      {
-        name: "Masala Chana",
-        price: 15.0,
-        description:
-          "Chickpeas cooked with onions, garlic, ginger and spices, garnished with fresh cilantro",
-      },
-      {
-        name: "Gobi Ki Subzi",
-        price: 15.0,
-        description:
-          "Diced sweet cauliflower gently cooked with onions, tomatoes and freshly ground spices",
-      },
-      {
-        name: "Dum Bhindi",
-        price: 16.0,
-        description:
-          "Fresh crispy okra slow-cooked with onions and spices, sprinkled with fresh cilantro",
-      },
-      {
-        name: "Paneer Butter Masala",
-        price: 18.0,
-        description:
-          "Tender cubes of homemade cottage cheese cooked in a rich creamy tomato sauce",
-      },
-      {
-        name: "Kadai Paneer",
-        price: 18.0,
-        description:
-          "A semi-dry and colorful dish of homemade cottage cheese cooked in an Indian wok with green bell peppers",
-      },
-      {
-        name: "Chutpata Bharta",
-        price: 16.0,
-        description:
-          "Butter baked and ground eggplant lightly sauteed with onion, tomatoes and aromatic spices",
-      },
-      {
-        name: "Malai Kofta",
-        price: 18.0,
-        description:
-          "Sweet and tender vegetable cottage cheese balls cooked in a mild tomato and onion sauce",
-      },
-      {
-        name: "Saag Sarson Ka",
-        price: 16.0,
-        description:
-          "Mustard greens cooked Punjabi style and garnished with ginger and cilantro",
-      },
-      {
-        name: "Dal Tarka",
-        price: 16.0,
-        description:
-          "A colorful melange of lentils cooked with cumin seeds, garlic and fresh chopped cilantro leaves",
-      },
-      {
-        name: "Dal Makhani",
-        price: 16.0,
-        description:
-          "Soft black lentils harmoniously combined with tomatoes, ginger, garlic and simmered overnight, flavored with butter",
-      },
-      {
-        name: "Mughlai Paneer Korma",
-        price: 18.0,
-        description:
-          "Homemade cottage cheese in a silky creamy sauce flavored with cardamom, dried fruits and nuts",
-      },
-      {
-        name: "Aloo Tariwalla",
-        price: 15.0,
-        description:
-          "Savory potatoes cooked in a light curry sauce with cumin seeds, onion, tomatoes and ginger",
-      },
-    ],
-  },
-  {
-    id: "vegan",
-    title: "Vegan Dishes",
-    items: [
-      {
-        name: "Subzi A Tarkari",
-        price: 15.0,
-        description:
-          "Fresh seasonal vegetables cooked in a light, aromatic curry with traditional spices",
-      },
-      {
-        name: "Punjabi Choley",
-        price: 15.0,
-        description:
-          "Chickpeas cooked Punjabi style with onions, tomatoes and traditional spices",
-      },
-      {
-        name: "Gobi Ki Subzi",
-        price: 15.0,
-        description:
-          "Diced sweet cauliflower gently cooked with onions, tomatoes and freshly ground spices",
-      },
-      {
-        name: "Chutpata Bharta",
-        price: 16.0,
-        description:
-          "Butter baked and ground eggplant lightly sauteed with onion, tomatoes and aromatic spices",
-      },
-      {
-        name: "Grilled Vegetables",
-        price: 18.0,
-        description:
-          "Our special tandoori of hand selected vegetables served hot on a bed of greens",
-      },
-      {
-        name: "Tarka Dal",
-        price: 15.0,
-        description:
-          "Lentils tempered with cumin seeds, garlic, and fresh chopped cilantro leaves",
-      },
-      {
-        name: "Aloo Zeera Masala",
-        price: 15.0,
-        description:
-          "Savory potatoes with cumin seeds, onion, tomatoes and ginger, garnished with cilantro",
-      },
-      {
-        name: "Tari Wala Aloo",
-        price: 15.0,
-        description:
-          "Potatoes cooked in a light curry sauce with cumin, tomatoes and aromatic spices",
-      },
-      {
-        name: "Achari Bhindi",
-        price: 16.0,
-        description:
-          "Fresh okra cooked in pickle seasoning with tangy spices and garnished with cilantro",
-      },
-    ],
-  },
-  {
-    id: "tandoori",
-    title: "Tandoori Specialties",
-    note: "All tandoori entrees served with aromatic basmati rice",
-    items: [
-      {
-        name: "Chicken Tandoori",
-        price: 18.0,
-        description:
-          "Half chicken marinated with yogurt and spices, roasted until tender in the clay oven",
-      },
-      {
-        name: "Grilled Salmon Tandoori",
-        price: 24.0,
-        description:
-          "Sweet fillet of salmon spiced and flavored with special sauces, cooked in the tandoor",
-      },
-      {
-        name: "Malai Kebabs",
-        price: 18.0,
-        description:
-          "A larger portion of our tender boneless chicken breast marinated in ginger, garlic, cinnamon and cardamom",
-      },
-      {
-        name: "Grilled Chicken Tikka",
+        name: "Tony's Hot Cherry Peppers & Sausage",
         price: 17.0,
         description:
-          "Boneless morsels of chicken marinated in yogurt and spices, roasted in the clay oven",
+          "Sweet & hot peppers, fennel sausage, white wine, grilled bread",
       },
+    ],
+  },
+  {
+    id: "pasta",
+    title: "House Pasta",
+    note: "Substitute gluten-free pasta +4",
+    items: [
       {
-        name: "Adraki Lamb Chops",
-        price: 30.0,
+        name: "Spaghetti & Meatballs",
+        price: 22.0,
         description:
-          "Tender lamb chops marinated in fresh ginger & garlic, cooked in the tandoor",
+          "Slow-simmered marinara, parmesan, basil",
       },
       {
-        name: "Raan A Nawab",
+        name: "Rigatoni alla Vodka",
+        price: 24.0,
+        description:
+          "Pink cream sauce, pancetta, basil, pecorino",
+      },
+      {
+        name: "Fettuccine Alfredo",
+        price: 21.0,
+        description:
+          "Parmesan cream, cracked pepper (add grilled chicken +8)",
+      },
+      {
+        name: "Linguine alle Vongole",
+        price: 26.0,
+        description:
+          "Little neck clams, white wine, garlic, parsley, lemon",
+      },
+      {
+        name: "Lasagna Bolognese",
+        price: 24.0,
+        description:
+          "Layers of pasta, ricotta, mozzarella, meat ragù, béchamel",
+      },
+      {
+        name: "Penne Arrabbiata",
+        price: 19.0,
+        description:
+          "Spicy tomato, garlic, chili, parsley (add shrimp +10)",
+      },
+      {
+        name: "Lobster Fra Diavolo",
+        price: 38.0,
+        description:
+          "Spicy marinara, lobster tail, linguine, herbs",
+      },
+    ],
+  },
+  {
+    id: "forno-griglia",
+    title: "Wood Oven & Grill",
+    note: "Served with rosemary potatoes or seasonal vegetables",
+    items: [
+      {
+        name: "Brick Chicken",
+        price: 28.0,
+        description:
+          "Half bird, herb marinade, crispy skin, lemon",
+      },
+      {
+        name: "Bone-In Pork Chop",
         price: 32.0,
         description:
-          "Leg of lamb delicately marinated in rum, cinnamon & aromatic spices, slow roasted",
+          "Cherry pepper agrodolce, charred lemon",
       },
       {
-        name: "Jafrani Prawns Tandoori",
-        price: 24.0,
+        name: "Dry-Aged NY Strip",
+        price: 46.0,
         description:
-          "Jumbo prawns marinated in traditional style and cooked in the clay oven",
+          "16 oz, Tuscan herbs, garlic butter",
       },
       {
-        name: "Grilled Lamb Seekh",
-        price: 18.0,
+        name: "Filet Mignon",
+        price: 42.0,
         description:
-          "Skewered rolls of tender, spiced ground lamb, cooked in the clay oven",
+          "8 oz center cut, red wine reduction",
       },
       {
-        name: "Mixed Grill",
-        price: "35 / 50",
+        name: "Lamb Chops Scottadito",
+        price: 44.0,
         description:
-          "A grand selection of our finest tandoor-cooked meats and kebabs (Small / Large)",
+          "Rosemary, garlic, mint salsa verde",
+      },
+      {
+        name: "Salmon Oreganata",
+        price: 32.0,
+        description:
+          "Herb breadcrumbs, white wine, lemon butter",
+      },
+      {
+        name: "Mixed Grill for Two",
+        price: 85.0,
+        description:
+          "Steak, sausage, chicken, peppers — chef's selection",
       },
     ],
   },
   {
-    id: "rice",
-    title: "Rice",
+    id: "classics",
+    title: "Italian-American Classics",
+    note: "Served with spaghetti marinara or side Caesar upgrade +4",
     items: [
       {
-        name: "Basmati Rice",
-        price: 7.0,
+        name: "Chicken Parmesan",
+        price: 26.0,
         description:
-          "Naturally aromatic long grain rice, cooked with the chef's special touch",
+          "Breaded cutlet, mozzarella, sunday gravy",
       },
       {
-        name: "Lemon Rice",
-        price: 8.0,
+        name: "Eggplant Parmesan",
+        price: 23.0,
         description:
-          "Basmati rice sauteed with mustard seeds and flavored with turmeric and lemon",
+          "Layered eggplant, ricotta, mozzarella, marinara",
       },
       {
-        name: "Special Pulav Rice",
-        price: 10.0,
+        name: "Veal Marsala",
+        price: 32.0,
         description:
-          "Fragrant basmati rice sauteed with aromatic spices and herbs",
+          "Wild mushrooms, Marsala wine sauce",
       },
       {
-        name: "Kashmiri Pulav",
-        price: 10.0,
+        name: "Chicken Francese",
+        price: 25.0,
         description:
-          "Fragrant saffron flavored basmati rice cooked with sweet, dried fruits",
+          "Egg-battered cutlets, lemon white wine sauce",
       },
       {
-        name: "Vegetable Biryani",
-        price: 18.0,
+        name: "Shrimp Scampi",
+        price: 29.0,
         description:
-          "Basmati rice cooked with tender seasonal vegetables, served with cool raita",
+          "Garlic, butter, white wine, parsley over linguine",
       },
       {
-        name: "Chicken Biryani",
-        price: 20.0,
+        name: "Saltimbocca alla Romana",
+        price: 34.0,
         description:
-          "Aromatic basmati rice slow cooked with special spices and chicken, garnished with saffron and mint",
-      },
-      {
-        name: "Lamb Biryani",
-        price: 24.0,
-        description:
-          "Aromatic basmati rice slow cooked with tender lamb, special spices, served with raita",
-      },
-      {
-        name: "Mutton Biryani",
-        price: 24.0,
-        description:
-          "Aromatic basmati rice slow cooked with special spices and tender mutton, served with raita",
-      },
-      {
-        name: "Shrimp Biryani",
-        price: 20.0,
-        description:
-          "Aromatic basmati rice slow cooked with jumbo shrimp and special spices, served with raita",
-      },
-      {
-        name: "House Special Mix Biryani",
-        price: 24.0,
-        description:
-          "Our signature biryani with a mix of meats and special spices, served with raita",
+          "Veal, prosciutto, sage, Marsala brown butter",
       },
     ],
   },
   {
-    id: "breads",
-    title: "Breads",
+    id: "pizza",
+    title: "Pinsa Romana",
+    note: "Light, airy crust — 12\"",
     items: [
       {
-        name: "Naan",
-        price: 4.0,
-        description: "A crispy white flour bread baked in our tandoor",
-      },
-      {
-        name: "Garlic Naan",
-        price: 6.0,
+        name: "Margherita",
+        price: 18.0,
         description:
-          "Our crispy white flour bread baked in our tandoor and topped with garlic",
+          "San Marzano tomato, fresh mozzarella, basil",
       },
       {
-        name: "Chilli Garlic Naan",
-        price: 6.0,
-        description: "Our crispy naan topped with garlic and green chilies",
-      },
-      {
-        name: "Onion Kulcha",
-        price: 5.0,
-        description: "Soft onion stuffed flat bread from our tandoor",
-      },
-      {
-        name: "Tandoori Paratha",
-        price: 5.0,
+        name: "Pepperoni",
+        price: 20.0,
         description:
-          "Multilayered whole wheat bread baked in our tandoor",
+          "Cup-and-char pepperoni, mozzarella, oregano",
       },
       {
-        name: "Jalebi Paratha",
-        price: 5.0,
+        name: "Bianca Prosciutto",
+        price: 22.0,
         description:
-          "A multilayered white flour flat bread baked in our tandoor",
+          "Garlic cream, arugula, prosciutto, lemon",
       },
       {
-        name: "Puri",
-        price: 4.0,
-        description: "Deep-fried whole wheat puffed bread",
-      },
-      {
-        name: "Aloo Paratha",
-        price: 5.0,
+        name: "Spicy Soppressata",
+        price: 21.0,
         description:
-          "A rich potato stuffed flat bread baked in our tandoor",
+          "Hot honey, ricotta dollops, mozzarella",
       },
+    ],
+  },
+  {
+    id: "contorni",
+    title: "Contorni",
+    items: [
       {
-        name: "Kashmiri Naan",
-        price: 6.0,
+        name: "Garlic Broccoli Rabe",
+        price: 11.0,
         description:
-          "Sweet naan stuffed with dried fruits and nuts, baked in our tandoor",
+          "Olive oil, chili flakes",
       },
       {
-        name: "Keema Naan",
-        price: 6.0,
-        description:
-          "Naan stuffed with spiced ground meat, baked in our tandoor",
-      },
-      {
-        name: "Spicy Chicken Naan",
-        price: 6.0,
-        description:
-          "Naan stuffed with spiced chicken, baked in our tandoor",
-      },
-      {
-        name: "Bread Basket",
+        name: "Truffle Parmesan Fries",
         price: 12.0,
         description:
-          "A combination of house favorites — naan, kulcha and paratha",
-      },
-    ],
-  },
-  {
-    id: "sides",
-    title: "Sides & Accompaniments",
-    items: [
-      {
-        name: "Raita",
-        price: 5.0,
-        description:
-          "A cool yogurt sauce made with cucumber, roasted cumin, garnished with fresh cilantro",
+          "House aioli",
       },
       {
-        name: "Papadum",
-        price: 2.0,
-        description:
-          "Crispy baked Indian crackers in masala and plain flavors",
-      },
-      {
-        name: "Mint Chutney",
-        price: 2.0,
-        description: "Fresh mint and cilantro chutney",
-      },
-      {
-        name: "Achar",
-        price: 3.0,
-        description: "A spicy hot homemade pickle",
-      },
-      {
-        name: "Fresh Salad",
-        price: 8.0,
-        description:
-          "Garden fresh cucumber and green salad with house dressing",
-      },
-      {
-        name: "Tossed Salad",
-        price: 8.0,
-        description:
-          "Fresh mixed greens tossed with seasonal vegetables",
-      },
-      {
-        name: "Grilled Chicken Salad",
+        name: "Roasted Mushrooms",
         price: 10.0,
         description:
-          "Fresh greens topped with grilled tandoori chicken and house dressing",
+          "Herbs, garlic, lemon",
+      },
+      {
+        name: "Whipped Ricotta Bread Service",
+        price: 9.0,
+        description:
+          "Warm focaccia",
+      },
+      {
+        name: "Side Sunday Gravy",
+        price: 6.0,
       },
     ],
   },
   {
     id: "kids",
     title: "Kids Menu",
-    note: "All entrees include choice of a drink and an ice cream",
+    note: "Includes soft drink and scoop of gelato",
     items: [
-      { name: "French Fries", price: 7.99 },
-      { name: "Chicken Nuggets", price: 7.99 },
-      { name: "Cheese Sticks", price: 7.99 },
-      { name: "Cheese Pizza", price: 7.99 },
-      { name: "Mac & Cheese", price: 7.99 },
-      { name: "Fruit Salad", price: 7.99 },
+      { name: "Buttered Noodles", price: 8.99 },
+      { name: "Chicken Fingers & Fries", price: 8.99 },
+      { name: "Cheese Pizza", price: 8.99 },
+      { name: "Mac & Cheese", price: 8.99 },
+      { name: "Mozzarella Sticks", price: 8.99 },
     ],
   },
   {
     id: "beverages",
     title: "Beverages",
     items: [
-      { name: "Coffee", price: 3.0 },
-      { name: "Choice of Tea", price: 3.0 },
       {
-        name: "Lassi Choice",
-        price: 8.0,
-        description: "Sweet, salted, or mango",
+        name: "Espresso / Americano",
+        price: 4.0,
       },
       {
-        name: "Soda Choice",
-        price: 3.0,
+        name: "Cappuccino / Latte",
+        price: 5.5,
+      },
+      {
+        name: "Italian Sodas",
+        price: 4.5,
+        description: "Limonata, aranciata, chinotto",
+      },
+      {
+        name: "Coffee / Tea",
+        price: 3.5,
+      },
+      {
+        name: "Soda",
+        price: 3.5,
         description: "Coke, Diet Coke, Sprite, Ginger Ale",
       },
     ],
   },
   {
-    id: "desserts",
-    title: "Desserts",
+    id: "dolci",
+    title: "Dolci",
     items: [
-      { name: "Choice of Ice Cream", price: 6.0 },
       {
-        name: "Kheer",
-        price: 5.0,
+        name: "Tiramisu",
+        price: 10.0,
         description:
-          "A cold Indian style rice pudding flavored with cardamom",
+          "Espresso-soaked ladyfingers, mascarpone, cocoa",
       },
       {
-        name: "Gulab Jamun",
-        price: 6.0,
+        name: "Cannoli",
+        price: 9.0,
         description:
-          "A light warm pastry made from milk and soaked in honey",
+          "Crisp shells, sweet ricotta, pistachio",
       },
       {
-        name: "Rasmalai",
-        price: 6.0,
+        name: "Affogato",
+        price: 8.0,
         description:
-          "Sweet spongy cottage cheese dumpling flavored with cardamom in a sweet sauce",
+          "Vanilla gelato, hot espresso",
       },
       {
-        name: "Gajar Halwa",
-        price: 6.0,
+        name: "Chocolate Zeppole",
+        price: 9.0,
         description:
-          "Traditional warm carrot pudding slow cooked with milk, cardamom and garnished with nuts",
+          "Ricotta doughnuts, powdered sugar, Nutella dip",
       },
       {
-        name: "Kulfi",
-        price: 6.0,
+        name: "Seasonal Gelato",
+        price: 8.0,
         description:
-          "Traditional Indian ice cream flavored with cardamom and pistachios",
+          "Chef's rotating flavors",
       },
       {
-        name: "Fruit Salad",
-        price: 7.0,
+        name: "Italian Cheesecake",
+        price: 10.0,
+        description:
+          "Ricotta style, berry compote",
       },
     ],
   },

@@ -7,25 +7,25 @@ const values = [
   {
     title: "Fresh Ingredients",
     description:
-      "We source the finest seasonal produce and premium proteins to ensure every dish bursts with natural flavor.",
+      "Seasonal produce, quality cheeses, and premium proteins to ensure every dish tastes vivid and true.",
     icon: "🌿",
   },
   {
-    title: "Authentic Spices",
+    title: "House-Made & Scratch",
     description:
-      "Our carefully curated spice blends are sourced directly from India, delivering genuine depth and complexity.",
+      "Sauces, stocks, and pasta made with patience — because shortcuts never made anyone's nonna proud.",
     icon: "✦",
   },
   {
-    title: "Modern Techniques",
+    title: "Wood Fire & Grill",
     description:
-      "We honor tradition while embracing innovation — blending classic Indian methods with contemporary culinary artistry.",
+      "We lean into flame and smoke for steaks, chops, and specialties that anchor the American side of our menu.",
     icon: "🔥",
   },
   {
     title: "Warm Hospitality",
     description:
-      "From the moment you walk in, our team is dedicated to making every visit a welcoming, memorable experience.",
+      "From the moment you walk in, our team is dedicated to making every visit relaxed, generous, and memorable.",
     icon: "🤝",
   },
 ];
@@ -53,8 +53,8 @@ export default function AboutPage() {
           Our Story
         </h1>
         <p className="text-cream/80 text-lg max-w-2xl mx-auto leading-relaxed">
-          A new chapter in Indian dining — where centuries of culinary tradition
-          meet the vibrant energy of a modern grill and bar.
+          A love letter to Italian-American kitchens — red-check nostalgia,
+          Sunday gravy, and the energy of a modern neighborhood grill and bar.
         </p>
       </motion.div>
 
@@ -73,24 +73,23 @@ export default function AboutPage() {
           {/* TODO: Replace with the real restaurant story from the owner */}
           <div className="space-y-5 text-cream/80 leading-relaxed">
             <p>
-              Cinnamon Grill and Bar was born from a simple yet bold idea: to
-              reimagine Indian cuisine for the modern palate without losing the
-              soul of its rich culinary heritage. Nestled in Succasunna, NJ, we
-              bring the warmth and complexity of Indian spices to a contemporary
-              grill and bar experience.
+              {siteConfig.name} was born from a simple yet bold idea: celebrate
+              the comforting flavors generations grew up on — crispy mozzarella,
+              slow-simmered tomato sauces, and parm favorites — while firing up
+              the grill for steaks and chops done the American way. Nestled in
+              Succasunna, NJ, we&apos;re building a gathering place for both
+              traditions.
             </p>
             <p>
-              Our chef brings years of experience from renowned kitchens,
-              combining a deep respect for traditional recipes with a fearless
-              approach to innovation. From the intense heat of our clay tandoor
-              oven to the delicate art of spice blending, every detail is
-              crafted to create dishes that surprise and delight.
+              Our chef draws from classic trattoria technique and contemporary
+              American grilling — fresh herbs, house-made pastas, and proteins
+              cooked over flame — so every plate feels rooted and surprising at
+              the same time.
             </p>
             <p>
-              The result is a menu that celebrates the best of Indian fusion
-              cuisine — tender tandoori meats, richly spiced curries, and
-              creative interpretations of beloved classics — all served in an
-              atmosphere that feels like the perfect night out.
+              The result is Italian-American fusion you can share with the
+              whole table: handmade pasta, wood-fired specialties, and bar
+              pours that turn dinner into an occasion.
             </p>
           </div>
         </div>
@@ -151,9 +150,9 @@ export default function AboutPage() {
           </h2>
           <p className="text-cream/80 text-lg leading-relaxed">
             Our team is hard at work preparing an extraordinary dining
-            experience at {siteConfig.address.full}. From crafting the
-            perfect ambiance to perfecting every recipe on our menu, every detail
-            is being designed with you in mind. Stay tuned — something special is
+            experience at {siteConfig.address.full}. From crafting the perfect
+            ambiance to perfecting every recipe on our menu, every detail is
+            being designed with you in mind. Stay tuned — something special is
             coming.
           </p>
         </div>

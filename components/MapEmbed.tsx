@@ -1,3 +1,5 @@
+import { siteConfig } from "@/lib/seo-config";
+
 export default function MapEmbed() {
   return (
     <div className="overflow-hidden rounded-lg border border-cream/10 shadow-lg">
@@ -7,7 +9,7 @@ export default function MapEmbed() {
         allowFullScreen
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
-        title="Cinnamon Grill and Bar location"
+        title={`${siteConfig.name} location`}
         className="h-64 w-full md:h-80"
       />
     </div>

@@ -6,12 +6,12 @@
 export const SITE_LIVE = true;
 
 export const siteConfig = {
-  name: "Cinnamon Grill and Bar",
-  domain: "cinnamongrillandbar.com",
-  url: "https://cinnamongrillandbar.com",
-  tagline: "Indian Fusion • Grill & Bar • Succasunna, NJ",
+  name: "Toby Grill and Bar",
+  domain: "tobygrillandbar.com",
+  url: "https://tobygrillandbar.com",
+  tagline: "Italian-American Fusion • Grill & Bar • Succasunna, NJ",
   description:
-    "Cinnamon Grill and Bar — a premium Indian fusion restaurant and bar in Succasunna, NJ. Experience modern Indian cuisine with a contemporary grill and bar atmosphere. Opening Spring 2026.",
+    "Toby Grill and Bar — Italian-American fusion restaurant and bar in Succasunna, NJ. Wood-fired grill favorites, house-made pasta, and cocktails in a warm neighborhood atmosphere. Opening Spring 2026.",
   address: {
     street: "275 Route 10 East, Suite 230",
     city: "Succasunna",
@@ -20,6 +20,6 @@ export const siteConfig = {
     full: "275 Route 10 East, Suite 230, Succasunna, NJ 07876",
   },
   hours: "Open Daily 11:30 AM – 12:00 AM",
-  cuisine: "Indian Fusion",
+  cuisine: "Italian-American Fusion",
   openGraphImage: "/images/og-image.jpg", // TODO: Replace with actual OG image
 };

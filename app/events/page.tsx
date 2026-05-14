@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { siteConfig } from "@/lib/seo-config";
 
 const offerings = [
   {
@@ -12,12 +13,12 @@ const offerings = [
   {
     title: "Corporate Events",
     description:
-      "Impress your team or clients with a curated Indian fusion dining experience. We accommodate corporate dinners, team celebrations, and business gatherings.",
+      "Impress your team or clients with a curated Italian-American fusion experience — pasta stations, grill platters, and bar packages tailored to your group.",
   },
   {
     title: "Catering",
     description:
-      "Bring the flavors of Cinnamon Grill and Bar to your event. Our catering menu features our most popular dishes, prepared fresh and delivered to your venue.",
+      `Bring the flavors of ${siteConfig.name} to your event. Our catering menu highlights crowd favorites, prepared fresh and delivered to your venue.`,
   },
   {
     title: "Special Celebrations",
@@ -41,7 +42,7 @@ export default function EventsPage() {
         <p className="text-cream/80 text-lg max-w-2xl mx-auto leading-relaxed">
           Make your next gathering unforgettable. Whether it&apos;s an intimate
           dinner or a grand celebration, we bring the warmth and flavor of
-          Indian fusion cuisine to every occasion.
+          Italian-American fusion to every occasion.
         </p>
       </motion.div>
 

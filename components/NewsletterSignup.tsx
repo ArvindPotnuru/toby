@@ -32,10 +32,10 @@ export default function NewsletterSignup() {
         },
         body: JSON.stringify({
           email: email.trim(),
-          _subject: "New newsletter signup — Cinnamon Grill and Bar",
+          _subject: "New newsletter signup — Toby Grill and Bar",
           _template: "table",
           _captcha: "false",
-          source: "cinnamongrillandbar.com newsletter signup",
+          source: "tobygrillandbar.com newsletter signup",
         }),
       });
 

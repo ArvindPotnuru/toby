@@ -10,25 +10,25 @@ const values = [
   {
     title: "Fresh Ingredients",
     description:
-      "We source the finest seasonal produce and premium proteins so every dish bursts with natural flavor.",
+      "Seasonal produce, quality cheeses, and premium proteins — the backbone of honest Italian-American cooking.",
     icon: "🌿",
   },
   {
-    title: "Authentic Spices",
+    title: "House-Made & Scratch",
     description:
-      "Our carefully curated spice blends are sourced directly from India, delivering genuine depth and complexity.",
+      "Slow-simmered sauces, hand-cut pasta, and bakery focaccia — we put craftsmanship on every plate.",
     icon: "✦",
   },
   {
-    title: "Modern Techniques",
+    title: "Wood Fire & Grill",
     description:
-      "We honor tradition while embracing innovation — blending classic Indian methods with contemporary culinary artistry.",
+      "Steaks, chops, and signature entrées kissed by flame — bold flavors rooted in the American grill tradition.",
     icon: "🔥",
   },
   {
     title: "Warm Hospitality",
     description:
-      "From the moment you walk in, our team is dedicated to making every visit a welcoming, memorable experience.",
+      "From the bar to the dining room, we treat guests like family — relaxed, attentive, and genuine.",
     icon: "🤝",
   },
 ];
@@ -56,14 +56,13 @@ export default function Home() {
         className="mx-auto max-w-4xl px-6 py-20 md:py-28 text-center"
       >
         <h2 className="font-serif text-3xl md:text-4xl text-gold mb-6">
-          Where Tradition Meets Innovation
+          Little Italy Meets the Neighborhood Grill
         </h2>
         <p className="text-cream/80 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
-          Experience the art of Indian fusion cuisine in a contemporary grill
-          and bar setting. At Cinnamon Grill and Bar, we blend authentic spices
-          and time-honored techniques with modern culinary creativity —
-          delivering bold flavors in an atmosphere that&apos;s elegant, warm,
-          and unforgettable.
+          Experience Italian-American fusion in a lively grill-and-bar setting.
+          At {siteConfig.name}, red-sauce classics, artisan pasta, and
+          flame-fired mains share the menu with craft cocktails and a welcoming
+          room built for date nights, family dinners, and celebrations.
         </p>
       </motion.section>
 
@@ -89,24 +88,24 @@ export default function Home() {
           >
             {/* TODO: Replace with the real restaurant story from the owner */}
             <p>
-              Cinnamon Grill and Bar was born from a simple yet bold idea: to
-              reimagine Indian cuisine for the modern palate without losing the
-              soul of its rich culinary heritage. Nestled in Succasunna, NJ, we
-              bring the warmth and complexity of Indian spices to a
-              contemporary grill and bar experience.
+              {siteConfig.name} was born from a simple idea: honor the soul of
+              Italian-American cooking — Sunday gravy, crispy cutlets, al dente
+              pasta — while embracing the bold, smoky flavors of an American
+              grill and bar. In Succasunna, NJ, we&apos;re creating a place that
+              feels both nostalgic and new.
             </p>
             <p>
-              Our chef brings years of experience from renowned kitchens,
-              combining a deep respect for traditional recipes with a fearless
-              approach to innovation. From the intense heat of our clay tandoor
-              oven to the delicate art of spice blending, every detail is
-              crafted to create dishes that surprise and delight.
+              Our kitchen celebrates technique you can taste: long-simmered
+              stocks, house-made dressings, and proteins cooked over open flame.
+              Whether you&apos;re here for rigatoni alla vodka, a dry-aged steak,
+              or our chef&apos;s weekly fusion special, every dish is meant to
+              be shared, savored, and paired with something great from the bar.
             </p>
             <p>
-              The result is a menu that celebrates the best of Indian fusion
-              cuisine — tender tandoori meats, richly spiced curries, and
-              creative interpretations of beloved classics — all served in an
-              atmosphere that feels like the perfect night out.
+              The result is a menu that bridges two beloved traditions — hearty
+              Italian-American favorites and contemporary grill classics —
+              served with hospitality that makes you want to stay for one more
+              round.
             </p>
           </motion.div>
         </div>

@@ -7,7 +7,7 @@ export default function JsonLd() {
     name: siteConfig.name,
     description: siteConfig.description,
     url: siteConfig.url,
-    servesCuisine: ["Indian", "Indian Fusion", "Bar & Grill"],
+    servesCuisine: ["Italian", "Italian-American", "American", "Bar & Grill"],
     address: {
       "@type": "PostalAddress",
       streetAddress: siteConfig.address.street,

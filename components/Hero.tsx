@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { siteConfig } from "@/lib/seo-config";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -24,7 +25,8 @@ export default function Hero() {
     <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-charcoal">
       {/* TODO: Replace gradient with actual restaurant photography as background image */}
       <div className="absolute inset-0" aria-hidden>
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(139,0,0,0.15)_0%,_transparent_70%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,_rgba(196,77,58,0.2)_0%,_transparent_55%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_80%,_rgba(74,92,58,0.12)_0%,_transparent_45%)]" />
         <div className="absolute inset-0 bg-gradient-to-b from-charcoal via-charcoal/95 to-charcoal/90" />
       </div>
 
@@ -46,14 +48,14 @@ export default function Hero() {
             variants={itemVariants}
             className="font-serif text-5xl font-medium tracking-tight text-cream md:text-7xl lg:text-8xl"
           >
-            Cinnamon Grill and Bar
+            {siteConfig.name}
           </motion.h1>
 
           <motion.p
             variants={itemVariants}
-            className="font-sans text-lg text-cream/80 tracking-wide md:text-xl"
+            className="font-sans text-lg text-cream/80 tracking-wide md:text-xl max-w-2xl"
           >
-            Indian Fusion &bull; Grill & Bar &bull; Succasunna, NJ
+            {siteConfig.tagline}
           </motion.p>
 
           <motion.p
