@@ -5,21 +5,21 @@ import { siteConfig } from "@/lib/seo-config";
 
 const values = [
   {
-    title: "Fresh Ingredients",
+    title: "A Chef-Led Kitchen",
     description:
-      "Seasonal produce, quality cheeses, and premium proteins to ensure every dish tastes vivid and true.",
+      "Chef Mahendra Singh brings more than four decades of culinary experience, personal standards, and guest-first hospitality to every detail.",
     icon: "🌿",
   },
   {
-    title: "House-Made & Scratch",
+    title: "Home-Style Cooking",
     description:
-      "Sauces, stocks, and pasta made with patience — because shortcuts never made anyone's nonna proud.",
+      "The food is built around comfort, care, and generous flavor — the kind of cooking guests return to again and again.",
     icon: "✦",
   },
   {
-    title: "Wood Fire & Grill",
+    title: "A Morris County Favorite",
     description:
-      "We lean into flame and smoke for steaks, chops, and specialties that anchor the American side of our menu.",
+      "After decades serving the area, Chef Mahendra is known by many local families, friends, and loyal customers.",
     icon: "🔥",
   },
   {
@@ -50,13 +50,49 @@ export default function AboutPage() {
         className="mx-auto max-w-4xl px-6 text-center mb-20"
       >
         <h1 className="font-serif text-4xl md:text-5xl text-gold mb-6">
-          Our Story
+          The Man Behind Toby Grill and Bar
         </h1>
         <p className="text-cream/80 text-lg max-w-2xl mx-auto leading-relaxed">
-          A love letter to Italian-American kitchens — red-check nostalgia,
-          Sunday gravy, and the energy of a modern neighborhood grill and bar.
+          Chef Mahendra Singh is opening a new chapter in Succasunna: a
+          neighborhood grill and sports bar shaped by 40+ years of experience,
+          loyal Morris County guests, and a lifetime of hospitality.
         </p>
       </motion.div>
+
+      {/* Chef Portrait */}
+      <motion.section
+        variants={sectionVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-60px" }}
+        className="mx-auto grid max-w-5xl gap-8 px-6 mb-20 md:grid-cols-[0.85fr_1.15fr] md:items-center"
+      >
+        <div className="overflow-hidden rounded-2xl border border-gold/30 bg-charcoal-light">
+          <img
+            src="/images/chef-mahendra-singh.png"
+            alt="Chef Mahendra Singh, chef and owner of Toby Grill and Bar"
+            className="h-full w-full object-cover"
+          />
+        </div>
+        <div className="rounded-2xl border border-cream/10 bg-charcoal-light p-8 md:p-10">
+          <span className="inline-flex rounded-full border border-gold/60 px-4 py-1 text-xs font-medium text-gold-light tracking-[0.25em] uppercase mb-6">
+            Opening Soon
+          </span>
+          <h2 className="font-serif text-3xl text-gold mb-5">
+            The Chef Morris County Remembers
+          </h2>
+          <p className="text-cream/80 leading-relaxed">
+            Public profiles describe Chef Mahendra as a lifelong cook who began
+            in Jaipur, trained in a five-star hotel kitchen, and built his
+            American career through Philadelphia, New York City, Pittsburgh, and
+            New Jersey before founding Cinnamon in Morris Plains in 2005.
+          </p>
+          <p className="mt-4 text-cream/70 leading-relaxed">
+            This portrait captures the chef Morris County guests remember while
+            Toby Grill and Bar prepares for its next chapter.
+          </p>
+        </div>
+      </motion.section>
 
       {/* Restaurant Story */}
       <motion.section
@@ -68,28 +104,96 @@ export default function AboutPage() {
       >
         <div className="rounded-xl border border-cream/10 bg-charcoal-light p-8 md:p-12">
           <h2 className="font-serif text-2xl md:text-3xl text-gold mb-6">
-            The Vision
+            A Familiar Chef. A Fresh Beginning.
           </h2>
-          {/* TODO: Replace with the real restaurant story from the owner */}
           <div className="space-y-5 text-cream/80 leading-relaxed">
             <p>
-              {siteConfig.name} was born from a simple yet bold idea: celebrate
-              the comforting flavors generations grew up on — crispy mozzarella,
-              slow-simmered tomato sauces, and parm favorites — while firing up
-              the grill for steaks and chops done the American way. Nestled in
-              Succasunna, NJ, we&apos;re building a gathering place for both
-              traditions.
+              My name is Mahendra Singh. For more than 40 years, I have had the
+              privilege of building a life around food, service, and the people
+              who make a restaurant feel like home. Many guests in Morris County
+              know me from Cinnamon Restaurant in Morris Plains, where I spent
+              20 years welcoming families, friends, and loyal customers.
             </p>
             <p>
-              Our chef draws from classic trattoria technique and contemporary
-              American grilling — fresh herbs, house-made pastas, and proteins
-              cooked over flame — so every plate feels rooted and surprising at
-              the same time.
+              Before that, my journey took me through respected kitchens and
+              hotel groups. Public coverage has traced that journey from Jaipur,
+              where I began cooking and trained in a five-star hotel kitchen, to
+              Indian restaurants in Philadelphia and New York City, six years
+              running my own restaurant in Pittsburgh, then New York City,
+              Edison, and finally Morris Plains. Those years taught me
+              discipline, consistency, and the simple truth that guests remember
+              how you make them feel.
             </p>
             <p>
-              The result is Italian-American fusion you can share with the
-              whole table: handmade pasta, wood-fired specialties, and bar
-              pours that turn dinner into an occasion.
+              {siteConfig.name} is my next chapter. It will be a family-friendly
+              neighborhood sports bar with home-style cooking, a warm dining
+              room, and a menu made for regulars: soups, salads, appetizers,
+              rice bowls, pasta, burgers, pizza, seafood, and comfort dishes
+              that bring people together.
+            </p>
+            <p>
+              To every customer, friend, and member of the community who has
+              supported me over the last 20 years: thank you from the bottom of
+              my heart. I am truly grateful for the opportunity to serve you,
+              and I look forward to welcoming you again soon.
+            </p>
+          </div>
+        </div>
+      </motion.section>
+
+      {/* Chef Legacy */}
+      <motion.section
+        variants={sectionVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-60px" }}
+        className="mx-auto max-w-5xl px-6 mb-20"
+      >
+        <div className="grid gap-6 md:grid-cols-3">
+          <div className="rounded-xl border border-gold/30 bg-charcoal-light p-6 text-center">
+            <p className="font-serif text-4xl text-gold mb-2">40+</p>
+            <p className="text-cream/75">Years of experience</p>
+          </div>
+          <div className="rounded-xl border border-gold/30 bg-charcoal-light p-6 text-center">
+            <p className="font-serif text-4xl text-gold mb-2">20</p>
+            <p className="text-cream/75">Years serving Morris County at Cinnamon</p>
+          </div>
+          <div className="rounded-xl border border-gold/30 bg-charcoal-light p-6 text-center">
+            <p className="font-serif text-4xl text-gold mb-2">2026</p>
+            <p className="text-cream/75">A new chapter in Succasunna</p>
+          </div>
+        </div>
+      </motion.section>
+
+      {/* Public Note */}
+      <motion.section
+        variants={sectionVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-60px" }}
+        className="mx-auto max-w-4xl px-6 mb-20"
+      >
+        <div className="rounded-xl border border-cream/10 bg-charcoal p-8 md:p-10">
+          <h2 className="font-serif text-2xl md:text-3xl text-gold mb-5">
+            A Note to Our Guests
+          </h2>
+          <div className="space-y-4 text-cream/75 leading-relaxed">
+            <p>
+              Chef Mahendra Singh previously owned Cinnamon Restaurant at 2920
+              Route 10 West, Morris Plains, New Jersey 07950. He operated that
+              business for 20 years before selling it on December 31, 2024, and
+              later remained with the company during a transition period.
+            </p>
+            <p>
+              Chef Mahendra officially resigned on December 19, 2025 and is no
+              longer associated with Cinnamon Restaurant in any capacity. Any
+              current operations, products, services, or customer experiences at
+              Cinnamon are the responsibility of its current owners and
+              operators.
+            </p>
+            <p>
+              If you knew Chef Mahendra from his years in Morris Plains, he
+              looks forward to seeing you again at {siteConfig.name}.
             </p>
           </div>
         </div>

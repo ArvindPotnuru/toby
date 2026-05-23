@@ -65,8 +65,8 @@ export default function MenuPage() {
           Our Menu
         </h1>
         <p className="text-cream/70 max-w-xl mx-auto">
-          Italian-American fusion — scratch sauces, house pasta, and grill
-          signatures alongside classics done right. Every dish tells a story.
+          Soups, salads, appetizers, pasta classics, rice bowls, burgers, pizza,
+          drinks, and desserts — transcribed from the latest owner menu notes.
         </p>
       </motion.div>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import Hero from "@/components/Hero";
 import NewsletterSignup from "@/components/NewsletterSignup";
@@ -31,6 +32,20 @@ const values = [
       "From the bar to the dining room, we treat guests like family — relaxed, attentive, and genuine.",
     icon: "🤝",
   },
+];
+
+const menuHighlights = [
+  "Minestrone, pasta soup, and garden-fresh salads",
+  "Garlic shrimp, chicken wings, tacos, and fried shrimp baskets",
+  "Lobster ravioli, shrimp scampi, grilled salmon, and lamb shank",
+  "Chicken rice bowls, burgers, pizza, desserts, and drinks",
+];
+
+const chefHighlights = [
+  "40+ years of hospitality and culinary leadership",
+  "Former owner and guiding chef of Cinnamon in Morris Plains",
+  "Known across Morris County for generous hospitality and loyal guests",
+  "Opening a new neighborhood sports bar with home-style cooking",
 ];
 
 const sectionVariants = {
@@ -86,30 +101,92 @@ export default function Home() {
             viewport={{ once: true, margin: "-60px" }}
             className="space-y-5 text-cream/80 text-lg leading-relaxed"
           >
-            {/* TODO: Replace with the real restaurant story from the owner */}
             <p>
-              {siteConfig.name} was born from a simple idea: honor the soul of
-              Italian-American cooking — Sunday gravy, crispy cutlets, al dente
-              pasta — while embracing the bold, smoky flavors of an American
-              grill and bar. In Succasunna, NJ, we&apos;re creating a place that
-              feels both nostalgic and new.
+              {siteConfig.name} is the next chapter from Chef Mahendra Singh,
+              a familiar name to diners across Morris County. After more than
+              40 years in hospitality and two decades welcoming guests at
+              Cinnamon in Morris Plains, Chef Mahendra is opening a new
+              neighborhood grill and sports bar built around the warmth,
+              consistency, and personal care his guests know well.
             </p>
             <p>
-              Our kitchen celebrates technique you can taste: long-simmered
-              stocks, house-made dressings, and proteins cooked over open flame.
-              Whether you&apos;re here for rigatoni alla vodka, a dry-aged steak,
-              or our chef&apos;s weekly fusion special, every dish is meant to
-              be shared, savored, and paired with something great from the bar.
+              This is not just another restaurant opening. It is Chef
+              Mahendra&apos;s return to the dining room: a place where longtime
+              customers can reconnect, new guests can discover his cooking, and
+              families can gather for home-style food, familiar hospitality, and
+              a lively bar atmosphere.
             </p>
             <p>
-              The result is a menu that bridges two beloved traditions — hearty
-              Italian-American favorites and contemporary grill classics —
-              served with hospitality that makes you want to stay for one more
-              round.
+              The menu brings together Italian-American favorites, grill
+              classics, rice bowls, seafood appetizers, and comfort dishes
+              designed for the whole table. As opening day gets closer, Chef
+              Mahendra and the team are preparing to welcome the community back
+              with the same heart that made him a local favorite.
             </p>
           </motion.div>
         </div>
       </section>
+
+      {/* Chef Spotlight */}
+      <motion.section
+        variants={sectionVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-60px" }}
+        className="py-20 md:py-28"
+      >
+        <div className="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+          <div className="overflow-hidden rounded-2xl border border-gold/30 bg-charcoal-light">
+            <img
+              src="/images/chef-mahendra-singh.png"
+              alt="Chef Mahendra Singh"
+              className="h-full w-full object-cover"
+            />
+          </div>
+
+          <div className="rounded-2xl border border-gold/30 bg-charcoal-light p-8 md:p-10">
+            <span className="inline-flex rounded-full border border-gold/60 px-4 py-1 text-xs font-medium text-gold-light tracking-[0.25em] uppercase mb-6">
+              Chef & Owner
+            </span>
+            <h2 className="font-serif text-3xl md:text-4xl text-gold mb-5">
+              Mahendra Singh Is Back
+            </h2>
+            <p className="text-cream/80 leading-relaxed">
+              For many Morris County guests, Chef Mahendra is more than a chef.
+              He is the person who remembered their families, their favorite
+              dishes, and the way a good meal can turn into a tradition. Toby
+              Grill and Bar brings that spirit into a fresh new setting.
+            </p>
+            <p className="mt-4 text-cream/70 leading-relaxed">
+              Local coverage has traced his path from Jaipur and five-star hotel
+              training to Philadelphia, New York City, Pittsburgh, Edison, and
+              finally Morris Plains, where he became known as the chef-owner who
+              built Cinnamon into a local favorite.
+            </p>
+            <Link
+              href="/about"
+              className="mt-8 inline-block rounded-md bg-gold px-7 py-3 font-medium text-charcoal transition-colors hover:bg-gold-light focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-charcoal"
+            >
+              Read Mahendra&apos;s Story
+            </Link>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-2">
+            {chefHighlights.map((item, idx) => (
+              <motion.div
+                key={item}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.4, delay: idx * 0.08 }}
+                className="rounded-xl border border-cream/10 bg-charcoal-light p-6"
+              >
+                <p className="text-cream/80 leading-relaxed">{item}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </motion.section>
 
       {/* What We Stand For */}
       <section className="py-20 md:py-28">
@@ -148,6 +225,55 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Menu Preview */}
+      <motion.section
+        variants={sectionVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-60px" }}
+        className="bg-charcoal-light py-20 md:py-28"
+      >
+        <div className="mx-auto max-w-5xl px-6">
+          <div className="mx-auto max-w-3xl text-center mb-12">
+            <span className="inline-flex rounded-full border border-gold/60 px-5 py-1.5 text-sm font-medium text-gold-light tracking-[0.3em] uppercase mb-6">
+              Menu
+            </span>
+            <h2 className="font-serif text-3xl md:text-4xl text-gold mb-6">
+              From the Grill to the Table
+            </h2>
+            <p className="text-cream/80 text-lg leading-relaxed">
+              A menu built from the owner&apos;s notes: soups, salads, seafood
+              appetizers, pasta classics, rice bowls, burgers, pizza, drinks,
+              and desserts.
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            {menuHighlights.map((item, idx) => (
+              <motion.div
+                key={item}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.4, delay: idx * 0.08 }}
+                className="rounded-xl border border-cream/10 bg-charcoal p-5 text-cream/80"
+              >
+                {item}
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="mt-10 text-center">
+            <Link
+              href="/menu"
+              className="inline-block rounded-md bg-gold px-8 py-3 font-medium text-charcoal transition-colors hover:bg-gold-light focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-charcoal"
+            >
+              View Full Menu
+            </Link>
+          </div>
+        </div>
+      </motion.section>
 
       {/* Coming Soon */}
       <motion.section
