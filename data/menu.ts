@@ -57,7 +57,7 @@ export const menuSections: MenuSection[] = [
       { name: "Vegetable Spring Rolls", price: 9.0 },
       { name: "Fried Shrimp Basket", price: 15.0 },
       { name: "Fish and Chips", price: 15.0, description: "With tartar sauce" },
-      { name: "Cocktail Grill Chicken", price: 13.0 },
+      { name: "Cocktail Grilled Chicken", price: 13.0 },
     ],
   },
   {
