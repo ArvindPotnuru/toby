@@ -247,7 +247,7 @@ export default function AboutPage() {
       >
         <div className="mx-auto max-w-3xl px-6 text-center">
           <span className="inline-flex rounded-full border border-gold/60 px-5 py-1.5 text-sm font-medium text-gold-light tracking-wider uppercase mb-6">
-            Coming Spring 2026
+            Coming Summer 2026
           </span>
           <h2 className="font-serif text-3xl md:text-4xl text-gold mb-6">
             We&apos;re Getting Ready for You

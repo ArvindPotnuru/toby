@@ -295,7 +295,7 @@ export default function Home() {
             experience at {siteConfig.address.full}. From crafting the perfect
             ambiance to perfecting every recipe on our menu, every detail is
             being designed with you in mind. Stay tuned — something special is
-            coming Spring 2026.
+            coming Summer 2026.
           </p>
         </div>
       </motion.section>

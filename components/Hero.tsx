@@ -62,7 +62,7 @@ export default function Hero() {
             variants={itemVariants}
             className="font-serif italic text-base md:text-lg text-gold-light/90 pt-2"
           >
-            Opening Spring 2026
+            Opening Summer 2026
           </motion.p>
         </motion.div>
       </div>

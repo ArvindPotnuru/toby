@@ -1,6 +1,6 @@
 # Toby Grill and Bar
 
-The official website for Toby Grill and Bar — an Italian-American fusion restaurant and bar at 275 Route 10 East, Suite 230, Succasunna, NJ. Opening Spring 2026.
+The official website for Toby Grill and Bar — an Italian-American fusion restaurant and bar at 275 Route 10 East, Suite 230, Succasunna, NJ. Opening Summer 2026.
 
 Hours: Open Daily 11:30 AM – 12:00 AM.
 
