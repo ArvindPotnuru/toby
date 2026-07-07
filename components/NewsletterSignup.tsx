@@ -70,7 +70,7 @@ export default function NewsletterSignup() {
     >
       <div className="mx-auto max-w-xl text-center">
         <h2 className="font-serif text-2xl text-cream md:text-3xl">
-          Be the first to know when we open
+          Be the first to know when Toby opens
         </h2>
         <p className="mt-3 text-cream/80">
           Join our mailing list for exclusive updates and opening announcements.
