@@ -4,6 +4,8 @@ The official website for Toby Grill and Bar — an Italian-American fusion resta
 
 Hours: Open Daily 11:30 AM – 12:00 AM.
 
+Deployment check: GitHub-to-Vercel production deployment trigger.
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
