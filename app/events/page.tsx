@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { siteConfig } from "@/lib/seo-config";
+import Ornament from "@/components/Ornament";
 
 const offerings = [
   {
@@ -36,7 +37,8 @@ export default function EventsPage() {
         transition={{ duration: 0.5 }}
         className="mx-auto max-w-4xl px-6 text-center mb-20"
       >
-        <h1 className="font-serif text-4xl md:text-5xl text-gold mb-6">
+        <Ornament className="mx-auto mb-6 h-7 w-auto text-gold" />
+        <h1 className="font-serif text-4xl md:text-5xl font-semibold text-gold mb-6">
           Events & Private Dining
         </h1>
         <p className="text-cream/80 text-lg max-w-2xl mx-auto leading-relaxed">

@@ -7,6 +7,7 @@ export default function JsonLd() {
     name: siteConfig.name,
     description: siteConfig.description,
     url: siteConfig.url,
+    telephone: siteConfig.phones.map((phone) => phone.tel),
     servesCuisine: ["Italian", "Italian-American", "American", "Bar & Grill"],
     address: {
       "@type": "PostalAddress",
@@ -32,6 +33,11 @@ export default function JsonLd() {
     },
     priceRange: "$$",
     paymentAccepted: "Mastercard, Visa, American Express",
+    sameAs: [
+      siteConfig.social.instagram,
+      siteConfig.social.facebook,
+      siteConfig.social.tiktok,
+    ],
   };
 
   return (

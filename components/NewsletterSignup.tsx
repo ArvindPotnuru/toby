@@ -80,7 +80,7 @@ export default function NewsletterSignup() {
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="mt-6 rounded-lg bg-gold/20 py-4 font-medium text-gold-light"
+            className="mt-6 rounded-lg border border-cream/15 bg-charcoal py-4 font-medium text-cream"
           >
             Thank you! We&apos;ll be in touch soon.
           </motion.p>
@@ -126,7 +126,7 @@ export default function NewsletterSignup() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             role="alert"
-            className="mt-4 text-sm text-red-300"
+            className="mt-4 text-sm text-burgundy"
           >
             {errorMessage}
           </motion.p>

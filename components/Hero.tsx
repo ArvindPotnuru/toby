@@ -1,18 +1,20 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { siteConfig } from "@/lib/seo-config";
+import Ornament from "@/components/Ornament";
 
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.2, delayChildren: 0.2 },
+    transition: { staggerChildren: 0.16, delayChildren: 0.1 },
   },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { opacity: 0, y: 22 },
   visible: {
     opacity: 1,
     y: 0,
@@ -22,62 +24,93 @@ const itemVariants = {
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-charcoal">
-      {/* TODO: Replace gradient with actual restaurant photography as background image */}
-      <div className="absolute inset-0" aria-hidden>
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,_rgba(196,77,58,0.2)_0%,_transparent_55%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_80%,_rgba(74,92,58,0.12)_0%,_transparent_45%)]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-charcoal via-charcoal/95 to-charcoal/90" />
-      </div>
-
-      <div className="relative z-10 flex flex-col items-center justify-center px-6 text-center">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="flex flex-col items-center gap-6"
+    <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-charcoal px-6">
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="relative z-10 flex w-full max-w-2xl flex-col items-center text-center"
+      >
+        <motion.p
+          variants={itemVariants}
+          className="mb-8 font-sans text-[0.7rem] uppercase tracking-[0.5em] text-cream/60"
         >
-          <motion.span
-            variants={itemVariants}
-            className="inline-flex rounded-full border border-gold/60 px-5 py-1.5 text-sm font-medium text-gold-light tracking-[0.3em] uppercase"
-          >
-            Coming Soon
-          </motion.span>
+          Coming Soon
+        </motion.p>
 
-          <motion.h1
-            variants={itemVariants}
-            className="font-serif text-5xl font-medium tracking-tight text-cream md:text-7xl lg:text-8xl"
-          >
-            {siteConfig.name}
-          </motion.h1>
-
-          <motion.p
-            variants={itemVariants}
-            className="font-sans text-lg text-cream/80 tracking-wide md:text-xl max-w-2xl"
-          >
-            {siteConfig.tagline}
-          </motion.p>
-
-          <motion.p
-            variants={itemVariants}
-            className="font-serif italic text-base md:text-lg text-gold-light/90 pt-2"
-          >
-            Opening Summer 2026
-          </motion.p>
+        <motion.div variants={itemVariants} className="w-full max-w-md">
+          <div className="flex items-center justify-center gap-4">
+            <span className="h-0.5 flex-1 rounded-full bg-cream" aria-hidden />
+            <Ornament className="h-9 w-auto shrink-0 text-cream" />
+            <span className="h-0.5 flex-1 rounded-full bg-cream" aria-hidden />
+          </div>
+          <p className="mt-5 font-serif text-6xl font-bold tracking-tight text-cream md:text-7xl">
+            Toby
+          </p>
+          <div className="mt-3 flex items-center justify-center gap-3">
+            <span className="h-0.5 w-10 rounded-full bg-cream" aria-hidden />
+            <p className="font-serif text-lg font-semibold tracking-[0.04em] text-cream md:text-xl">
+              Grill and Bar
+            </p>
+            <span className="h-0.5 w-10 rounded-full bg-cream" aria-hidden />
+          </div>
         </motion.div>
-      </div>
+
+        <motion.div
+          variants={itemVariants}
+          className="mt-6 flex items-center justify-center gap-4"
+        >
+          <span className="h-px w-10 bg-cream/30" aria-hidden />
+          <p className="font-sans text-xs uppercase tracking-[0.3em] text-cream/70">
+            {siteConfig.cuisine}
+          </p>
+          <span className="h-px w-10 bg-cream/30" aria-hidden />
+        </motion.div>
+
+        <motion.p
+          variants={itemVariants}
+          className="mt-4 font-serif text-2xl italic text-cream md:text-3xl"
+        >
+          Opening Summer 2026
+        </motion.p>
+
+        <motion.p
+          variants={itemVariants}
+          className="mt-3 font-sans text-sm text-cream/70"
+        >
+          {siteConfig.address.city}, {siteConfig.address.state}
+        </motion.p>
+
+        <motion.div
+          variants={itemVariants}
+          className="mt-10 flex flex-col items-center gap-3 sm:flex-row"
+        >
+          <Link
+            href="/menu"
+            className="w-full rounded-none bg-cream px-8 py-3 text-center font-sans text-xs uppercase tracking-[0.2em] text-charcoal transition-colors hover:bg-warm-brown sm:w-auto"
+          >
+            View the Menu
+          </Link>
+          <Link
+            href="/contact"
+            className="w-full rounded-none border border-cream px-8 py-3 text-center font-sans text-xs uppercase tracking-[0.2em] text-cream transition-colors hover:bg-cream hover:text-charcoal sm:w-auto"
+          >
+            Find Us
+          </Link>
+        </motion.div>
+      </motion.div>
 
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.8, duration: 0.6 }}
+        transition={{ delay: 1.6, duration: 0.6 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2"
         aria-hidden
       >
         <motion.svg
           animate={{ y: [0, 6, 0] }}
           transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          className="h-8 w-8 text-cream/60"
+          className="h-6 w-6 text-cream/40"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -85,7 +118,7 @@ export default function Hero() {
           <path
             strokeLinecap="round"
             strokeLinejoin="round"
-            strokeWidth={2}
+            strokeWidth={1.5}
             d="M19 14l-7 7m0 0l-7-7m7 7V3"
           />
         </motion.svg>

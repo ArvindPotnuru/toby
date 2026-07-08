@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import Hero from "@/components/Hero";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import MapEmbed from "@/components/MapEmbed";
+import Ornament from "@/components/Ornament";
 import { siteConfig } from "@/lib/seo-config";
 
 const values = [
@@ -70,7 +71,8 @@ export default function Home() {
         viewport={{ once: true, margin: "-60px" }}
         className="mx-auto max-w-4xl px-6 py-20 md:py-28 text-center"
       >
-        <h2 className="font-serif text-3xl md:text-4xl text-gold mb-6">
+        <Ornament className="mx-auto mb-6 h-7 w-auto text-gold" />
+        <h2 className="font-serif text-3xl md:text-4xl font-semibold text-gold mb-6">
           Little Italy Meets the Neighborhood Grill
         </h2>
         <p className="text-cream/80 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
@@ -211,9 +213,6 @@ export default function Home() {
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
                 className="rounded-xl border border-cream/10 bg-charcoal-light p-6 md:p-8"
               >
-                <span className="text-3xl mb-4 block" aria-hidden>
-                  {value.icon}
-                </span>
                 <h3 className="font-serif text-xl text-cream mb-3">
                   {value.title}
                 </h3>

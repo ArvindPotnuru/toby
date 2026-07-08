@@ -21,5 +21,14 @@ export const siteConfig = {
   },
   hours: "Open Daily 11:30 AM – 12:00 AM",
   cuisine: "Italian-American Fusion",
-  openGraphImage: "/images/og-image.jpg", // TODO: Replace with actual OG image
+  phones: [
+    { display: "(862) 219-5198", tel: "+18622195198" },
+    { display: "(862) 219-5199", tel: "+18622195199" },
+  ],
+  openGraphImage: "/images/toby-logo.png",
+  social: {
+    instagram: "https://www.instagram.com/tobygrillandbar/",
+    facebook: "https://www.facebook.com/profile.php?id=61590978008091",
+    tiktok: "https://www.tiktok.com/@tobygrillandbar",
+  },
 };

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { siteConfig } from "@/lib/seo-config";
+import Ornament from "@/components/Ornament";
 
 const values = [
   {
@@ -49,7 +50,8 @@ export default function AboutPage() {
         transition={{ duration: 0.5 }}
         className="mx-auto max-w-4xl px-6 text-center mb-20"
       >
-        <h1 className="font-serif text-4xl md:text-5xl text-gold mb-6">
+        <Ornament className="mx-auto mb-6 h-7 w-auto text-gold" />
+        <h1 className="font-serif text-4xl md:text-5xl font-semibold text-gold mb-6">
           The Man Behind Toby Grill and Bar
         </h1>
         <p className="text-cream/80 text-lg max-w-2xl mx-auto leading-relaxed">
@@ -222,9 +224,6 @@ export default function AboutPage() {
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
                 className="rounded-xl border border-cream/10 bg-charcoal p-6 md:p-8"
               >
-                <span className="text-3xl mb-4 block" aria-hidden>
-                  {value.icon}
-                </span>
                 <h3 className="font-serif text-xl text-cream mb-3">
                   {value.title}
                 </h3>

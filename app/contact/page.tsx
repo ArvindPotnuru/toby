@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import ContactForm from "@/components/ContactForm";
 import MapEmbed from "@/components/MapEmbed";
 import { siteConfig } from "@/lib/seo-config";
+import Ornament from "@/components/Ornament";
 
 function InstagramIcon() {
   return (
@@ -19,6 +20,14 @@ function FacebookIcon() {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    </svg>
+  );
+}
+
+function TikTokIcon() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
     </svg>
   );
 }
@@ -40,7 +49,8 @@ export default function ContactPage() {
         transition={{ duration: 0.5 }}
         className="mx-auto max-w-4xl px-6 text-center mb-14"
       >
-        <h1 className="font-serif text-4xl md:text-5xl text-gold mb-4">
+        <Ornament className="mx-auto mb-6 h-7 w-auto text-gold" />
+        <h1 className="font-serif text-4xl md:text-5xl font-semibold text-gold mb-4">
           Get in Touch
         </h1>
         <p className="text-cream/70 max-w-xl mx-auto">
@@ -75,6 +85,22 @@ export default function ContactPage() {
                   </p>
                   <p>{siteConfig.hours}</p>
                 </div>
+                <div>
+                  <p className="text-gold-light font-medium text-sm uppercase tracking-wider mb-1">
+                    Phone
+                  </p>
+                  <div className="flex flex-col">
+                    {siteConfig.phones.map((phone) => (
+                      <a
+                        key={phone.tel}
+                        href={`tel:${phone.tel}`}
+                        className="hover:text-gold-light transition-colors"
+                      >
+                        {phone.display}
+                      </a>
+                    ))}
+                  </div>
+                </div>
               </div>
 
               <div className="mt-8">
@@ -82,12 +108,32 @@ export default function ContactPage() {
                   Follow Us
                 </p>
                 <div className="flex gap-4">
-                  {/* TODO: Replace with real social media URLs */}
-                  <a href="#" aria-label="Instagram" className="text-cream/80 hover:text-gold-light transition-colors">
+                  <a
+                    href={siteConfig.social.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                    className="text-cream/80 hover:text-gold-light transition-colors"
+                  >
                     <InstagramIcon />
                   </a>
-                  <a href="#" aria-label="Facebook" className="text-cream/80 hover:text-gold-light transition-colors">
+                  <a
+                    href={siteConfig.social.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook"
+                    className="text-cream/80 hover:text-gold-light transition-colors"
+                  >
                     <FacebookIcon />
+                  </a>
+                  <a
+                    href={siteConfig.social.tiktok}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="TikTok"
+                    className="text-cream/80 hover:text-gold-light transition-colors"
+                  >
+                    <TikTokIcon />
                   </a>
                   <a href="#" aria-label="Yelp" className="text-cream/80 hover:text-gold-light transition-colors">
                     <YelpIcon />

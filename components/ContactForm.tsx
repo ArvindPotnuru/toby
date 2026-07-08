@@ -60,8 +60,8 @@ export default function ContactForm() {
           type="text"
           value={formData.name}
           onChange={(e) => setFormData((p) => ({ ...p, name: e.target.value }))}
-          className={`w-full rounded-md bg-charcoal-light px-4 py-3 text-cream placeholder:text-cream/50 border focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold ${
-            errors.name ? "border-burgundy" : "border-charcoal"
+          className={`w-full rounded-md bg-charcoal px-4 py-3 text-cream placeholder:text-cream/50 border focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold ${
+            errors.name ? "border-burgundy" : "border-cream/20"
           }`}
           placeholder="Your name"
         />
@@ -79,8 +79,8 @@ export default function ContactForm() {
           type="email"
           value={formData.email}
           onChange={(e) => setFormData((p) => ({ ...p, email: e.target.value }))}
-          className={`w-full rounded-md bg-charcoal-light px-4 py-3 text-cream placeholder:text-cream/50 border focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold ${
-            errors.email ? "border-burgundy" : "border-charcoal"
+          className={`w-full rounded-md bg-charcoal px-4 py-3 text-cream placeholder:text-cream/50 border focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold ${
+            errors.email ? "border-burgundy" : "border-cream/20"
           }`}
           placeholder="your@email.com"
 
@@ -99,7 +99,7 @@ export default function ContactForm() {
           rows={5}
           value={formData.message}
           onChange={(e) => setFormData((p) => ({ ...p, message: e.target.value }))}
-          className={`w-full rounded-md bg-charcoal-light px-4 py-3 text-cream placeholder:text-cream/50 border border-charcoal focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold resize-none ${
+          className={`w-full rounded-md bg-charcoal px-4 py-3 text-cream placeholder:text-cream/50 border border-cream/20 focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold resize-none ${
             errors.message ? "border-burgundy" : ""
           }`}
           placeholder="Your message"

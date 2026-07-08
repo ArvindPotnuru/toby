@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { menuSections } from "@/data/menu";
 import MenuSectionComponent from "@/components/MenuSection";
+import Ornament from "@/components/Ornament";
 
 export default function MenuPage() {
   const [activeSection, setActiveSection] = useState(menuSections[0].id);
@@ -61,7 +62,8 @@ export default function MenuPage() {
         transition={{ duration: 0.5 }}
         className="mx-auto max-w-4xl px-6 text-center mb-10"
       >
-        <h1 className="font-serif text-4xl md:text-5xl text-gold mb-4">
+        <Ornament className="mx-auto mb-6 h-7 w-auto text-gold" />
+        <h1 className="font-serif text-4xl md:text-5xl font-semibold text-gold mb-4">
           Our Menu
         </h1>
         <p className="text-cream/70 max-w-xl mx-auto">

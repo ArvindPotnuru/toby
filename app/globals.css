@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Terracotta & brass on warm espresso — Italian-American trattoria mood */
-  --color-burgundy: #c44d3a;
-  --color-burgundy-dark: #9a3b2d;
-  --color-gold: #c9a227;
-  --color-gold-light: #dcc456;
-  --color-cream: #f7f0e6;
-  --color-charcoal: #1c1815;
-  --color-charcoal-light: #2d2823;
-  --color-warm-brown: #5c4a3a;
-  --font-serif: "Playfair Display", Georgia, serif;
+  /* Premium black & white — matches the Toby Grill and Bar signage */
+  --color-burgundy: #8a2b2b; /* reserved for form error affordance only */
+  --color-burgundy-dark: #6f2020;
+  --color-gold: #000000; /* primary accent: brand black (#000000) */
+  --color-gold-light: #5a5a5a; /* secondary / hover: mid grey */
+  --color-cream: #000000; /* primary text: brand black (#000000) */
+  --color-charcoal: #ffffff; /* page background: brand white (#FFFFFF) */
+  --color-charcoal-light: #f4f2ee; /* surfaces / alternating sections: off-white */
+  --color-warm-brown: #6b6b6b;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
 }
 
@@ -25,8 +25,13 @@ body {
 }
 
 ::selection {
-  background: var(--color-burgundy);
-  color: var(--color-cream);
+  background: #111111;
+  color: #ffffff;
+}
+
+/* Black line-art logo sits on any light surface without a white box */
+.logo-blend {
+  mix-blend-mode: multiply;
 }
 
 /* Scrollbar styling */
@@ -37,11 +42,11 @@ body {
   background: var(--color-charcoal);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-burgundy);
+  background: #111111;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-gold);
+  background: #5a5a5a;
 }
 
 /* Menu section horizontal scroll on mobile */
@@ -49,6 +54,6 @@ body {
   height: 3px;
 }
 .menu-tabs::-webkit-scrollbar-thumb {
-  background: var(--color-gold);
+  background: #111111;
   border-radius: 2px;
 }
