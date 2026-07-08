@@ -24,18 +24,13 @@ export const menuSections: MenuSection[] = [
     subsections: [
       {
         title: "Soups",
-        items: [
-          { name: "Minestrone", price: 8.0 },
-          { name: "Pasta Soup", price: 8.0 },
-          { name: "Soup of the Day", price: 10.0 },
-        ],
+        items: [{ name: "Tomato Soup", price: 1.0 }],
       },
       {
         title: "Salads",
         items: [
           { name: "Garden Salad", price: 8.0 },
           { name: "Caesar Salad", price: 10.0 },
-          { name: "Spinach Salad", price: 10.0 },
           { name: "Grilled Chicken Salad", price: 14.0 },
         ],
       },
@@ -49,15 +44,15 @@ export const menuSections: MenuSection[] = [
       { name: "Lobster Kaboom Shrimp", price: 14.0 },
       { name: "Chicken Dumplings", price: 10.0 },
       { name: "Chicken Fingers", price: 10.0 },
-      { name: "Shrimp Cocktail", price: 15.0 },
+      { name: "Shrimp Cocktail", price: 14.0 },
+      { name: "Clam Rollatini", price: 14.0 },
       { name: "Fried Onion Rings", price: 8.0 },
-      { name: "Chicken Wings", price: "8 / 14", description: "12 piece / 20 piece" },
+      { name: "Chicken Wings", price: 10.0, description: "12 piece" },
       { name: "Chicken Tacos", price: 12.0 },
       { name: "Mozzarella Sticks", price: 9.0 },
       { name: "Vegetable Spring Rolls", price: 9.0 },
       { name: "Fried Shrimp Basket", price: 15.0 },
       { name: "Fish Cake", price: 15.0, description: "With tartar sauce" },
-      { name: "Cocktail Grilled Chicken", price: 13.0 },
     ],
   },
   {
@@ -74,6 +69,7 @@ export const menuSections: MenuSection[] = [
       { name: "Cheese Ravioli", price: 18.0 },
       { name: "Spinach Cheese Garlic Ravioli", price: 18.0 },
       { name: "Eggplant Parmigiano", price: 20.0 },
+      { name: "Chicken Parmigiano / Marsala", price: 20.0 },
       { name: "Grilled Chicken Breast", price: 18.0, description: "With vegetables" },
       { name: "Lamb Rack", price: 26.0, description: "With vegetables and rice" },
     ],
@@ -94,9 +90,22 @@ export const menuSections: MenuSection[] = [
     id: "sandwiches-burgers",
     title: "Sandwiches & Burgers",
     items: [
+      { name: "Classic Hamburger with Fries", price: 16.0 },
       { name: "Chicken Sandwich", price: 16.0, description: "With fries" },
-      { name: "Veggie Hamburger", price: 16.0, description: "With fries and cheese" },
-      { name: "Cheese Burger", price: 16.0 },
+      { name: "Veggie Hamburger", price: 15.0, description: "With fries and cheese" },
+      { name: "Cheeseburger", price: 14.0 },
+    ],
+  },
+  {
+    id: "side-orders",
+    title: "Side Orders",
+    items: [
+      { name: "Creamy Spinach", price: 8.0 },
+      { name: "Baked Beans", price: 6.0 },
+      { name: "Sauteed Broccoli", price: 5.0 },
+      { name: "Macaroni Salad", price: 5.0 },
+      { name: "Coleslaw", price: 5.0 },
+      { name: "Rice Pilaf", price: 6.0 },
     ],
   },
   {
@@ -111,7 +120,7 @@ export const menuSections: MenuSection[] = [
   {
     id: "kids",
     title: "Kids Menu",
-    note: "All entrees include choice of a drink and ice cream, choice of french fries/mashed potato/fresh fruit included",
+    note: "All kids menu items include a choice of drink and ice cream. Drink choices include juice, lemonade, or milk. Juice choices include orange, apple, cranberry, or pineapple.",
     items: [
       { name: "Chicken Nuggets", price: 7.99 },
       { name: "Cheese Sticks", price: 7.99 },
@@ -123,8 +132,12 @@ export const menuSections: MenuSection[] = [
     id: "beverages",
     title: "Beverages",
     items: [
-      { name: "Soda Choice", price: 3.0, description: "Coke, Diet Coke, Sprite, Ginger Ale" },
-      { name: "Ice Tea", price: 3.0 },
+      {
+        name: "Soda Choice",
+        price: 3.0,
+        description: "Coke, Diet Coke, Zero Coke, Sprite, Ginger Ale",
+      },
+      { name: "Iced Tea / Lemonade", price: 3.0 },
       { name: "Juice", price: 5.0 },
       { name: "Tea", price: 3.0 },
       { name: "Coffee / Decaf", price: 3.0 },

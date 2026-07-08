@@ -36,7 +36,7 @@ const values = [
 ];
 
 const menuHighlights = [
-  "Minestrone, pasta soup, and garden-fresh salads",
+  "Tomato soup and garden-fresh salads",
   "Garlic shrimp, chicken wings, tacos, and fried shrimp baskets",
   "Lobster ravioli, shrimp scampi, grilled salmon, and lamb shank",
   "Chicken rice bowls, burgers, pizza, desserts, and drinks",
