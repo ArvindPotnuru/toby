@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
+import BrandLogo from "@/components/BrandLogo";
 
 const navLinks = [
   { href: "/about", label: "Chef Story" },
@@ -35,12 +36,10 @@ export default function Navbar() {
         <Link
           href="/"
           onClick={() => setIsOpen(false)}
-          className="flex items-center"
+          className="flex shrink-0 items-center py-1"
           aria-label="Toby Grill and Bar — home"
         >
-          <span className="font-serif text-2xl font-bold tracking-tight text-cream md:text-3xl">
-            Toby
-          </span>
+          <BrandLogo size="header" priority />
         </Link>
 
         {/* Desktop navigation */}

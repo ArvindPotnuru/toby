@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/seo-config";
+import BrandLogo from "@/components/BrandLogo";
 import {
   FacebookIcon,
   InstagramIcon,
@@ -12,9 +13,9 @@ export default function Footer() {
       <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-12">
           <div>
-            <p className="font-serif text-3xl font-bold tracking-tight text-cream md:text-4xl mb-5">
-              Toby
-            </p>
+            <div className="mb-5">
+              <BrandLogo size="footer" />
+            </div>
             <p className="text-cream/80 text-sm leading-relaxed">
               {siteConfig.address.full}
             </p>

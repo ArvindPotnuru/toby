@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { siteConfig } from "@/lib/seo-config";
-import Ornament from "@/components/Ornament";
+import BrandLogo from "@/components/BrandLogo";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -38,22 +38,8 @@ export default function Hero() {
           Coming Soon
         </motion.p>
 
-        <motion.div variants={itemVariants} className="w-full max-w-md">
-          <div className="flex items-center justify-center gap-4">
-            <span className="h-0.5 flex-1 rounded-full bg-cream" aria-hidden />
-            <Ornament className="h-9 w-auto shrink-0 text-cream" />
-            <span className="h-0.5 flex-1 rounded-full bg-cream" aria-hidden />
-          </div>
-          <p className="mt-5 font-serif text-6xl font-bold tracking-tight text-cream md:text-7xl">
-            Toby
-          </p>
-          <div className="mt-3 flex items-center justify-center gap-3">
-            <span className="h-0.5 w-10 rounded-full bg-cream" aria-hidden />
-            <p className="font-serif text-lg font-semibold tracking-[0.04em] text-cream md:text-xl">
-              Grill and Bar
-            </p>
-            <span className="h-0.5 w-10 rounded-full bg-cream" aria-hidden />
-          </div>
+        <motion.div variants={itemVariants} className="w-full px-2">
+          <BrandLogo size="hero" priority className="mx-auto" />
         </motion.div>
 
         <motion.div

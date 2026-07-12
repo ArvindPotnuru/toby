@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     url: siteConfig.url,
     siteName: siteConfig.name,
-    images: [{ url: siteConfig.openGraphImage, width: 1200, height: 630 }],
+    images: [{ url: siteConfig.openGraphImage, width: 753, height: 450 }],
     locale: "en_US",
     type: "website",
   },
