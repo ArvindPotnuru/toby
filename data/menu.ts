@@ -37,13 +37,13 @@ export const menuSections: MenuSection[] = [
             name: "Caesar Salad",
             price: 10.0,
             description:
-              "Romaine lettuce and Parmesan cheese tossed in a classic Caesar dressing.",
+              "Crisp romaine lettuce and Parmesan cheese tossed in a classic Caesar dressing.",
           },
           {
             name: "Grilled Chicken Salad",
             price: 14.0,
             description:
-              "Fresh herbs, grilled chicken, and choice of dressing.",
+              "Grilled chicken with fresh herbs and your choice of dressing.",
           },
         ],
       },
@@ -57,55 +57,56 @@ export const menuSections: MenuSection[] = [
         name: "Fried Onion Rings",
         price: 8.0,
         description:
-          "Onion rings battered with chickpea flour and served with mayonnaise or choice of hot sauce.",
+          "Onion rings battered with chickpea flour and served with mayonnaise or your choice of hot sauce.",
       },
       {
         name: "Mozzarella Sticks",
         price: 9.0,
         description:
-          "Breaded cheese sticks, fried delicately and served with marinara sauce.",
+          "Breaded cheese sticks, lightly fried and served with marinara sauce.",
       },
       {
         name: "Vegetable Spring Rolls",
         price: 9.0,
-        description: "Homemade vegetable spring rolls served with special sauce.",
+        description:
+          "House-made vegetable spring rolls served with special sauce.",
       },
       {
         name: "Eggplant Rollatini",
         price: 14.0,
         description:
-          "Fried eggplant stuffed with ricotta cheese, spinach, and fresh herbs, served on top of mozzarella cheese.",
+          "Fried eggplant filled with ricotta cheese, spinach, and fresh herbs, served over mozzarella cheese.",
       },
       { name: "Garlic Shrimp", price: 14.0 },
       {
         name: "Shrimp Cocktail",
         price: 14.0,
         description:
-          "Black tiger shrimp served with fresh lime and cocktail sauce.",
+          "Black tiger shrimp served with fresh lime and classic cocktail sauce.",
       },
       {
         name: "Chicken Dumplings",
         price: 10.0,
         description:
-          "Homemade chicken dumplings served with special sauce.",
+          "House-made chicken dumplings served with special sauce.",
       },
       {
         name: "Chicken Fingers",
         price: 10.0,
         description:
-          "Homemade chicken breast fingers, breaded and served with special sauce.",
+          "Breaded chicken breast fingers served with special sauce.",
       },
       {
         name: "Chicken Wings",
         price: 10.0,
         description:
-          "12 pieces, perfectly prepared with different spices and served with carrot and celery.",
+          "Twelve chicken wings prepared with a balanced blend of spices and served with carrot and celery.",
       },
       {
         name: "Chicken Tacos",
         price: 12.0,
         description:
-          "Homemade soft taco tortillas stuffed with sautéed chicken, cheese, tomato, onions, jalapeño, and cilantro. Served with lemon and homemade salsa.",
+          "House-made soft tortillas filled with sautéed chicken, cheese, tomato, onions, jalapeño, and cilantro. Served with lemon and house-made salsa.",
       },
       {
         name: "Fried Shrimp Basket",
@@ -117,7 +118,7 @@ export const menuSections: MenuSection[] = [
         name: "Fish Cake",
         price: 15.0,
         description:
-          "Homemade salmon cake sautéed with butter and served with tartar sauce and celery.",
+          "House-made salmon cake sautéed with butter and served with tartar sauce and celery.",
       },
     ],
   },
@@ -129,44 +130,44 @@ export const menuSections: MenuSection[] = [
         name: "Cheese Ravioli",
         price: 18.0,
         description:
-          "Homemade cheese ravioli made with fresh herbs and delicate homemade sauce. Served with garlic bread.",
+          "House-made cheese ravioli with fresh herbs and a delicate homemade sauce. Served with garlic bread.",
       },
       {
         name: "Spinach Cheese Garlic Ravioli",
         price: 18.0,
         description:
-          "Homemade delicate ravioli served with sautéed spinach and garlic bread.",
+          "House-made ravioli served with sautéed spinach and garlic bread.",
       },
       { name: "Eggplant Parmigiano", price: 20.0 },
       {
         name: "Meatball Spaghetti",
         price: 18.0,
         description:
-          "Homemade meatballs served on top of spaghetti with homemade marinara sauce, mozzarella cheese, and fresh basil.",
+          "House-made meatballs served over spaghetti with homemade marinara sauce, mozzarella cheese, and fresh basil.",
       },
       {
         name: "Lobster Ravioli",
         price: 24.0,
         description:
-          "Homemade ravioli served with roasted pepper on a bed of spinach with special sauce and garlic bread.",
+          "House-made ravioli served with roasted pepper over a bed of spinach, finished with special sauce and served with garlic bread.",
       },
       {
         name: "Shrimp Scampi",
         price: 24.0,
         description:
-          "Sautéed black tiger shrimp with garlic in olive oil, served with lemon in a white cheese sauce over pasta.",
+          "Black tiger shrimp sautéed with garlic in olive oil, served with lemon in a white cheese sauce over pasta.",
       },
       {
         name: "Grilled Salmon",
         price: 26.0,
         description:
-          "Fresh salmon fillet grilled to perfection with basil, cilantro, lemon, and fresh herbs. Served with vegetables and rice.",
+          "Fresh salmon fillet grilled with basil, cilantro, lemon, and fresh herbs. Served with vegetables and rice.",
       },
       {
         name: "Lamb Shank",
         price: 26.0,
         description:
-          "Lamb shank slow-cooked overnight and served with special sauce, rice, and sautéed vegetables.",
+          "Slow-cooked lamb shank served with special sauce, rice, and sautéed vegetables.",
       },
       {
         name: "Roast Chicken With Rice And Vegetables",
@@ -179,13 +180,13 @@ export const menuSections: MenuSection[] = [
         name: "Grilled Chicken Breast",
         price: 18.0,
         description:
-          "Chicken breast grilled to perfection with homemade spices. Served with vegetables and rice.",
+          "Grilled chicken breast seasoned with house spices and served with vegetables and rice.",
       },
       {
         name: "Lamb Rack",
         price: 28.0,
         description:
-          "Fresh lamb rack roasted on the grill with garlic flavor. Served with spinach, homemade sauce, rice, and vegetables.",
+          "Fresh lamb rack grilled with garlic flavor and served with spinach, homemade sauce, rice, and vegetables.",
       },
     ],
   },
@@ -203,18 +204,19 @@ export const menuSections: MenuSection[] = [
         name: "Chicken Rice Bowl",
         price: 18.0,
         description:
-          "Chicken served on rice pilaf and vegetables with special sauce.",
+          "Chicken served over rice pilaf with vegetables and special sauce.",
       },
       {
         name: "Fried Chicken With Beans And Rice",
         price: 18.0,
-        description: "Breaded chicken served with chickpeas and rice pilaf.",
+        description:
+          "Breaded chicken served with chickpeas and rice pilaf.",
       },
       {
         name: "Lamb Rice Bowl",
         price: 20.0,
         description:
-          "Lamb cooked with peppers and special sauce, served on top of rice with fresh cilantro.",
+          "Lamb cooked with peppers and special sauce, served over rice with fresh cilantro.",
       },
       {
         name: "Grilled Chicken Rice Bowl",
@@ -226,7 +228,7 @@ export const menuSections: MenuSection[] = [
         name: "West Indies Goat",
         price: 24.0,
         description:
-          "Goat cooked to perfection and served with creamy spinach, rice, and pita bread.",
+          "Goat cooked to tenderness and served with creamy spinach, rice, and pita bread.",
       },
     ],
   },
@@ -238,19 +240,19 @@ export const menuSections: MenuSection[] = [
         name: "Veggie Burger",
         price: 14.0,
         description:
-          "Homemade vegetable patty with tomato, lettuce, and onion. Served with fries.",
+          "House-made vegetable patty with tomato, lettuce, and onion. Served with fries.",
       },
       {
         name: "Cheese Burger",
         price: 14.0,
         description:
-          "Cheese, tomato, lettuce, and onion. Served with fries.",
+          "Cheese burger with tomato, lettuce, and onion. Served with fries.",
       },
       {
         name: "Classic Hamburger",
         price: 16.0,
         description:
-          "Homemade patty served with lettuce, tomato, and onion. Served with fries.",
+          "House-made patty with lettuce, tomato, and onion. Served with fries.",
       },
       {
         name: "Chicken Sandwich",
@@ -300,7 +302,7 @@ export const menuSections: MenuSection[] = [
       {
         name: "Soda Choice",
         price: 3.0,
-        description: "Coke, Diet Coke, Zero Coke, Sprite, Ginger Ale",
+        description: "Coke, Diet Coke, Zero Coke, Sprite, and Ginger Ale",
       },
       { name: "Iced Tea / Lemonade", price: 3.0 },
       { name: "Juice", price: 5.0 },
