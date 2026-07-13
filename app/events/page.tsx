@@ -14,7 +14,7 @@ const offerings = [
   {
     title: "Corporate Events",
     description:
-      "Impress your team or clients with a curated Italian-American fusion experience — pasta stations, grill platters, and bar packages tailored to your group.",
+      "Impress your team or clients with a curated Italian-American fusion experience — pasta, seafood, lamb rack platters, and bar packages tailored to your group.",
   },
   {
     title: "Catering",

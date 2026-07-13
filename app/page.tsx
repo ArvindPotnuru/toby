@@ -12,19 +12,19 @@ const values = [
   {
     title: "Fresh Ingredients",
     description:
-      "Seasonal produce, quality cheeses, and premium proteins — the backbone of honest Italian-American cooking.",
+      "Seasonal produce, quality cheeses, and fresh seafood and lamb — the backbone of honest Italian-American cooking.",
     icon: "🌿",
   },
   {
     title: "House-Made & Scratch",
     description:
-      "Slow-simmered sauces, hand-cut pasta, and bakery focaccia — we put craftsmanship on every plate.",
+      "Slow-simmered sauces, house-made ravioli, and meatballs — we put craftsmanship on every plate.",
     icon: "✦",
   },
   {
-    title: "Wood Fire & Grill",
+    title: "Grill & Bar",
     description:
-      "Steaks, chops, and signature entrées kissed by flame — bold flavors rooted in the American grill tradition.",
+      "Lamb rack, seafood, and signature entrées — bold flavors rooted in the American grill tradition.",
     icon: "🔥",
   },
   {
@@ -38,7 +38,7 @@ const values = [
 const menuHighlights = [
   "Tomato soup and garden-fresh salads",
   "Garlic shrimp, chicken wings, tacos, and fried shrimp baskets",
-  "Lobster ravioli, shrimp scampi, grilled salmon, and lamb shank",
+  "Lobster ravioli, shrimp scampi, grilled salmon, lamb rack, and lamb shank",
   "Chicken rice bowls, burgers, pizza, desserts, and drinks",
 ];
 
@@ -77,9 +77,10 @@ export default function Home() {
         </h2>
         <p className="text-cream/80 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
           Experience Italian-American fusion in a lively grill-and-bar setting.
-          At {siteConfig.name}, red-sauce classics, artisan pasta, and
-          flame-fired mains share the menu with craft cocktails and a welcoming
-          room built for date nights, family dinners, and celebrations.
+          At {siteConfig.name}, pasta classics, grilled salmon, lamb rack, and
+          house-made dishes share the menu with burgers, rice bowls, and a
+          welcoming room built for date nights, family dinners, and
+          celebrations.
         </p>
       </motion.section>
 
@@ -119,9 +120,9 @@ export default function Home() {
               a lively bar atmosphere.
             </p>
             <p>
-              The menu brings together Italian-American favorites, grill
-              classics, rice bowls, seafood appetizers, and comfort dishes
-              designed for the whole table. As opening day gets closer, Chef
+              The menu brings together Italian-American favorites, grilled
+              salmon, lamb rack, rice bowls, seafood appetizers, and comfort
+              dishes designed for the whole table. As opening day gets closer, Chef
               Mahendra and the team are preparing to welcome the community back
               with the same heart that made him a local favorite.
             </p>
@@ -243,8 +244,8 @@ export default function Home() {
             </h2>
             <p className="text-cream/80 text-lg leading-relaxed">
               A menu built from the owner&apos;s notes: soups, salads, seafood
-              appetizers, pasta classics, rice bowls, burgers, pizza, drinks,
-              and desserts.
+              appetizers, pasta classics, lamb rack, rice bowls, burgers, pizza,
+              drinks, and desserts.
             </p>
           </div>
 
