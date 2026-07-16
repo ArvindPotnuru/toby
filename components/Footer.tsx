@@ -33,6 +33,14 @@ export default function Footer() {
                 </span>
               ))}
             </p>
+            <p className="text-cream/80 text-sm mt-2">
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="hover:text-gold-light transition-colors"
+              >
+                {siteConfig.email}
+              </a>
+            </p>
           </div>
 
           <div className="md:text-right">

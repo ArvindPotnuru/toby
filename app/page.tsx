@@ -337,6 +337,17 @@ export default function Home() {
                   </p>
                   <p>{siteConfig.hours}</p>
                 </div>
+                <div>
+                  <p className="text-gold-light font-medium text-sm uppercase tracking-wider mb-1">
+                    Email
+                  </p>
+                  <a
+                    href={`mailto:${siteConfig.email}`}
+                    className="hover:text-gold-light transition-colors"
+                  >
+                    {siteConfig.email}
+                  </a>
+                </div>
               </div>
             </motion.div>
 

@@ -8,6 +8,7 @@ export default function JsonLd() {
     description: siteConfig.description,
     url: siteConfig.url,
     telephone: siteConfig.phones.map((phone) => phone.tel),
+    email: siteConfig.email,
     servesCuisine: ["Italian", "Italian-American", "American", "Bar & Grill"],
     address: {
       "@type": "PostalAddress",

@@ -25,6 +25,7 @@ export const siteConfig = {
     { display: "(862) 219-5198", tel: "+18622195198" },
     { display: "(862) 219-5199", tel: "+18622195199" },
   ],
+  email: "admin@tobygrillandbar.com",
   openGraphImage: "/images/toby-logo.png",
   social: {
     instagram: "https://www.instagram.com/tobygrillandbar/",
