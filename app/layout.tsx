@@ -4,6 +4,7 @@ import { SITE_LIVE, siteConfig } from "@/lib/seo-config";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
+import { OrderOnlineSticky } from "@/components/OrderOnlineButton";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -63,8 +64,9 @@ export default function RootLayout({
       <body className="antialiased bg-charcoal text-cream font-sans">
         <JsonLd />
         <Navbar />
-        <main>{children}</main>
+        <main className="pb-20 md:pb-0">{children}</main>
         <Footer />
+        <OrderOnlineSticky />
       </body>
     </html>
   );

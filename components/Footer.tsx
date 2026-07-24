@@ -1,5 +1,6 @@
 import { siteConfig } from "@/lib/seo-config";
 import BrandLogo from "@/components/BrandLogo";
+import OrderOnlineButton from "@/components/OrderOnlineButton";
 import {
   FacebookIcon,
   InstagramIcon,
@@ -41,6 +42,9 @@ export default function Footer() {
                 {siteConfig.email}
               </a>
             </p>
+            <div className="mt-5">
+              <OrderOnlineButton variant="outline" className="text-xs" />
+            </div>
           </div>
 
           <div className="md:text-right">

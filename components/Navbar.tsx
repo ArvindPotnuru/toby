@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import BrandLogo from "@/components/BrandLogo";
+import OrderOnlineButton from "@/components/OrderOnlineButton";
 
 const navLinks = [
   { href: "/about", label: "Chef Story" },
@@ -53,6 +54,7 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
+          <OrderOnlineButton variant="nav" />
           <Link
             href="/menu"
             className="rounded-none border border-cream px-5 py-2 font-sans text-xs uppercase tracking-[0.2em] text-cream transition-colors hover:bg-cream hover:text-charcoal"
@@ -113,11 +115,17 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className="border-b border-cream/10 py-4 font-sans text-sm uppercase tracking-[0.2em] text-cream/80 transition-colors last:border-b-0 hover:text-cream"
+                className="border-b border-cream/10 py-4 font-sans text-sm uppercase tracking-[0.2em] text-cream/80 transition-colors hover:text-cream"
               >
                 {link.label}
               </Link>
             ))}
+            <div className="border-b border-cream/10 py-4">
+              <OrderOnlineButton
+                variant="primary"
+                className="block w-full"
+              />
+            </div>
           </div>
         </div>
       )}

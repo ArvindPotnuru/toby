@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { siteConfig } from "@/lib/seo-config";
 import BrandLogo from "@/components/BrandLogo";
+import OrderOnlineButton from "@/components/OrderOnlineButton";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -69,8 +70,9 @@ export default function Hero() {
 
         <motion.div
           variants={itemVariants}
-          className="mt-10 flex flex-col items-center gap-3 sm:flex-row"
+          className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-center"
         >
+          <OrderOnlineButton variant="primary" className="w-full sm:w-auto" />
           <Link
             href="/menu"
             className="w-full rounded-none bg-cream px-8 py-3 text-center font-sans text-xs uppercase tracking-[0.2em] text-charcoal transition-colors hover:bg-warm-brown sm:w-auto"

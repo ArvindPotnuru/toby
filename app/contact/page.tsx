@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import ContactForm from "@/components/ContactForm";
 import MapEmbed from "@/components/MapEmbed";
+import RestaurantExterior from "@/components/RestaurantExterior";
+import { OrderOnlinePrompt } from "@/components/OrderOnlineButton";
 import { siteConfig } from "@/lib/seo-config";
 import Ornament from "@/components/Ornament";
 import {
@@ -124,6 +126,10 @@ export default function ContactPage() {
                 </div>
               </div>
             </div>
+
+            <OrderOnlinePrompt />
+
+            <RestaurantExterior variant="location" />
 
             <MapEmbed />
           </motion.div>

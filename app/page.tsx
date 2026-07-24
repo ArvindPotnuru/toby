@@ -6,6 +6,8 @@ import Hero from "@/components/Hero";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import MapEmbed from "@/components/MapEmbed";
 import Ornament from "@/components/Ornament";
+import RestaurantExterior from "@/components/RestaurantExterior";
+import { OrderOnlinePrompt } from "@/components/OrderOnlineButton";
 import { siteConfig } from "@/lib/seo-config";
 
 const values = [
@@ -62,6 +64,29 @@ export default function Home() {
   return (
     <>
       <Hero />
+
+      {/* Visit Toby Grill & Bar */}
+      <motion.section
+        variants={sectionVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-60px" }}
+        className="py-16 md:py-24"
+      >
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="mx-auto max-w-3xl text-center mb-10">
+            <Ornament className="mx-auto mb-6 h-7 w-auto text-gold" />
+            <h2 className="font-serif text-3xl md:text-4xl font-semibold text-gold mb-5">
+              Visit Toby Grill &amp; Bar
+            </h2>
+            <p className="text-cream/80 text-lg leading-relaxed">
+              Find us along Route 10 East in Succasunna. Look for our sign and
+              black awnings at {siteConfig.address.street}.
+            </p>
+          </div>
+          <RestaurantExterior variant="wide" />
+        </div>
+      </motion.section>
 
       {/* About — The Vision */}
       <motion.section
@@ -349,6 +374,7 @@ export default function Home() {
                   </a>
                 </div>
               </div>
+              <OrderOnlinePrompt className="mt-6" />
             </motion.div>
 
             <motion.div

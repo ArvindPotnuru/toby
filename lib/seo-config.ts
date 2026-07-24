@@ -26,6 +26,8 @@ export const siteConfig = {
     { display: "(862) 219-5199", tel: "+18622195199" },
   ],
   email: "admin@tobygrillandbar.com",
+  orderOnlineUrl:
+    "https://order.toasttab.com/online/toby-grill-and-bar-275-new-jersey-10-suite-230",
   openGraphImage: "/images/toby-logo.png",
   social: {
     instagram: "https://www.instagram.com/tobygrillandbar/",
