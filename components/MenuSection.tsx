@@ -26,24 +26,28 @@ function MenuItemRow({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.4, delay: index * 0.05 }}
-      className="mb-6"
+      className="mb-7"
     >
-      <div className="flex items-baseline gap-2">
-        <span className="font-sans text-cream shrink-0">{item.name}</span>
+      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+        <span className="min-w-0 flex-1 font-sans text-base font-bold leading-snug text-cream md:text-lg">
+          {item.name}
+        </span>
         {!hidePrice && (
           <>
             <span
-              className="flex-1 min-w-[1rem] border-b border-dotted border-cream/40 self-end mb-1"
+              className="hidden min-w-[1rem] flex-1 border-b border-dotted border-cream/40 self-end mb-1 sm:block"
               aria-hidden
             />
-            <span className="shrink-0 font-sans text-gold tabular-nums">
+            <span className="shrink-0 font-sans text-base tabular-nums text-gold md:text-lg">
               {formatPrice(item.price)}
             </span>
           </>
         )}
       </div>
       {item.description && (
-        <p className="mt-0.5 text-sm text-cream/70">{item.description}</p>
+        <p className="mt-1.5 text-[0.9375rem] italic leading-relaxed text-cream/80 md:text-base lg:text-lg">
+          {item.description}
+        </p>
       )}
     </motion.div>
   );
@@ -64,15 +68,17 @@ export default function MenuSection({ section }: { section: MenuSection }) {
     >
       <div className="mb-8">
         {isKids && kidsPrice && (
-          <p className="font-serif text-2xl md:text-3xl text-gold mb-1">
+          <p className="mb-1 font-serif text-3xl text-gold md:text-4xl">
             {kidsPrice}
           </p>
         )}
-        <h2 className="font-serif text-2xl md:text-3xl text-gold">
+        <h2 className="font-serif text-3xl text-gold md:text-4xl">
           {section.title}
         </h2>
         {section.note && (
-          <p className="mt-1 text-base text-cream/80 italic">{section.note}</p>
+          <p className="mt-2 text-base italic text-cream/80 md:text-lg">
+            {section.note}
+          </p>
         )}
       </div>
 
@@ -86,7 +92,7 @@ export default function MenuSection({ section }: { section: MenuSection }) {
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.4, delay: subIdx * 0.1 }}
             >
-              <h3 className="font-sans text-lg font-medium text-gold-light mb-4">
+              <h3 className="mb-4 font-sans text-xl font-medium text-gold-light md:text-2xl">
                 {subsection.title}
               </h3>
               <div>

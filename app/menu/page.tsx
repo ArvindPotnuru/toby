@@ -89,7 +89,7 @@ export default function MenuPage() {
                 key={id}
                 data-section={id}
                 onClick={() => scrollToSection(id)}
-                className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-medium transition-all ${
+                className={`shrink-0 rounded-full px-4 py-1.5 text-base font-medium transition-all ${
                   activeSection === id
                     ? "bg-gold text-charcoal"
                     : "text-cream/70 hover:text-cream hover:bg-cream/10"
@@ -107,7 +107,7 @@ export default function MenuPage() {
                 key={id}
                 data-section={id}
                 onClick={() => scrollToSection(id)}
-                className={`rounded-full px-4 py-1.5 text-sm font-medium transition-all ${
+                className={`rounded-full px-4 py-1.5 text-base font-medium transition-all ${
                   activeSection === id
                     ? "bg-gold text-charcoal"
                     : "text-cream/70 hover:text-cream hover:bg-cream/10"

@@ -228,7 +228,7 @@ export const menuSections: MenuSection[] = [
         name: "West Indies Goat",
         price: 24.0,
         description:
-          "Goat cooked to tenderness and served with creamy spinach, rice, and pita bread.",
+          "Goat cooked to tenderness and served with rice and pita bread.",
       },
     ],
   },
