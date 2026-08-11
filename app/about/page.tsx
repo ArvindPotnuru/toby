@@ -55,7 +55,7 @@ export default function AboutPage() {
           The Man Behind Toby Grill and Bar
         </h1>
         <p className="text-cream/80 text-lg max-w-2xl mx-auto leading-relaxed">
-          Chef Mahendra Singh is opening a new chapter in Succasunna: a
+          Chef Mahendra Singh welcomes guests to a new chapter in Succasunna: a
           neighborhood grill and sports bar shaped by 40+ years of experience,
           loyal Morris County guests, and a lifetime of hospitality.
         </p>
@@ -78,7 +78,7 @@ export default function AboutPage() {
         </div>
         <div className="rounded-2xl border border-cream/10 bg-charcoal-light p-8 md:p-10">
           <span className="inline-flex rounded-full border border-gold/60 px-4 py-1 text-xs font-medium text-gold-light tracking-[0.25em] uppercase mb-6">
-            Opening Soon
+            Now Open
           </span>
           <h2 className="font-serif text-3xl text-gold mb-5">
             The Chef Morris County Remembers
@@ -90,8 +90,8 @@ export default function AboutPage() {
             New Jersey before founding Cinnamon in Morris Plains in 2005.
           </p>
           <p className="mt-4 text-cream/70 leading-relaxed">
-            This portrait captures the chef Morris County guests remember while
-            Toby Grill and Bar prepares for its next chapter.
+            This portrait captures the chef Morris County guests remember as
+            Toby Grill and Bar welcomes guests to its next chapter.
           </p>
         </div>
       </motion.section>
@@ -127,7 +127,7 @@ export default function AboutPage() {
               how you make them feel.
             </p>
             <p>
-              {siteConfig.name} is my next chapter. It will be a family-friendly
+              {siteConfig.name} is my next chapter. It is a family-friendly
               neighborhood sports bar with home-style cooking, a warm dining
               room, and a menu made for regulars: soups, salads, appetizers,
               rice bowls, pasta, burgers, pizza, seafood, lamb rack, and comfort
@@ -137,7 +137,7 @@ export default function AboutPage() {
               To every customer, friend, and member of the community who has
               supported me over the last 20 years: thank you from the bottom of
               my heart. I am truly grateful for the opportunity to serve you,
-              and I look forward to welcoming you again soon.
+              and I look forward to welcoming you again.
             </p>
           </div>
         </div>
@@ -162,7 +162,7 @@ export default function AboutPage() {
           </div>
           <div className="rounded-xl border border-gold/30 bg-charcoal-light p-6 text-center">
             <p className="font-serif text-4xl text-gold mb-2">2026</p>
-            <p className="text-cream/75">A new chapter in Succasunna</p>
+            <p className="text-cream/75">Now open in Succasunna</p>
           </div>
         </div>
       </motion.section>
@@ -236,7 +236,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Coming Soon */}
+      {/* Now Open */}
       <motion.section
         variants={sectionVariants}
         initial="hidden"
@@ -246,17 +246,16 @@ export default function AboutPage() {
       >
         <div className="mx-auto max-w-3xl px-6 text-center">
           <span className="inline-flex rounded-full border border-gold/60 px-5 py-1.5 text-sm font-medium text-gold-light tracking-wider uppercase mb-6">
-            Coming Summer 2026
+            NOW OPEN
           </span>
           <h2 className="font-serif text-3xl md:text-4xl text-gold mb-6">
-            We&apos;re Getting Ready for You
+            We&apos;re Open — Come Join Us
           </h2>
           <p className="text-cream/80 text-lg leading-relaxed">
-            Our team is hard at work preparing an extraordinary dining
-            experience at {siteConfig.address.full}. From crafting the perfect
-            ambiance to perfecting every recipe on our menu, every detail is
-            being designed with you in mind. Stay tuned — something special is
-            coming.
+            Toby Grill and Bar is now open in Succasunna! Join us for
+            Italian-American favorites, fresh seafood, lamb, burgers,
+            handcrafted drinks, and warm hospitality. We look forward to
+            welcoming you.
           </p>
         </div>
       </motion.section>

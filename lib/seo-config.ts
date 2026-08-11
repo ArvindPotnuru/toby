@@ -11,7 +11,7 @@ export const siteConfig = {
   url: "https://tobygrillandbar.com",
   tagline: "Italian-American Fusion • Grill & Bar • Succasunna, NJ",
   description:
-    "Toby Grill and Bar — Chef Mahendra Singh's new Italian-American fusion restaurant and sports bar in Succasunna, NJ. A Morris County favorite with 40+ years of culinary experience returns Summer 2026.",
+    "Toby Grill and Bar is now open in Succasunna, NJ. Enjoy Italian-American favorites, seafood, lamb, burgers, rice bowls, handcrafted drinks, and warm neighborhood hospitality.",
   address: {
     street: "275 Route 10 East, Suite 230",
     city: "Succasunna",

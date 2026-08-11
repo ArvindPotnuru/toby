@@ -36,7 +36,7 @@ export default function Hero() {
           variants={itemVariants}
           className="mb-8 font-sans text-[0.7rem] uppercase tracking-[0.5em] text-cream/60"
         >
-          Coming Soon
+          NOW OPEN
         </motion.p>
 
         <motion.div variants={itemVariants} className="w-full px-2">
@@ -58,7 +58,7 @@ export default function Hero() {
           variants={itemVariants}
           className="mt-4 font-serif text-2xl italic text-cream md:text-3xl"
         >
-          Opening Summer 2026
+          Now Open in Succasunna
         </motion.p>
 
         <motion.p

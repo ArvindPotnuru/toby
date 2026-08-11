@@ -48,7 +48,7 @@ const chefHighlights = [
   "40+ years of hospitality and culinary leadership",
   "Former owner and guiding chef of Cinnamon in Morris Plains",
   "Known across Morris County for generous hospitality and loyal guests",
-  "Opening a new neighborhood sports bar with home-style cooking",
+  "Welcoming guests to a neighborhood sports bar with home-style cooking",
 ];
 
 const sectionVariants = {
@@ -133,12 +133,12 @@ export default function Home() {
               {siteConfig.name} is the next chapter from Chef Mahendra Singh,
               a familiar name to diners across Morris County. After more than
               40 years in hospitality and two decades welcoming guests at
-              Cinnamon in Morris Plains, Chef Mahendra is opening a new
-              neighborhood grill and sports bar built around the warmth,
+              Cinnamon in Morris Plains, Chef Mahendra now welcomes guests to
+              his new neighborhood grill and sports bar, built around the warmth,
               consistency, and personal care his guests know well.
             </p>
             <p>
-              This is not just another restaurant opening. It is Chef
+              This is not just another restaurant. It is Chef
               Mahendra&apos;s return to the dining room: a place where longtime
               customers can reconnect, new guests can discover his cooking, and
               families can gather for home-style food, familiar hospitality, and
@@ -147,9 +147,9 @@ export default function Home() {
             <p>
               The menu brings together Italian-American favorites, grilled
               salmon, lamb rack, rice bowls, seafood appetizers, and comfort
-              dishes designed for the whole table. As opening day gets closer, Chef
-              Mahendra and the team are preparing to welcome the community back
-              with the same heart that made him a local favorite.
+              dishes designed for the whole table. Chef Mahendra and the team
+              are excited to welcome the community with the same warmth and
+              hospitality that made him a local favorite.
             </p>
           </motion.div>
         </div>
@@ -300,7 +300,7 @@ export default function Home() {
         </div>
       </motion.section>
 
-      {/* Coming Soon */}
+      {/* Now Open */}
       <motion.section
         variants={sectionVariants}
         initial="hidden"
@@ -310,17 +310,16 @@ export default function Home() {
       >
         <div className="mx-auto max-w-3xl px-6 text-center">
           <span className="inline-flex rounded-full border border-gold/60 px-5 py-1.5 text-sm font-medium text-gold-light tracking-[0.3em] uppercase mb-6">
-            Coming Soon
+            NOW OPEN
           </span>
           <h2 className="font-serif text-3xl md:text-4xl text-gold mb-6">
-            We&apos;re Getting Ready for You
+            We&apos;re Open — Come Join Us
           </h2>
           <p className="text-cream/80 text-lg leading-relaxed">
-            Our team is hard at work preparing an extraordinary dining
-            experience at {siteConfig.address.full}. From crafting the perfect
-            ambiance to perfecting every recipe on our menu, every detail is
-            being designed with you in mind. Stay tuned — something special is
-            coming Summer 2026.
+            Toby Grill and Bar is now open in Succasunna! Join us for
+            Italian-American favorites, fresh seafood, lamb, burgers,
+            handcrafted drinks, and warm hospitality. We look forward to
+            welcoming you.
           </p>
         </div>
       </motion.section>
