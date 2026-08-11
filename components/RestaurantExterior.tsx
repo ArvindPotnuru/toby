@@ -6,23 +6,24 @@ type RestaurantExteriorProps = {
   priority?: boolean;
 };
 
+const exteriorImage = {
+  src: "/images/toby-grill-and-bar-front.jpg",
+  width: 1024,
+  height: 768,
+  alt: "Front entrance of Toby Grill & Bar in Succasunna, NJ",
+};
+
 const variants = {
   wide: {
-    src: "/images/toby-restaurant-exterior-night.jpg",
-    width: 1024,
-    height: 768,
-    alt: "Front entrance and sign of Toby Grill & Bar",
+    ...exteriorImage,
     containerClass:
       "aspect-[16/9] max-h-[240px] sm:max-h-[320px] md:max-h-[420px] lg:max-h-none",
-    imageClass: "object-cover object-center",
+    imageClass: "object-cover object-[center_40%]",
   },
   location: {
-    src: "/images/toby-restaurant-exterior-day.jpg",
-    width: 576,
-    height: 1024,
-    alt: "Front entrance and sign of Toby Grill & Bar",
+    ...exteriorImage,
     containerClass: "aspect-[4/3] sm:aspect-[16/10]",
-    imageClass: "object-cover object-[center_35%]",
+    imageClass: "object-cover object-[center_40%]",
   },
 } as const;
 
