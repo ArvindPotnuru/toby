@@ -21,6 +21,8 @@ export default function OrderOnlineButton({
   variant = "primary",
   className = "",
 }: OrderOnlineButtonProps) {
+  if (!siteConfig.onlineOrderingEnabled) return null;
+
   return (
     <a
       href={siteConfig.orderOnlineUrl}
@@ -35,6 +37,8 @@ export default function OrderOnlineButton({
 }
 
 export function OrderOnlinePrompt({ className = "" }: { className?: string }) {
+  if (!siteConfig.onlineOrderingEnabled) return null;
+
   return (
     <div
       className={`rounded-xl border border-cream/10 bg-charcoal-light p-6 text-center${className ? ` ${className}` : ""}`}
@@ -48,6 +52,8 @@ export function OrderOnlinePrompt({ className = "" }: { className?: string }) {
 }
 
 export function OrderOnlineSticky() {
+  if (!siteConfig.onlineOrderingEnabled) return null;
+
   return (
     <div
       className="fixed bottom-0 left-0 right-0 z-40 border-t border-cream/10 bg-charcoal/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-sm md:hidden"

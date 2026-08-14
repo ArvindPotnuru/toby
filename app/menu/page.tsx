@@ -6,6 +6,7 @@ import { menuSections } from "@/data/menu";
 import MenuSectionComponent from "@/components/MenuSection";
 import Ornament from "@/components/Ornament";
 import OrderOnlineButton from "@/components/OrderOnlineButton";
+import { siteConfig } from "@/lib/seo-config";
 
 export default function MenuPage() {
   const [activeSection, setActiveSection] = useState(menuSections[0].id);
@@ -71,9 +72,11 @@ export default function MenuPage() {
           Soups, salads, appetizers, pasta classics, rice bowls, burgers, pizza,
           drinks, and desserts — transcribed from the latest owner menu notes.
         </p>
-        <div className="mt-8">
-          <OrderOnlineButton variant="primary" />
-        </div>
+        {siteConfig.onlineOrderingEnabled && (
+          <div className="mt-8">
+            <OrderOnlineButton variant="primary" />
+          </div>
+        )}
       </motion.div>
 
       {/* Sticky section tabs */}
@@ -128,18 +131,20 @@ export default function MenuPage() {
           ))}
         </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mt-16 rounded-xl border border-gold/30 bg-charcoal-light p-6 md:p-8 text-center"
-        >
-          <p className="text-cream/80 leading-relaxed mb-6">
-            Prefer takeout? Order your favorites online through Toast.
-          </p>
-          <OrderOnlineButton variant="primary" />
-        </motion.div>
+        {siteConfig.onlineOrderingEnabled && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="mt-16 rounded-xl border border-gold/30 bg-charcoal-light p-6 md:p-8 text-center"
+          >
+            <p className="text-cream/80 leading-relaxed mb-6">
+              Prefer takeout? Order your favorites online through Toast.
+            </p>
+            <OrderOnlineButton variant="primary" />
+          </motion.div>
+        )}
 
         <motion.div
           initial={{ opacity: 0 }}

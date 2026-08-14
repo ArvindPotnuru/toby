@@ -64,9 +64,15 @@ export default function RootLayout({
       <body className="antialiased bg-charcoal text-cream font-sans">
         <JsonLd />
         <Navbar />
-        <main className="pb-20 md:pb-0">{children}</main>
+        <main
+          className={
+            siteConfig.onlineOrderingEnabled ? "pb-20 md:pb-0" : undefined
+          }
+        >
+          {children}
+        </main>
         <Footer />
-        <OrderOnlineSticky />
+        {siteConfig.onlineOrderingEnabled && <OrderOnlineSticky />}
       </body>
     </html>
   );

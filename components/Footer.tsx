@@ -42,9 +42,11 @@ export default function Footer() {
                 {siteConfig.email}
               </a>
             </p>
-            <div className="mt-5">
-              <OrderOnlineButton variant="outline" className="text-xs" />
-            </div>
+            {siteConfig.onlineOrderingEnabled && (
+              <div className="mt-5">
+                <OrderOnlineButton variant="outline" className="text-xs" />
+              </div>
+            )}
           </div>
 
           <div className="md:text-right">

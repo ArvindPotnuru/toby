@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import BrandLogo from "@/components/BrandLogo";
 import OrderOnlineButton from "@/components/OrderOnlineButton";
+import { siteConfig } from "@/lib/seo-config";
 
 const navLinks = [
   { href: "/about", label: "Chef Story" },
@@ -54,7 +55,9 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
-          <OrderOnlineButton variant="nav" />
+          {siteConfig.onlineOrderingEnabled && (
+            <OrderOnlineButton variant="nav" />
+          )}
           <Link
             href="/menu"
             className="rounded-none border border-cream px-5 py-2 font-sans text-xs uppercase tracking-[0.2em] text-cream transition-colors hover:bg-cream hover:text-charcoal"
@@ -120,12 +123,14 @@ export default function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <div className="border-b border-cream/10 py-4">
-              <OrderOnlineButton
-                variant="primary"
-                className="block w-full"
-              />
-            </div>
+            {siteConfig.onlineOrderingEnabled && (
+              <div className="border-b border-cream/10 py-4">
+                <OrderOnlineButton
+                  variant="primary"
+                  className="block w-full"
+                />
+              </div>
+            )}
           </div>
         </div>
       )}
