@@ -30,10 +30,6 @@ export const metadata: Metadata = {
   verification: {
     google: "zDbdPLmgith85CUwdUFHAPzRJDTx5W8osRGZ2l0fQao",
   },
-  icons: {
-    icon: "/images/toby-logo.png",
-    apple: "/images/toby-logo.png",
-  },
   ...(SITE_LIVE
     ? {}
     : { robots: { index: false, follow: false } }),
