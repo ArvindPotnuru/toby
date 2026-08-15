@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Toby Grill and Bar">
+  <!-- The same lotus crest path is used by components/Ornament.tsx as a section
+       divider. Keep the two in sync if the mark changes. -->
   <style>
     .mark { fill: #000000; }
     @media (prefers-color-scheme: dark) { .mark { fill: #ffffff; } }
