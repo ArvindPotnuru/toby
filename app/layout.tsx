@@ -4,12 +4,15 @@ import { SITE_LIVE, siteConfig } from "@/lib/seo-config";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
+import MotionProvider from "@/components/MotionProvider";
 import { OrderOnlineSticky } from "@/components/OrderOnlineButton";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  // 300 carries the large display headings; the heavier weights are still used
+  // by smaller headings and the menu.
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-serif",
   display: "swap",
 });
@@ -59,16 +62,18 @@ export default function RootLayout({
     <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
       <body className="antialiased bg-charcoal text-cream font-sans">
         <JsonLd />
-        <Navbar />
-        <main
-          className={
-            siteConfig.onlineOrderingEnabled ? "pb-20 md:pb-0" : undefined
-          }
-        >
-          {children}
-        </main>
-        <Footer />
-        {siteConfig.onlineOrderingEnabled && <OrderOnlineSticky />}
+        <MotionProvider>
+          <Navbar />
+          <main
+            className={
+              siteConfig.onlineOrderingEnabled ? "pb-20 md:pb-0" : undefined
+            }
+          >
+            {children}
+          </main>
+          <Footer />
+          {siteConfig.onlineOrderingEnabled && <OrderOnlineSticky />}
+        </MotionProvider>
       </body>
     </html>
   );

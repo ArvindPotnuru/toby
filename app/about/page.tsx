@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { siteConfig } from "@/lib/seo-config";
 import Ornament from "@/components/Ornament";
@@ -51,7 +52,7 @@ export default function AboutPage() {
         className="mx-auto max-w-4xl px-6 text-center mb-20"
       >
         <Ornament className="mx-auto mb-6 h-7 w-auto text-gold" />
-        <h1 className="font-serif text-4xl md:text-5xl font-semibold text-gold mb-6">
+        <h1 className="heading-xl text-gold mb-6">
           The Man Behind Toby Grill and Bar
         </h1>
         <p className="text-cream/80 text-lg max-w-2xl mx-auto leading-relaxed">
@@ -70,9 +71,12 @@ export default function AboutPage() {
         className="mx-auto grid max-w-5xl gap-8 px-6 mb-20 md:grid-cols-[0.85fr_1.15fr] md:items-center"
       >
         <div className="overflow-hidden rounded-2xl border border-gold/30 bg-charcoal-light">
-          <img
+          <Image
             src="/images/chef-mahendra-singh.png"
             alt="Chef Mahendra Singh, chef and owner of Toby Grill and Bar"
+            width={1024}
+            height={578}
+            sizes="(max-width: 768px) 100vw, 460px"
             className="h-full w-full object-cover"
           />
         </div>
@@ -80,7 +84,7 @@ export default function AboutPage() {
           <span className="inline-flex rounded-full border border-gold/60 px-4 py-1 text-xs font-medium text-gold-light tracking-[0.25em] uppercase mb-6">
             Now Open
           </span>
-          <h2 className="font-serif text-3xl text-gold mb-5">
+          <h2 className="heading-lg text-gold mb-5">
             The Chef Morris County Remembers
           </h2>
           <p className="text-cream/80 leading-relaxed">
@@ -105,7 +109,7 @@ export default function AboutPage() {
         className="mx-auto max-w-4xl px-6 mb-20"
       >
         <div className="rounded-xl border border-cream/10 bg-charcoal-light p-8 md:p-12">
-          <h2 className="font-serif text-2xl md:text-3xl text-gold mb-6">
+          <h2 className="heading-md text-gold mb-6">
             A Familiar Chef. A Fresh Beginning.
           </h2>
           <div className="space-y-5 text-cream/80 leading-relaxed">
@@ -176,7 +180,7 @@ export default function AboutPage() {
         className="mx-auto max-w-4xl px-6 mb-20"
       >
         <div className="rounded-xl border border-cream/10 bg-charcoal p-8 md:p-10">
-          <h2 className="font-serif text-2xl md:text-3xl text-gold mb-5">
+          <h2 className="heading-md text-gold mb-5">
             A Note to Our Guests
           </h2>
           <div className="space-y-4 text-cream/75 leading-relaxed">
@@ -209,7 +213,7 @@ export default function AboutPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="font-serif text-3xl md:text-4xl text-gold text-center mb-14"
+            className="heading-lg text-gold text-center mb-14"
           >
             What We Stand For
           </motion.h2>
@@ -224,7 +228,7 @@ export default function AboutPage() {
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
                 className="rounded-xl border border-cream/10 bg-charcoal p-6 md:p-8"
               >
-                <h3 className="font-serif text-xl text-cream mb-3">
+                <h3 className="heading-sm text-cream mb-3">
                   {value.title}
                 </h3>
                 <p className="text-cream/70 leading-relaxed">
@@ -248,7 +252,7 @@ export default function AboutPage() {
           <span className="inline-flex rounded-full border border-gold/60 px-5 py-1.5 text-sm font-medium text-gold-light tracking-wider uppercase mb-6">
             NOW OPEN
           </span>
-          <h2 className="font-serif text-3xl md:text-4xl text-gold mb-6">
+          <h2 className="heading-lg text-gold mb-6">
             We&apos;re Open — Come Join Us
           </h2>
           <p className="text-cream/80 text-lg leading-relaxed">

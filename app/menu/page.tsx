@@ -65,7 +65,7 @@ export default function MenuPage() {
         className="mx-auto max-w-4xl px-6 text-center mb-10"
       >
         <Ornament className="mx-auto mb-6 h-7 w-auto text-gold" />
-        <h1 className="font-serif text-4xl md:text-5xl font-semibold text-gold mb-4">
+        <h1 className="heading-xl text-gold mb-4">
           Our Menu
         </h1>
         <p className="text-cream/70 max-w-xl mx-auto">

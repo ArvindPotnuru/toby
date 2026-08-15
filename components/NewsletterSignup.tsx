@@ -69,7 +69,7 @@ export default function NewsletterSignup() {
       className="rounded-xl border border-gold/30 bg-charcoal-light p-8 shadow-xl md:p-10"
     >
       <div className="mx-auto max-w-xl text-center">
-        <h2 className="font-serif text-2xl text-cream md:text-3xl">
+        <h2 className="heading-md text-cream">
           Stay Connected with Toby
         </h2>
         <p className="mt-3 text-cream/80">

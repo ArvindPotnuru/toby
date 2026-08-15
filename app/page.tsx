@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import Hero from "@/components/Hero";
@@ -71,15 +72,15 @@ export default function Home() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-60px" }}
-        className="py-16 md:py-24"
+        className="py-24 md:py-32"
       >
         <div className="mx-auto max-w-6xl px-6">
-          <div className="mx-auto max-w-3xl text-center mb-10">
-            <Ornament className="mx-auto mb-6 h-7 w-auto text-gold" />
-            <h2 className="font-serif text-3xl md:text-4xl font-semibold text-gold mb-5">
+          <div className="mx-auto mb-14 max-w-2xl text-center">
+            <Ornament className="mx-auto mb-7 h-7 w-auto text-gold" />
+            <h2 className="heading-lg text-gold">
               Visit Toby Grill &amp; Bar
             </h2>
-            <p className="text-cream/80 text-lg leading-relaxed">
+            <p className="lede mt-6 text-cream/75">
               Find us along Route 10 East in Succasunna. Look for our sign and
               black awnings at {siteConfig.address.street}.
             </p>
@@ -94,40 +95,42 @@ export default function Home() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-60px" }}
-        className="mx-auto max-w-4xl px-6 py-20 md:py-28 text-center"
+        className="border-t border-cream/10 py-24 text-center md:py-32"
       >
-        <Ornament className="mx-auto mb-6 h-7 w-auto text-gold" />
-        <h2 className="font-serif text-3xl md:text-4xl font-semibold text-gold mb-6">
-          Little Italy Meets the Neighborhood Grill
-        </h2>
-        <p className="text-cream/80 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
-          Experience Italian-American fusion in a lively grill-and-bar setting.
-          At {siteConfig.name}, pasta classics, grilled salmon, lamb rack, and
-          house-made dishes share the menu with burgers, rice bowls, and a
-          welcoming room built for date nights, family dinners, and
-          celebrations.
-        </p>
+        <div className="mx-auto max-w-3xl px-6">
+          <Ornament className="mx-auto mb-7 h-7 w-auto text-gold" />
+          <h2 className="heading-lg text-gold">
+            Little Italy Meets the Neighborhood Grill
+          </h2>
+          <p className="lede mx-auto mt-7 max-w-2xl text-cream/75">
+            Experience Italian-American fusion in a lively grill-and-bar setting.
+            At {siteConfig.name}, pasta classics, grilled salmon, lamb rack, and
+            house-made dishes share the menu with burgers, rice bowls, and a
+            welcoming room built for date nights, family dinners, and
+            celebrations.
+          </p>
+        </div>
       </motion.section>
 
       {/* Our Story */}
-      <section className="bg-charcoal-light py-20 md:py-28">
-        <div className="mx-auto max-w-4xl px-6">
-          <motion.h2
+      <section className="bg-charcoal-light py-24 md:py-32">
+        <div className="mx-auto max-w-3xl px-6">
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="font-serif text-3xl md:text-4xl text-gold text-center mb-10"
+            className="mb-12 text-center"
           >
-            Our Story
-          </motion.h2>
+            <h2 className="heading-lg text-gold">Our Story</h2>
+          </motion.div>
 
           <motion.div
             variants={sectionVariants}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-60px" }}
-            className="space-y-5 text-cream/80 text-lg leading-relaxed"
+            className="space-y-6 text-lg leading-[1.85] text-cream/75"
           >
             <p>
               {siteConfig.name} is the next chapter from Chef Mahendra Singh,
@@ -161,31 +164,32 @@ export default function Home() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-60px" }}
-        className="py-20 md:py-28"
+        className="py-24 md:py-32"
       >
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-          <div className="overflow-hidden rounded-2xl border border-gold/30 bg-charcoal-light">
-            <img
+        <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
+          <div className="overflow-hidden border border-cream/10 bg-charcoal-light">
+            <Image
               src="/images/chef-mahendra-singh.png"
               alt="Chef Mahendra Singh"
+              width={1024}
+              height={578}
+              sizes="(max-width: 1024px) 100vw, 500px"
               className="h-full w-full object-cover"
             />
           </div>
 
-          <div className="rounded-2xl border border-gold/30 bg-charcoal-light p-8 md:p-10">
-            <span className="inline-flex rounded-full border border-gold/60 px-4 py-1 text-xs font-medium text-gold-light tracking-[0.25em] uppercase mb-6">
-              Chef & Owner
-            </span>
-            <h2 className="font-serif text-3xl md:text-4xl text-gold mb-5">
+          <div>
+            <p className="eyebrow text-gold-light">Chef &amp; Owner</p>
+            <h2 className="heading-lg mt-6 text-gold">
               Mahendra Singh Is Back
             </h2>
-            <p className="text-cream/80 leading-relaxed">
+            <p className="mt-7 text-lg leading-[1.85] text-cream/75">
               For many Morris County guests, Chef Mahendra is more than a chef.
               He is the person who remembered their families, their favorite
               dishes, and the way a good meal can turn into a tradition. Toby
               Grill and Bar brings that spirit into a fresh new setting.
             </p>
-            <p className="mt-4 text-cream/70 leading-relaxed">
+            <p className="mt-5 text-lg leading-[1.85] text-cream/65">
               Local coverage has traced his path from Jaipur and five-star hotel
               training to Philadelphia, New York City, Pittsburgh, Edison, and
               finally Morris Plains, where he became known as the chef-owner who
@@ -193,13 +197,13 @@ export default function Home() {
             </p>
             <Link
               href="/about"
-              className="mt-8 inline-block rounded-md bg-gold px-7 py-3 font-medium text-charcoal transition-colors hover:bg-gold-light focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-charcoal"
+              className="mt-9 inline-block rounded-none border border-cream px-8 py-3.5 font-sans text-[0.7rem] uppercase tracking-[0.28em] text-cream transition-colors duration-300 hover:bg-cream hover:text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
             >
               Read Mahendra&apos;s Story
             </Link>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-2">
+          <div className="grid gap-px border border-cream/10 bg-cream/10 sm:grid-cols-2 lg:col-span-2">
             {chefHighlights.map((item, idx) => (
               <motion.div
                 key={item}
@@ -207,9 +211,9 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.4, delay: idx * 0.08 }}
-                className="rounded-xl border border-cream/10 bg-charcoal-light p-6"
+                className="bg-charcoal p-7"
               >
-                <p className="text-cream/80 leading-relaxed">{item}</p>
+                <p className="leading-relaxed text-cream/75">{item}</p>
               </motion.div>
             ))}
           </div>
@@ -217,19 +221,19 @@ export default function Home() {
       </motion.section>
 
       {/* What We Stand For */}
-      <section className="py-20 md:py-28">
+      <section className="border-t border-cream/10 py-24 md:py-32">
         <div className="mx-auto max-w-5xl px-6">
-          <motion.h2
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="font-serif text-3xl md:text-4xl text-gold text-center mb-14"
+            className="mb-16 text-center"
           >
-            What We Stand For
-          </motion.h2>
+            <h2 className="heading-lg text-gold">What We Stand For</h2>
+          </motion.div>
 
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="grid gap-10 sm:grid-cols-2 sm:gap-x-14 sm:gap-y-12">
             {values.map((value, idx) => (
               <motion.div
                 key={value.title}
@@ -237,12 +241,10 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="rounded-xl border border-cream/10 bg-charcoal-light p-6 md:p-8"
+                className="border-t border-cream/15 pt-7"
               >
-                <h3 className="font-serif text-xl text-cream mb-3">
-                  {value.title}
-                </h3>
-                <p className="text-cream/70 leading-relaxed">
+                <h3 className="heading-sm text-cream">{value.title}</h3>
+                <p className="mt-4 leading-[1.8] text-cream/70">
                   {value.description}
                 </p>
               </motion.div>
@@ -257,24 +259,22 @@ export default function Home() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-60px" }}
-        className="bg-charcoal-light py-20 md:py-28"
+        className="bg-charcoal-light py-24 md:py-32"
       >
         <div className="mx-auto max-w-5xl px-6">
-          <div className="mx-auto max-w-3xl text-center mb-12">
-            <span className="inline-flex rounded-full border border-gold/60 px-5 py-1.5 text-sm font-medium text-gold-light tracking-[0.3em] uppercase mb-6">
-              Menu
-            </span>
-            <h2 className="font-serif text-3xl md:text-4xl text-gold mb-6">
+          <div className="mx-auto mb-14 max-w-2xl text-center">
+            <p className="eyebrow text-gold-light">Menu</p>
+            <h2 className="heading-lg mt-6 text-gold">
               From the Grill to the Table
             </h2>
-            <p className="text-cream/80 text-lg leading-relaxed">
+            <p className="lede mt-6 text-cream/75">
               A menu built from the owner&apos;s notes: soups, salads, seafood
               appetizers, pasta classics, lamb rack, rice bowls, burgers, pizza,
               drinks, and desserts.
             </p>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-px border border-cream/10 bg-cream/10 sm:grid-cols-2">
             {menuHighlights.map((item, idx) => (
               <motion.div
                 key={item}
@@ -282,17 +282,17 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.4, delay: idx * 0.08 }}
-                className="rounded-xl border border-cream/10 bg-charcoal p-5 text-cream/80"
+                className="bg-charcoal-light p-7 leading-relaxed text-cream/75"
               >
                 {item}
               </motion.div>
             ))}
           </div>
 
-          <div className="mt-10 text-center">
+          <div className="mt-14 text-center">
             <Link
               href="/menu"
-              className="inline-block rounded-md bg-gold px-8 py-3 font-medium text-charcoal transition-colors hover:bg-gold-light focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-charcoal"
+              className="inline-block rounded-none bg-cream px-10 py-4 font-sans text-[0.7rem] uppercase tracking-[0.28em] text-charcoal transition-colors duration-300 hover:bg-warm-brown focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal-light"
             >
               View Full Menu
             </Link>
@@ -300,80 +300,86 @@ export default function Home() {
         </div>
       </motion.section>
 
-      {/* Now Open */}
-      <motion.section
-        variants={sectionVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-60px" }}
-        className="bg-charcoal-light py-20 md:py-28"
-      >
-        <div className="mx-auto max-w-3xl px-6 text-center">
-          <span className="inline-flex rounded-full border border-gold/60 px-5 py-1.5 text-sm font-medium text-gold-light tracking-[0.3em] uppercase mb-6">
-            NOW OPEN
-          </span>
-          <h2 className="font-serif text-3xl md:text-4xl text-gold mb-6">
+      {/*
+        Now Open — a dark photographic band that echoes the hero, so the page
+        returns to the photography once before settling into the practical
+        details below.
+      */}
+      <section className="relative overflow-hidden bg-[#0a0806] py-28 md:py-36">
+        <Image
+          src="/images/toby-front-2.jpg"
+          alt="Toby Grill and Bar at night with its sign lit above the dining room windows"
+          fill
+          sizes="100vw"
+          // Biased low so the text sits over the dark entrance and windows
+          // rather than across the illuminated sign lettering.
+          className="object-cover object-[center_72%]"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-b from-[#0a0806]/82 via-[#0a0806]/74 to-[#0a0806]/88"
+          aria-hidden
+        />
+        <motion.div
+          variants={sectionVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-60px" }}
+          className="relative mx-auto max-w-2xl px-6 text-center"
+        >
+          <p className="eyebrow text-white/70">Now Open</p>
+          <h2 className="heading-lg mt-6 text-white">
             We&apos;re Open — Come Join Us
           </h2>
-          <p className="text-cream/80 text-lg leading-relaxed">
+          <p className="lede mt-7 text-white/80">
             Toby Grill and Bar is now open in Succasunna! Join us for
             Italian-American favorites, fresh seafood, lamb, burgers,
             handcrafted drinks, and warm hospitality. We look forward to
             welcoming you.
           </p>
-        </div>
-      </motion.section>
+        </motion.div>
+      </section>
 
       {/* Find Us */}
-      <section className="py-20 md:py-28">
+      <section className="py-24 md:py-32">
         <div className="mx-auto max-w-5xl px-6">
-          <motion.h2
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="font-serif text-3xl md:text-4xl text-gold text-center mb-14"
+            className="mb-16 text-center"
           >
-            Find Us
-          </motion.h2>
+            <h2 className="heading-lg text-gold">Find Us</h2>
+          </motion.div>
 
-          <div className="grid gap-8 md:grid-cols-2">
+          <div className="grid gap-10 md:grid-cols-2 md:gap-12">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="rounded-xl border border-cream/10 bg-charcoal-light p-8"
             >
-              <h3 className="font-serif text-xl text-cream mb-6">
-                Hours & Location
-              </h3>
-              <div className="space-y-4 text-cream/80">
+              <h3 className="heading-sm text-cream">Hours &amp; Location</h3>
+              <div className="mt-7 space-y-6 text-cream/80">
                 <div>
-                  <p className="text-gold-light font-medium text-sm uppercase tracking-wider mb-1">
-                    Address
-                  </p>
+                  <p className="eyebrow mb-2 text-gold-light">Address</p>
                   <p>{siteConfig.address.full}</p>
                 </div>
                 <div>
-                  <p className="text-gold-light font-medium text-sm uppercase tracking-wider mb-1">
-                    Hours
-                  </p>
+                  <p className="eyebrow mb-2 text-gold-light">Hours</p>
                   <p>{siteConfig.hours}</p>
                 </div>
                 <div>
-                  <p className="text-gold-light font-medium text-sm uppercase tracking-wider mb-1">
-                    Email
-                  </p>
+                  <p className="eyebrow mb-2 text-gold-light">Email</p>
                   <a
                     href={`mailto:${siteConfig.email}`}
-                    className="hover:text-gold-light transition-colors"
+                    className="transition-colors hover:text-gold-light"
                   >
                     {siteConfig.email}
                   </a>
                 </div>
               </div>
-              <OrderOnlinePrompt className="mt-6" />
+              <OrderOnlinePrompt className="mt-8" />
             </motion.div>
 
             <motion.div
@@ -389,7 +395,7 @@ export default function Home() {
       </section>
 
       {/* Newsletter CTA */}
-      <section className="pb-20 md:pb-28">
+      <section className="pb-24 md:pb-32">
         <div className="mx-auto max-w-3xl px-6">
           <NewsletterSignup />
         </div>

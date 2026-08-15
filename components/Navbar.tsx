@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import BrandLogo from "@/components/BrandLogo";
 import OrderOnlineButton from "@/components/OrderOnlineButton";
@@ -14,6 +15,7 @@ const navLinks = [
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -25,6 +27,14 @@ export default function Navbar() {
   }, []);
 
   const solid = isScrolled || isOpen;
+
+  /**
+   * Only the homepage has a photographic hero behind the header, and only until
+   * the visitor scrolls. In that state the header sits transparent over the
+   * photograph in white; everywhere else it keeps the existing ivory/black
+   * treatment.
+   */
+  const overHero = pathname === "/" && !solid;
 
   return (
     <nav
@@ -41,7 +51,11 @@ export default function Navbar() {
           className="flex shrink-0 items-center py-1"
           aria-label="Toby Grill and Bar — home"
         >
-          <BrandLogo size="header" priority />
+          <BrandLogo
+            size="header"
+            tone={overHero ? "light" : "ink"}
+            priority
+          />
         </Link>
 
         {/* Desktop navigation */}
@@ -50,7 +64,11 @@ export default function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className="font-sans text-xs uppercase tracking-[0.2em] text-cream/80 transition-colors hover:text-cream"
+              className={`font-sans text-xs uppercase tracking-[0.2em] transition-colors ${
+                overHero
+                  ? "text-white/85 hover:text-white"
+                  : "text-cream/80 hover:text-cream"
+              }`}
             >
               {link.label}
             </Link>
@@ -60,7 +78,11 @@ export default function Navbar() {
           )}
           <Link
             href="/menu"
-            className="rounded-none border border-cream px-5 py-2 font-sans text-xs uppercase tracking-[0.2em] text-cream transition-colors hover:bg-cream hover:text-charcoal"
+            className={`rounded-none border px-5 py-2 font-sans text-xs uppercase tracking-[0.2em] transition-colors ${
+              overHero
+                ? "border-white/70 text-white hover:bg-white hover:text-[#0a0806]"
+                : "border-cream text-cream hover:bg-cream hover:text-charcoal"
+            }`}
           >
             View Menu
           </Link>
@@ -73,7 +95,9 @@ export default function Navbar() {
           aria-expanded={isOpen}
           aria-controls="mobile-menu"
           aria-label={isOpen ? "Close menu" : "Open menu"}
-          className="flex h-10 w-10 items-center justify-center text-cream md:hidden"
+          className={`flex h-10 w-10 items-center justify-center md:hidden ${
+            overHero ? "text-white" : "text-cream"
+          }`}
         >
           <span className="sr-only">Menu</span>
           {isOpen ? (

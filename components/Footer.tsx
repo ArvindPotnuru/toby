@@ -50,7 +50,7 @@ export default function Footer() {
           </div>
 
           <div className="md:text-right">
-            <h3 className="font-serif text-lg text-cream mb-4">Follow Us</h3>
+            <h3 className="heading-sm text-cream mb-4">Follow Us</h3>
             <div className="flex gap-4 md:justify-end">
               <a
                 href={siteConfig.social.instagram}

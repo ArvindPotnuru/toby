@@ -68,11 +68,11 @@ export default function MenuSection({ section }: { section: MenuSection }) {
     >
       <div className="mb-8">
         {isKids && kidsPrice && (
-          <p className="mb-1 font-serif text-3xl text-gold md:text-4xl">
+          <p className="mb-1 heading-md text-gold">
             {kidsPrice}
           </p>
         )}
-        <h2 className="font-serif text-3xl text-gold md:text-4xl">
+        <h2 className="heading-lg text-gold">
           {section.title}
         </h2>
         {section.note && (

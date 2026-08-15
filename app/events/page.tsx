@@ -38,7 +38,7 @@ export default function EventsPage() {
         className="mx-auto max-w-4xl px-6 text-center mb-20"
       >
         <Ornament className="mx-auto mb-6 h-7 w-auto text-gold" />
-        <h1 className="font-serif text-4xl md:text-5xl font-semibold text-gold mb-6">
+        <h1 className="heading-xl text-gold mb-6">
           Events & Private Dining
         </h1>
         <p className="text-cream/80 text-lg max-w-2xl mx-auto leading-relaxed">
@@ -59,7 +59,7 @@ export default function EventsPage() {
               transition={{ duration: 0.5, delay: idx * 0.1 }}
               className="rounded-xl border border-cream/10 bg-charcoal-light p-8 hover:border-gold/30 transition-colors"
             >
-              <h3 className="font-serif text-xl text-gold mb-4">
+              <h3 className="heading-sm text-gold mb-4">
                 {item.title}
               </h3>
               <p className="text-cream/70 leading-relaxed">

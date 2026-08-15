@@ -24,7 +24,7 @@ export default function ContactPage() {
         className="mx-auto max-w-4xl px-6 text-center mb-14"
       >
         <Ornament className="mx-auto mb-6 h-7 w-auto text-gold" />
-        <h1 className="font-serif text-4xl md:text-5xl font-semibold text-gold mb-4">
+        <h1 className="heading-xl text-gold mb-4">
           Get in Touch
         </h1>
         <p className="text-cream/70 max-w-xl mx-auto">
@@ -43,7 +43,7 @@ export default function ContactPage() {
             className="space-y-8"
           >
             <div className="rounded-xl border border-cream/10 bg-charcoal-light p-8">
-              <h2 className="font-serif text-xl text-cream mb-6">
+              <h2 className="heading-sm text-cream mb-6">
                 Location & Hours
               </h2>
               <div className="space-y-5 text-cream/80">

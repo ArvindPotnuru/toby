@@ -85,7 +85,7 @@ export default function ContactForm() {
         animate={{ opacity: 1, scale: 1 }}
         className="rounded-lg bg-charcoal-light border border-gold/30 p-8 text-center"
       >
-        <p className="font-serif text-xl text-gold">Message sent.</p>
+        <p className="heading-sm text-gold">Message sent.</p>
         <p className="mt-2 text-cream/80">
           We will get back to you as soon as possible.
         </p>
