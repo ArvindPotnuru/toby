@@ -5,15 +5,6 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { siteConfig } from "@/lib/seo-config";
 
-/**
- * "Italian-American Fusion" would otherwise break after the hyphen, leaving a
- * dangling "Italian-" on the first line. Holding everything but the last word
- * together forces the intended two-line break without hard-coding the copy.
- */
-const cuisineWords = siteConfig.cuisine.split(" ");
-const cuisineLead = cuisineWords.slice(0, -1).join(" ");
-const cuisineLastWord = cuisineWords[cuisineWords.length - 1];
-
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
@@ -65,18 +56,9 @@ export default function Hero() {
           Now Open
         </motion.p>
 
-        <motion.h1
-          variants={itemVariants}
-          className="display-hero mt-7 text-white hero-type-shadow"
-        >
-          <span className="sr-only">{siteConfig.name} — </span>
-          <span className="whitespace-nowrap">{cuisineLead}</span>{" "}
-          {cuisineLastWord}
-        </motion.h1>
-
         <motion.div
           variants={itemVariants}
-          className="mt-8 flex items-center justify-center gap-5"
+          className="mt-7 flex items-center justify-center gap-5"
           aria-hidden
         >
           <span className="h-px w-12 bg-white/35" />
@@ -84,13 +66,19 @@ export default function Hero() {
           <span className="h-px w-12 bg-white/35" />
         </motion.div>
 
-        <motion.p
+        {/*
+          This line carries the hero on its own, so it is the page's h1. The
+          restaurant name is included for screen readers and search engines,
+          since the visible wordmark lives in the header.
+        */}
+        <motion.h1
           variants={itemVariants}
-          className="mt-8 max-w-xl font-sans text-base leading-relaxed text-white/85 hero-type-shadow sm:text-lg"
+          className="heading-xl mx-auto mt-8 max-w-2xl text-white hero-type-shadow"
         >
+          <span className="sr-only">{siteConfig.name} — </span>
           A neighborhood grill &amp; bar in {siteConfig.address.city}, New
           Jersey
-        </motion.p>
+        </motion.h1>
 
         <motion.div
           variants={itemVariants}
