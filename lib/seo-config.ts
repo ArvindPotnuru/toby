@@ -5,6 +5,16 @@
  */
 export const SITE_LIVE = true;
 
+/**
+ * Temporary: the printed menu has changed substantially, so the transcribed
+ * menu in data/menu.ts is out of date and is not shown. While this is true the
+ * /menu page and the homepage menu section both say "Coming Soon".
+ *
+ * To restore the menu: update data/menu.ts, then set this to false. Nothing
+ * else needs changing — the full menu markup is still in place behind it.
+ */
+export const MENU_COMING_SOON = true;
+
 export const siteConfig = {
   name: "Toby Grill and Bar",
   domain: "tobygrillandbar.com",

@@ -6,9 +6,65 @@ import { menuSections } from "@/data/menu";
 import MenuSectionComponent from "@/components/MenuSection";
 import Ornament from "@/components/Ornament";
 import OrderOnlineButton from "@/components/OrderOnlineButton";
-import { siteConfig } from "@/lib/seo-config";
+import { siteConfig, MENU_COMING_SOON } from "@/lib/seo-config";
 
 export default function MenuPage() {
+  // Both states are kept in place so restoring the menu is one flag flip.
+  return MENU_COMING_SOON ? <MenuComingSoon /> : <FullMenu />;
+}
+
+function MenuComingSoon() {
+  return (
+    <div className="flex min-h-screen flex-col items-center justify-center px-6 pt-28 pb-24 text-center">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className="mx-auto max-w-xl"
+      >
+        <Ornament className="mx-auto mb-8 h-8 w-auto text-gold" />
+
+        <p className="eyebrow text-gold-light">Coming Soon</p>
+
+        <h1 className="heading-xl mt-6 text-gold">Our Menu</h1>
+
+        <p className="lede mx-auto mt-7 max-w-lg text-cream/75">
+          Our kitchen has been busy reworking the menu — look forward to
+          something exciting. The new menu will be posted here shortly.
+        </p>
+
+        <div className="mx-auto mt-12 max-w-sm border-t border-cream/15 pt-9">
+          <p className="text-cream/70">
+            In the meantime, give us a call and we&apos;ll happily talk you
+            through what we&apos;re serving today.
+          </p>
+
+          <div className="mt-6 flex flex-col items-center gap-3">
+            {siteConfig.phones.map((phone) => (
+              <a
+                key={phone.tel}
+                href={`tel:${phone.tel}`}
+                className="heading-sm text-gold transition-colors hover:text-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
+              >
+                {phone.display}
+              </a>
+            ))}
+          </div>
+
+          <p className="mt-8 text-sm text-cream/60">{siteConfig.hours}</p>
+        </div>
+
+        {siteConfig.onlineOrderingEnabled && (
+          <div className="mt-10">
+            <OrderOnlineButton variant="primary" />
+          </div>
+        )}
+      </motion.div>
+    </div>
+  );
+}
+
+function FullMenu() {
   const [activeSection, setActiveSection] = useState(menuSections[0].id);
   const observerRef = useRef<IntersectionObserver | null>(null);
   const tabsContainerRef = useRef<HTMLDivElement>(null);
