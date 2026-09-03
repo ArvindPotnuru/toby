@@ -300,8 +300,14 @@ export const menuSections: MenuSection[] = [
 /** The crossed-wheat symbol's legend, printed at the foot of the menu. */
 export const menuGlutenFreeLegend = "Gluten Free";
 
-/*
- * The printed menu also carries the allergy notice and the raw/undercooked
- * consumer advisory, and the WiFi credentials. Those are deliberately not
- * published on the website.
+/**
+ * The allergy notice and the raw/undercooked consumer advisory, verbatim from
+ * the foot of the printed menu. The advisory is a health-code requirement on
+ * menus in many jurisdictions, so it is published here too.
  */
+export const menuDisclaimers = [
+  "Please inform your server of any allergies.",
+  "Consuming raw or undercooked meat, poultry, seafood, shellfish, or eggs may increase your risk of foodborne illness.",
+];
+
+/* The WiFi credentials are also printed on the menu but are not published here. */

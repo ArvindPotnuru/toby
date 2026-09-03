@@ -133,9 +133,9 @@ export default function AboutPage() {
             <p>
               {siteConfig.name} is my next chapter. It is a family-friendly
               neighborhood sports bar with home-style cooking, a warm dining
-              room, and a menu made for regulars: soups, salads, appetizers,
-              rice bowls, pasta, burgers, pizza, seafood, lamb rack, and comfort
-              dishes that bring people together.
+              room, and a menu made for regulars: soups, salads, starters,
+              rice bowls, pasta, burgers, pizza, seafood, lamb shank, and
+              comfort dishes that bring people together.
             </p>
             <p>
               To every customer, friend, and member of the community who has

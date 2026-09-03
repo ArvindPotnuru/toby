@@ -2,7 +2,11 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { menuSections, menuGlutenFreeLegend } from "@/data/menu";
+import {
+  menuSections,
+  menuDisclaimers,
+  menuGlutenFreeLegend,
+} from "@/data/menu";
 import MenuSectionComponent from "@/components/MenuSection";
 import GlutenFreeMark from "@/components/GlutenFreeMark";
 import Ornament from "@/components/Ornament";
@@ -102,6 +106,15 @@ export default function MenuPage() {
             <GlutenFreeMark className="text-base" />
             {menuGlutenFreeLegend}
           </p>
+
+          {menuDisclaimers.map((note) => (
+            <p
+              key={note}
+              className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-cream/60"
+            >
+              {note}
+            </p>
+          ))}
         </div>
       </div>
     </div>

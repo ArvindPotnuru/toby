@@ -21,13 +21,13 @@ const values = [
   {
     title: "House-Made & Scratch",
     description:
-      "Slow-simmered sauces, house-made ravioli, and meatballs — we put craftsmanship on every plate.",
+      "Slow-simmered sauces, housemade salmon cakes, and homemade pita — we put craftsmanship on every plate.",
     icon: "✦",
   },
   {
     title: "Grill & Bar",
     description:
-      "Lamb rack, seafood, and signature entrées — bold flavors rooted in the American grill tradition.",
+      "Steak frites, lamb shank, and signature entrées — bold flavors rooted in the American grill tradition.",
     icon: "🔥",
   },
   {
@@ -97,10 +97,10 @@ export default function Home() {
           </h2>
           <p className="lede mx-auto mt-7 max-w-2xl text-cream/75">
             Experience Italian-American fusion in a lively grill-and-bar setting.
-            At {siteConfig.name}, pasta classics, grilled salmon, lamb rack, and
-            house-made dishes share the menu with burgers, rice bowls, and a
-            welcoming room built for date nights, family dinners, and
-            celebrations.
+            At {siteConfig.name}, pasta classics, pan roasted salmon, lamb
+            shank, and housemade starters share the menu with burgers, rice
+            bowls, and a welcoming room built for date nights, family dinners,
+            and celebrations.
           </p>
         </div>
       </motion.section>
@@ -141,8 +141,8 @@ export default function Home() {
               a lively bar atmosphere.
             </p>
             <p>
-              The menu brings together Italian-American favorites, grilled
-              salmon, lamb rack, rice bowls, seafood appetizers, and comfort
+              The menu brings together Italian-American favorites, pan roasted
+              salmon, lamb shank, rice bowls, seafood starters, and comfort
               dishes designed for the whole table. Chef Mahendra and the team
               are excited to welcome the community with the same warmth and
               hospitality that made him a local favorite.
