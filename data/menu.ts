@@ -1,323 +1,307 @@
+/**
+ * Transcribed verbatim from "Toby Menu NEW.pdf" — the kitchen's own menu is the
+ * source of truth. Item names, prices, descriptions, and option lists are
+ * reproduced exactly as printed, including lowercase descriptions and the
+ * menu's own spellings ("Margarita", "tempuraed", "pico de gallo"). Do not
+ * "correct" this copy.
+ *
+ * Prices are printed on the menu as plain integers ("Hummus | 10"); the
+ * currency symbol is added when rendering.
+ *
+ * `glutenFree` follows the crossed-wheat symbol printed on the menu. Its
+ * placement was read off the marker coordinates in the PDF, not inferred:
+ * exactly six items carry it, and Caesar Salad (homemade crouton) and French
+ * Onion Soup deliberately do not.
+ */
+
 export type MenuItem = {
   name: string;
-  price: number | string;
+  price: number;
   description?: string;
+  glutenFree?: boolean;
+  /** Option list printed directly beneath this item — the wing sauces. */
+  options?: string[];
 };
 
-export type MenuSubsection = {
-  title: string;
+/**
+ * An option list printed under a group of items: salad add-ons, dressings,
+ * pizza toppings, the handhelds substitutions. `label` is only set where the
+ * menu prints a heading above the lines; `srLabel` names the unlabelled ones
+ * for screen readers without adding visible copy.
+ */
+export type MenuNote = {
+  label?: string;
+  srLabel?: string;
+  lines: string[];
+  glutenFree?: boolean;
+};
+
+/**
+ * A labelled run of items inside a section. Only used where a section mixes
+ * two kinds of dish and the options below apply to just one of them — the
+ * add-ons and dressings are for the salads, not the soups.
+ */
+export type MenuGroup = {
+  title?: string;
   items: MenuItem[];
+  notes?: MenuNote[];
 };
 
 export type MenuSection = {
   id: string;
   title: string;
-  note?: string;
-  subsections?: MenuSubsection[];
   items?: MenuItem[];
+  groups?: MenuGroup[];
+  notes?: MenuNote[];
 };
 
 export const menuSections: MenuSection[] = [
   {
+    id: "starters",
+    title: "STARTERS",
+    items: [
+      {
+        name: "Hummus",
+        price: 10,
+        description: "chickpea hummus, pita, green olives, carrot, celery",
+      },
+      {
+        name: "Salmon Cakes",
+        price: 15,
+        description: "housemade salmon cakes, tartar sauce",
+      },
+      {
+        name: "Garlic Shrimp",
+        price: 14,
+        description: "jumbo shrimp, garlic, butter, white wine, garlic pita",
+      },
+      {
+        name: "Chicken Potstickers",
+        price: 10,
+        description: "chicken, green onion, peppers, soy ginger sauce",
+      },
+      {
+        name: "Onion Rings",
+        price: 8,
+        description: "chickpea tempuraed onion rings, sriracha ketchup",
+      },
+      {
+        name: "Mozzarella Sticks",
+        price: 9,
+        description: "breaded cheese sticks, marinara",
+      },
+      {
+        name: "Vegetable Spring Rolls",
+        price: 9,
+        description:
+          "cabbage, bean sprout, carrot, green onion, wonton, soy ginger sauce",
+      },
+      {
+        name: "Eggplant Rollatini",
+        price: 14,
+        description:
+          "eggplant, whipped ricotta, spinach, mozzarella, marinara",
+      },
+      {
+        name: "Fried Shrimp",
+        price: 15,
+        description: "jumbo shrimp, seasoned bread crumbs, tartar sauce",
+      },
+      {
+        // U+26A1 exactly as printed, with no spaces and no emoji presentation
+        // selector.
+        name: "TGB⚡Wings",
+        price: 10,
+        description: "ten wings, choice of sauce, carrots, celery",
+        options: ["TGB spice blend | buffalo | bbq"],
+      },
+    ],
+  },
+  {
     id: "soups-salads",
-    title: "Soups & Salads",
-    subsections: [
+    title: "SOUPS + SALADS",
+    groups: [
       {
         title: "Soups",
         items: [
-          { name: "Minestrone Soup", price: 8.0 },
-          { name: "Tomato Soup", price: 8.0 },
+          { name: "French Onion Soup", price: 10 },
+          { name: "Soup of the Day", price: 8 },
         ],
       },
       {
         title: "Salads",
         items: [
-          { name: "Garden Salad", price: 8.0 },
           {
-            name: "Caesar Salad",
-            price: 10.0,
+            name: "Toby Salad",
+            price: 8,
+            glutenFree: true,
             description:
-              "Crisp romaine lettuce and Parmesan cheese tossed in a classic Caesar dressing.",
+              "mixed greens, cherry tomato, red onion, green pepper, cucumber, carrot, balsamic vinaigrette",
           },
           {
-            name: "Grilled Chicken Salad",
-            price: 14.0,
+            name: "Caesar Salad",
+            price: 10,
             description:
-              "Grilled chicken with fresh herbs and your choice of dressing.",
+              "romaine, parmesan, homemade crouton, caesar dressing",
+          },
+          {
+            name: "Arugula Cranberry Salad",
+            price: 11,
+            glutenFree: true,
+            description:
+              "arugula, blue cheese crumbles, roasted walnut, dried cranberry, sherry vinaigrette",
+          },
+        ],
+        notes: [
+          {
+            srLabel: "Salad add-ons",
+            lines: ["chicken +$6 | shrimp +$7 | steak +$8"],
+          },
+          {
+            label: "Dressings",
+            lines: [
+              "balsamic vinaigrette | sherry vinaigrette | ranch",
+              "blue cheese | honey mustard | caesar",
+            ],
           },
         ],
       },
     ],
   },
   {
-    id: "appetizers",
-    title: "Appetizers",
-    items: [
-      {
-        name: "Fried Onion Rings",
-        price: 8.0,
-        description:
-          "Onion rings battered with chickpea flour and served with mayonnaise or your choice of hot sauce.",
-      },
-      {
-        name: "Mozzarella Sticks",
-        price: 9.0,
-        description:
-          "Breaded cheese sticks, lightly fried and served with marinara sauce.",
-      },
-      {
-        name: "Vegetable Spring Rolls",
-        price: 9.0,
-        description:
-          "House-made vegetable spring rolls served with special sauce.",
-      },
-      {
-        name: "Eggplant Rollatini",
-        price: 14.0,
-        description:
-          "Fried eggplant filled with ricotta cheese, spinach, and fresh herbs, served over mozzarella cheese.",
-      },
-      { name: "Garlic Shrimp", price: 14.0 },
-      {
-        name: "Shrimp Cocktail",
-        price: 14.0,
-        description:
-          "Black tiger shrimp served with fresh lime and classic cocktail sauce.",
-      },
-      {
-        name: "Chicken Dumplings",
-        price: 10.0,
-        description:
-          "House-made chicken dumplings served with special sauce.",
-      },
-      {
-        name: "Chicken Fingers",
-        price: 10.0,
-        description:
-          "Breaded chicken breast fingers served with special sauce.",
-      },
-      {
-        name: "Chicken Wings",
-        price: 10.0,
-        description:
-          "Twelve chicken wings prepared with a balanced blend of spices and served with carrot and celery.",
-      },
-      {
-        name: "Chicken Tacos",
-        price: 12.0,
-        description:
-          "House-made soft tortillas filled with sautéed chicken, cheese, tomato, onions, jalapeño, and cilantro. Served with lemon and house-made salsa.",
-      },
-      {
-        name: "Fried Shrimp Basket",
-        price: 15.0,
-        description:
-          "Breaded black tiger shrimp served with marinara sauce, celery, and carrot.",
-      },
-      {
-        name: "Fish Cake",
-        price: 15.0,
-        description:
-          "House-made salmon cake sautéed with butter and served with tartar sauce and celery.",
-      },
-    ],
-  },
-  {
     id: "mains",
-    title: "Main Dishes",
+    title: "MAINS",
     items: [
       {
-        name: "Cheese Ravioli",
-        price: 18.0,
-        description:
-          "House-made cheese ravioli with fresh herbs and a delicate homemade sauce. Served with garlic bread.",
+        name: "Steak Frites",
+        price: 29,
+        description: "12 oz sirloin pub steak, truffle parmesan fries",
       },
       {
-        name: "Spinach Cheese Garlic Ravioli",
-        price: 18.0,
+        name: "Roast Chicken",
+        price: 22,
+        glutenFree: true,
         description:
-          "House-made ravioli served with sautéed spinach and garlic bread.",
-      },
-      { name: "Eggplant Parmigiano", price: 20.0 },
-      {
-        name: "Meatball Spaghetti",
-        price: 18.0,
-        description:
-          "House-made meatballs served over spaghetti with homemade marinara sauce, mozzarella cheese, and fresh basil.",
-      },
-      {
-        name: "Lobster Ravioli",
-        price: 24.0,
-        description:
-          "House-made ravioli served with roasted pepper over a bed of spinach, finished with special sauce and served with garlic bread.",
-      },
-      {
-        name: "Shrimp Scampi",
-        price: 24.0,
-        description:
-          "Black tiger shrimp sautéed with garlic in olive oil, served with lemon in a white cheese sauce over pasta.",
-      },
-      {
-        name: "Grilled Salmon",
-        price: 26.0,
-        description:
-          "Fresh salmon fillet grilled with basil, cilantro, lemon, and fresh herbs. Served with vegetables and rice.",
+          "half chicken, fresh herbs, lemon herb butter, roasted potatoes, seasonal vegetables",
       },
       {
         name: "Lamb Shank",
-        price: 26.0,
+        price: 27,
+        glutenFree: true,
         description:
-          "Slow-cooked lamb shank served with special sauce, rice, and sautéed vegetables.",
+          "slow-cooked lamb shank, mashed potatoes, garlic spinach",
       },
       {
-        name: "Roast Chicken With Rice And Vegetables",
-        price: 18.0,
-        description:
-          "Roasted chicken served with rice and vegetables in special sauce.",
-      },
-      { name: "Chicken Parmigiano / Marsala", price: 20.0 },
-      {
-        name: "Grilled Chicken Breast",
-        price: 18.0,
-        description:
-          "Grilled chicken breast seasoned with house spices and served with vegetables and rice.",
+        name: "Pan Roasted Salmon",
+        price: 28,
+        glutenFree: true,
+        description: "atlantic salmon, cauliflower rice, cranberry gastrique",
       },
       {
-        name: "Lamb Rack",
-        price: 28.0,
-        description:
-          "Fresh lamb rack grilled with garlic flavor and served with spinach, homemade sauce, rice, and vegetables.",
+        name: "Shrimp Scampi",
+        price: 24,
+        description: "jumbo shrimp, garlic, butter, white wine, bucatini",
       },
-    ],
-  },
-  {
-    id: "rice-bowls",
-    title: "Rice Bowls",
-    items: [
       {
-        name: "Vegetable Rice Bowl",
-        price: 17.0,
+        name: "Lobster Ravioli",
+        price: 24,
+        description: "lobster, ricotta, roasted red pepper romesco",
+      },
+      {
+        name: "Garden Fried Rice",
+        price: 18,
+        glutenFree: true,
         description:
-          "Creamy vegetables served with rice pilaf and special sauce.",
+          "fried rice, red pepper, onion, carrot, peas, mushroom, ginger, soy, sesame, sunny-side-egg",
+      },
+      {
+        name: "Chicken Parmigiana",
+        price: 20,
+        description: "chicken cutlet, marinara, mozzarella, bucatini",
       },
       {
         name: "Chicken Rice Bowl",
-        price: 18.0,
-        description:
-          "Chicken served over rice pilaf with vegetables and special sauce.",
+        price: 20,
+        description: "chicken stew, yogurt, spices, tomato, rice, pita",
       },
       {
-        name: "Fried Chicken With Beans And Rice",
-        price: 18.0,
+        name: "Lamb or Goat Rice Bowl",
+        price: 22,
         description:
-          "Breaded chicken served with chickpeas and rice pilaf.",
-      },
-      {
-        name: "Lamb Rice Bowl",
-        price: 20.0,
-        description:
-          "Lamb cooked with peppers and special sauce, served over rice with fresh cilantro.",
-      },
-      {
-        name: "Grilled Chicken Rice Bowl",
-        price: 18.0,
-        description:
-          "Grilled chicken served over rice pilaf with fresh herbs, special sauce, and cucumber salad.",
-      },
-      {
-        name: "West Indies Goat",
-        price: 24.0,
-        description:
-          "Goat cooked to tenderness and served with rice and pita bread.",
+          "choice lamb or goat stew, tomato, onion, cardamom, spices, rice, pita",
       },
     ],
   },
   {
-    id: "sandwiches-burgers",
-    title: "Sandwiches & Burgers",
+    id: "handhelds",
+    title: "HANDHELDS",
     items: [
       {
-        name: "Veggie Burger",
-        price: 14.0,
+        name: "Steak Sandwich",
+        price: 18,
         description:
-          "House-made vegetable patty with tomato, lettuce, and onion. Served with fries.",
+          "sliced steak, mushroom, mozzarella, arugula, horseradish cream, semolina roll, fries",
       },
       {
-        name: "Cheese Burger",
-        price: 14.0,
+        name: "Toby Burger",
+        price: 16,
         description:
-          "Cheese burger with tomato, lettuce, and onion. Served with fries.",
+          "brisket, chuck & short rib blend, arugula, tomato, red onion, american cheese, black garlic aioli, brioche, fries",
       },
       {
-        name: "Classic Hamburger",
-        price: 16.0,
+        name: "Bacon Blu Burger",
+        price: 17,
         description:
-          "House-made patty with lettuce, tomato, and onion. Served with fries.",
+          "brisket, chuck & short rib blend, bacon onion jam, blue cheese crumbles, bacon, mixed greens, brioche, fries",
       },
       {
-        name: "Chicken Sandwich",
-        price: 16.0,
+        name: "Mushroom Swiss Burger",
+        price: 16,
         description:
-          "Marinated chicken with lettuce and tomato, served with fries.",
+          "brisket, chuck & short rib blend, mushroom, swiss, arugula, truffle mayo, brioche, fries",
+      },
+      {
+        name: "Toby Tacos",
+        price: 14,
+        description:
+          "seasoned chicken, pico de gallo, cheddar, jack, lime crema, cilantro, flour tortilla, rice",
+      },
+      {
+        name: "Vegetable Gyro",
+        price: 12,
+        description:
+          "seasonal vegetables, fresh herbs, romaine, tomato, red onion, tzatziki, homemade pita, fries",
       },
     ],
-  },
-  {
-    id: "side-orders",
-    title: "Side Orders",
-    items: [
-      { name: "Creamy Spinach", price: 8.0 },
-      { name: "Garbanzo Beans", price: 6.0 },
-      { name: "Sautéed Broccoli", price: 7.0 },
-      { name: "Fries", price: 5.0 },
-      { name: "Macaroni Salad", price: 5.0 },
-      { name: "Coleslaw", price: 5.0 },
-      { name: "Rice Pilaf", price: 6.0 },
+    notes: [
+      { lines: ["Substitute an Impossible Burger Patty!"] },
+      { lines: ["Gluten Free Buns Available"], glutenFree: true },
     ],
   },
   {
     id: "pizza",
-    title: "Pizza",
-    note: "Any extra toppings — $2",
+    title: "PIZZA",
     items: [
-      { name: "Cheese Pizza", price: 8.0 },
-      { name: "Garlic Pizza", price: 10.0 },
+      { name: "10” Cheese Pizza", price: 8 },
+      { name: "10” Margarita Pizza", price: 10 },
     ],
-  },
-  {
-    id: "kids",
-    title: "Kids Menu",
-    note: "All kids menu items include a choice of drink, choice of side, and ice cream. Drink choices include juice, lemonade, milk, orange juice, apple juice, cranberry juice, and pineapple juice. Side choices include French fries, mashed potatoes, and fresh fruit.",
-    items: [
-      { name: "Cheese Sticks", price: 7.99 },
-      { name: "Cheese Pizza", price: 7.99 },
-      { name: "Mac & Cheese", price: 7.99 },
-      { name: "Chicken Nuggets", price: 7.99 },
-    ],
-  },
-  {
-    id: "beverages",
-    title: "Beverages",
-    items: [
+    notes: [
       {
-        name: "Soda Choice",
-        price: 3.0,
-        description: "Coke, Diet Coke, Zero Coke, Sprite, and Ginger Ale",
+        label: "Toppings - $2 Each",
+        lines: [
+          "pepperoni | chicken | meatball | bacon",
+          "bell pepper | onion | mushroom | jalapeño | fresh garlic",
+        ],
       },
-      { name: "Iced Tea / Lemonade", price: 3.0 },
-      { name: "Juice", price: 5.0 },
-      { name: "Tea", price: 3.0 },
-      { name: "Coffee / Decaf", price: 3.0 },
-    ],
-  },
-  {
-    id: "desserts",
-    title: "Desserts",
-    items: [
-      { name: "Ice Cream", price: 6.0 },
-      { name: "Cheesecake", price: 7.0 },
-      { name: "Key Lime Pie", price: 7.0 },
-      { name: "Rice Pudding", price: 6.0 },
     ],
   },
 ];
+
+/** The crossed-wheat symbol's legend, printed at the foot of the menu. */
+export const menuGlutenFreeLegend = "Gluten Free";
+
+/*
+ * The printed menu also carries the allergy notice and the raw/undercooked
+ * consumer advisory, and the WiFi credentials. Those are deliberately not
+ * published on the website.
+ */

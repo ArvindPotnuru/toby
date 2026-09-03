@@ -1,62 +1,140 @@
 "use client";
 
 import { motion } from "framer-motion";
-import type { MenuItem, MenuSection } from "@/data/menu";
+import GlutenFreeMark from "@/components/GlutenFreeMark";
+import type {
+  MenuGroup,
+  MenuItem,
+  MenuNote,
+  MenuSection,
+} from "@/data/menu";
 
-function formatPrice(price: number | string): string {
-  if (typeof price === "number") {
-    return `$${price.toFixed(2)}`;
-  }
-  const parts = String(price).split(/\s*\/\s*/);
-  return parts.map((p) => `$${p.trim()}`).join(" / ");
+/** The menu prices whole dollars, so no cents are shown. */
+function formatPrice(price: number): string {
+  return `$${price}`;
 }
 
-function MenuItemRow({
-  item,
-  index,
-  hidePrice = false,
-}: {
-  item: MenuItem;
-  index: number;
-  hidePrice?: boolean;
-}) {
+function MenuItemRow({ item, index }: { item: MenuItem; index: number }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
+    <motion.li
+      initial={{ opacity: 0, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.4, delay: index * 0.05 }}
-      className="mb-7"
+      transition={{ duration: 0.4, delay: Math.min(index, 6) * 0.04 }}
+      className="break-inside-avoid"
     >
-      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-        <span className="min-w-0 flex-1 font-sans text-base font-bold leading-snug text-cream md:text-lg">
+      <div className="flex items-baseline gap-3">
+        <span className="font-sans text-[1.0625rem] font-semibold leading-snug tracking-[0.01em] text-cream md:text-lg">
           {item.name}
+          {item.glutenFree && <GlutenFreeMark className="ml-2" />}
         </span>
-        {!hidePrice && (
-          <>
-            <span
-              className="hidden min-w-[1rem] flex-1 border-b border-dotted border-cream/40 self-end mb-1 sm:block"
-              aria-hidden
-            />
-            <span className="shrink-0 font-sans text-base tabular-nums text-gold md:text-lg">
-              {formatPrice(item.price)}
-            </span>
-          </>
-        )}
+        <span
+          className="mb-1 min-w-4 flex-1 self-end border-b border-dotted border-cream/25"
+          aria-hidden
+        />
+        <span className="shrink-0 font-sans text-[1.0625rem] tabular-nums text-cream/90 md:text-lg">
+          {formatPrice(item.price)}
+        </span>
       </div>
+
       {item.description && (
-        <p className="mt-1.5 text-[0.9375rem] italic leading-relaxed text-cream/80 md:text-base lg:text-lg">
+        <p className="mt-2 max-w-prose text-[0.9375rem] leading-relaxed text-cream/65 md:text-base">
           {item.description}
         </p>
       )}
-    </motion.div>
+
+      {/*
+        Options that belong to this dish rather than the whole section — the
+        wing sauces — sit directly beneath it so they cannot be read as
+        applying to anything else.
+      */}
+      {item.options?.map((line) => (
+        <p
+          key={line}
+          className="mt-2 text-[0.9375rem] leading-relaxed text-cream/75"
+        >
+          <span className="sr-only">Choice of sauce: </span>
+          {line}
+        </p>
+      ))}
+    </motion.li>
+  );
+}
+
+function SectionNote({ note }: { note: MenuNote }) {
+  return (
+    <div>
+      {note.label && (
+        // Not uppercased: the menu prints these labels in title case
+        // ("Dressings", "Toppings - $2 Each") and that casing is reproduced.
+        <h3 className="font-sans text-[0.9375rem] font-semibold tracking-[0.04em] text-gold-light">
+          {note.label}
+        </h3>
+      )}
+      <div className={note.label ? "mt-3" : undefined}>
+        {note.lines.map((line, idx) => (
+          <p
+            key={line}
+            className="text-[0.9375rem] leading-relaxed text-cream/70"
+          >
+            {/*
+              Some option lists are printed without a heading. Naming them for
+              screen readers keeps the relationship clear without altering the
+              copy the kitchen printed.
+            */}
+            {idx === 0 && note.srLabel && (
+              <span className="sr-only">{note.srLabel}: </span>
+            )}
+            {line}
+            {idx === note.lines.length - 1 && note.glutenFree && (
+              <GlutenFreeMark className="ml-2" />
+            )}
+          </p>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ItemList({ items }: { items: MenuItem[] }) {
+  return (
+    <ul className="grid list-none gap-x-16 gap-y-8 lg:grid-cols-2">
+      {items.map((item, idx) => (
+        <MenuItemRow key={item.name} item={item} index={idx} />
+      ))}
+    </ul>
+  );
+}
+
+function NoteList({ notes }: { notes: MenuNote[] }) {
+  return (
+    <div className="space-y-7">
+      {notes.map((note, idx) => (
+        <SectionNote key={note.label ?? note.lines[0] ?? idx} note={note} />
+      ))}
+    </div>
+  );
+}
+
+function Group({ group }: { group: MenuGroup }) {
+  return (
+    <div>
+      {group.title && (
+        <h3 className="mb-6 font-serif text-xl tracking-[0.06em] text-gold-light md:text-[1.375rem]">
+          {group.title}
+        </h3>
+      )}
+      <ItemList items={group.items} />
+      {group.notes && (
+        <div className="mt-8 border-t border-cream/10 pt-7">
+          <NoteList notes={group.notes} />
+        </div>
+      )}
+    </div>
   );
 }
 
 export default function MenuSection({ section }: { section: MenuSection }) {
-  const isKids = section.id === "kids";
-  const kidsPrice = isKids && section.items?.[0] ? formatPrice(section.items[0].price) : null;
-
   return (
     <motion.section
       id={section.id}
@@ -64,57 +142,29 @@ export default function MenuSection({ section }: { section: MenuSection }) {
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.5 }}
-      className="scroll-mt-24"
+      className="scroll-mt-36 border-t border-cream/15 pt-10 md:scroll-mt-40"
     >
-      <div className="mb-8">
-        {isKids && kidsPrice && (
-          <p className="mb-1 heading-md text-gold">
-            {kidsPrice}
-          </p>
-        )}
-        <h2 className="heading-lg text-gold">
-          {section.title}
-        </h2>
-        {section.note && (
-          <p className="mt-2 text-base italic text-cream/80 md:text-lg">
-            {section.note}
-          </p>
+      <h2 className="font-serif text-[1.75rem] font-normal uppercase tracking-[0.16em] text-gold md:text-[2rem]">
+        {section.title}
+      </h2>
+
+      <div className="mt-9">
+        {section.groups ? (
+          <div className="space-y-12">
+            {section.groups.map((group, idx) => (
+              <Group key={group.title ?? idx} group={group} />
+            ))}
+          </div>
+        ) : (
+          section.items && <ItemList items={section.items} />
         )}
       </div>
 
-      {section.subsections ? (
-        <div className="space-y-10">
-          {section.subsections.map((subsection, subIdx) => (
-            <motion.div
-              key={subsection.title}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.4, delay: subIdx * 0.1 }}
-            >
-              <h3 className="mb-4 font-sans text-xl font-medium text-gold-light md:text-2xl">
-                {subsection.title}
-              </h3>
-              <div>
-                {subsection.items.map((item, idx) => (
-                  <MenuItemRow key={item.name} item={item} index={idx} />
-                ))}
-              </div>
-            </motion.div>
-          ))}
+      {section.notes && (
+        <div className="mt-10 border-t border-cream/10 pt-7">
+          <NoteList notes={section.notes} />
         </div>
-      ) : section.items ? (
-        <div>
-          {section.items.map((item, idx) => (
-            <MenuItemRow
-              key={item.name}
-              item={item}
-              index={idx}
-              hidePrice={isKids}
-            />
-          ))}
-        </div>
-      ) : null}
+      )}
     </motion.section>
   );
 }

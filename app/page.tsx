@@ -9,7 +9,7 @@ import MapEmbed from "@/components/MapEmbed";
 import Ornament from "@/components/Ornament";
 import RestaurantExterior from "@/components/RestaurantExterior";
 import { OrderOnlinePrompt } from "@/components/OrderOnlineButton";
-import { siteConfig, MENU_COMING_SOON } from "@/lib/seo-config";
+import { siteConfig } from "@/lib/seo-config";
 
 const values = [
   {
@@ -36,13 +36,6 @@ const values = [
       "From the bar to the dining room, we treat guests like family — relaxed, attentive, and genuine.",
     icon: "🤝",
   },
-];
-
-const menuHighlights = [
-  "Tomato soup and garden-fresh salads",
-  "Garlic shrimp, chicken wings, tacos, and fried shrimp baskets",
-  "Lobster ravioli, shrimp scampi, grilled salmon, lamb rack, and lamb shank",
-  "Chicken rice bowls, burgers, pizza, desserts, and drinks",
 ];
 
 const chefHighlights = [
@@ -267,63 +260,21 @@ export default function Home() {
             <h2 className="heading-lg mt-6 text-gold">
               From the Grill to the Table
             </h2>
+            <p className="lede mt-6 text-cream/75">
+              Steak frites, pan roasted salmon, and lamb shank from the mains,
+              alongside starters, soups and salads, burgers and handhelds, rice
+              bowls, and pizza.
+            </p>
 
-            {MENU_COMING_SOON ? (
-              <>
-                <p className="lede mt-6 text-cream/75">
-                  Our menu is being reworked, and the new one will be posted
-                  here shortly. Call us in the meantime and we&apos;ll talk you
-                  through what we&apos;re serving today.
-                </p>
-                <p className="eyebrow mt-10 text-gold">Coming Soon</p>
-                <div className="mt-7 flex flex-col items-center justify-center gap-x-8 gap-y-2 sm:flex-row">
-                  {siteConfig.phones.map((phone) => (
-                    <a
-                      key={phone.tel}
-                      href={`tel:${phone.tel}`}
-                      className="heading-sm text-gold transition-colors hover:text-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal-light"
-                    >
-                      {phone.display}
-                    </a>
-                  ))}
-                </div>
-              </>
-            ) : (
-              <p className="lede mt-6 text-cream/75">
-                A menu built from the owner&apos;s notes: soups, salads, seafood
-                appetizers, pasta classics, lamb rack, rice bowls, burgers,
-                pizza, drinks, and desserts.
-              </p>
-            )}
+            <div className="mt-12">
+              <Link
+                href="/menu"
+                className="inline-block rounded-none bg-cream px-10 py-4 font-sans text-[0.7rem] uppercase tracking-[0.28em] text-charcoal transition-colors duration-300 hover:bg-warm-brown focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal-light"
+              >
+                View the Menu
+              </Link>
+            </div>
           </div>
-
-          {!MENU_COMING_SOON && (
-            <>
-              <div className="mt-14 grid gap-px border border-cream/10 bg-cream/10 sm:grid-cols-2">
-                {menuHighlights.map((item, idx) => (
-                  <motion.div
-                    key={item}
-                    initial={{ opacity: 0, y: 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-40px" }}
-                    transition={{ duration: 0.4, delay: idx * 0.08 }}
-                    className="bg-charcoal-light p-7 leading-relaxed text-cream/75"
-                  >
-                    {item}
-                  </motion.div>
-                ))}
-              </div>
-
-              <div className="mt-14 text-center">
-                <Link
-                  href="/menu"
-                  className="inline-block rounded-none bg-cream px-10 py-4 font-sans text-[0.7rem] uppercase tracking-[0.28em] text-charcoal transition-colors duration-300 hover:bg-warm-brown focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal-light"
-                >
-                  View Full Menu
-                </Link>
-              </div>
-            </>
-          )}
         </div>
       </motion.section>
 
