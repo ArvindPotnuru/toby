@@ -9,9 +9,9 @@ export const siteConfig = {
   name: "Toby Grill and Bar",
   domain: "tobygrillandbar.com",
   url: "https://tobygrillandbar.com",
-  tagline: "Italian-American Fusion • Grill & Bar • Succasunna, NJ",
+  tagline: "Neighborhood Grill & Bar • Succasunna, NJ",
   description:
-    "Toby Grill and Bar is now open in Succasunna, NJ. Enjoy Italian-American favorites, seafood, lamb, burgers, rice bowls, handcrafted drinks, and warm neighborhood hospitality.",
+    "Toby Grill and Bar is a neighborhood grill and bar in Succasunna, NJ serving steaks, seafood, lamb, burgers, pizza, rice bowls, handcrafted drinks and more.",
   address: {
     street: "275 Route 10 East, Suite 230",
     city: "Succasunna",
@@ -20,7 +20,9 @@ export const siteConfig = {
     full: "275 Route 10 East, Suite 230, Succasunna, NJ 07876",
   },
   hours: "Open Daily 11:30 AM – 12:00 AM",
-  cuisine: "Italian-American Fusion",
+  // Broad positioning used in the homepage <title>. Intentionally not a cuisine
+  // classification — Toby is a neighborhood grill and bar with a varied menu.
+  positioning: "Neighborhood Grill & Bar",
   phones: [
     { display: "(862) 219-5198", tel: "+18622195198" },
     { display: "(862) 219-5199", tel: "+18622195199" },

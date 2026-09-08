@@ -25,7 +25,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name} | ${siteConfig.cuisine} | Succasunna, NJ`,
+    default: `${siteConfig.name} | ${siteConfig.positioning} | Succasunna, NJ`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,

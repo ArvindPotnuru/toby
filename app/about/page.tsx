@@ -256,10 +256,9 @@ export default function AboutPage() {
             We&apos;re Open — Come Join Us
           </h2>
           <p className="text-cream/80 text-lg leading-relaxed">
-            Toby Grill and Bar is now open in Succasunna! Join us for
-            Italian-American favorites, fresh seafood, lamb, burgers,
-            handcrafted drinks, and warm hospitality. We look forward to
-            welcoming you.
+            Toby Grill and Bar is now open in Succasunna! Join us for steaks,
+            fresh seafood, lamb, burgers, handcrafted drinks, and warm
+            hospitality. We look forward to welcoming you.
           </p>
         </div>
       </motion.section>

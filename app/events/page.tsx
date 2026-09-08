@@ -14,7 +14,7 @@ const offerings = [
   {
     title: "Corporate Events",
     description:
-      "Impress your team or clients with a curated Italian-American fusion experience — pasta, seafood, lamb platters, and bar packages tailored to your group.",
+      "Impress your team or clients with a customized dining experience — food and bar packages tailored to your group.",
   },
   {
     title: "Catering",
@@ -43,8 +43,8 @@ export default function EventsPage() {
         </h1>
         <p className="text-cream/80 text-lg max-w-2xl mx-auto leading-relaxed">
           Make your next gathering unforgettable. Whether it&apos;s an intimate
-          dinner or a grand celebration, we bring the warmth and flavor of
-          Italian-American fusion to every occasion.
+          dinner or a grand celebration, we bring great food, warm hospitality,
+          and a lively neighborhood atmosphere to every occasion.
         </p>
       </motion.div>
 
