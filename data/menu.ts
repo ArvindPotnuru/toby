@@ -1,17 +1,17 @@
 /**
- * Transcribed verbatim from "Toby Menu NEW.pdf" — the kitchen's own menu is the
- * source of truth. Item names, prices, descriptions, and option lists are
- * reproduced exactly as printed, including lowercase descriptions and the
- * menu's own spellings ("Margarita", "tempuraed", "pico de gallo"). Do not
- * "correct" this copy.
+ * Transcribed verbatim from "Toby Menu NEW - Google Docs.pdf" (page 1) — the
+ * kitchen's own menu is the source of truth. Item names, prices, descriptions,
+ * and option lists are reproduced exactly as printed, including lowercase
+ * descriptions and the menu's own spellings ("Margarita", "tempuraed",
+ * "pico de gallo") and its hyphen in "Toppings - $2 Each". Do not "correct"
+ * this copy.
  *
- * Prices are printed on the menu as plain integers ("Hummus | 10"); the
+ * Prices are printed on the menu as plain integers ("Wings | 10"); the
  * currency symbol is added when rendering.
  *
- * `glutenFree` follows the crossed-wheat symbol printed on the menu. Its
- * placement was read off the marker coordinates in the PDF, not inferred:
- * exactly six items carry it, and Caesar Salad (homemade crouton) and French
- * Onion Soup deliberately do not.
+ * `glutenFree` follows the crossed-wheat symbol printed on the menu. Exactly
+ * six dishes carry it, and Caesar Salad (homemade crouton) and French Onion
+ * Soup deliberately do not.
  */
 
 export type MenuItem = {
@@ -24,10 +24,10 @@ export type MenuItem = {
 };
 
 /**
- * An option list printed under a group of items: salad add-ons, dressings,
- * pizza toppings, the handhelds substitutions. `label` is only set where the
- * menu prints a heading above the lines; `srLabel` names the unlabelled ones
- * for screen readers without adding visible copy.
+ * An option list printed under a group of items: salad add-ons, pizza
+ * toppings, the handhelds substitutions. `label` is only set where the menu
+ * prints a heading above the lines; `srLabel` names the unlabelled ones for
+ * screen readers without adding visible copy.
  */
 export type MenuNote = {
   label?: string;
@@ -39,7 +39,7 @@ export type MenuNote = {
 /**
  * A labelled run of items inside a section. Only used where a section mixes
  * two kinds of dish and the options below apply to just one of them — the
- * add-ons and dressings are for the salads, not the soups.
+ * add-ons are for the salads, not the soups.
  */
 export type MenuGroup = {
   title?: string;
@@ -61,11 +61,6 @@ export const menuSections: MenuSection[] = [
     title: "STARTERS",
     items: [
       {
-        name: "Hummus",
-        price: 10,
-        description: "chickpea hummus, pita, green olives, carrot, celery",
-      },
-      {
         name: "Salmon Cakes",
         price: 15,
         description: "housemade salmon cakes, tartar sauce",
@@ -76,7 +71,7 @@ export const menuSections: MenuSection[] = [
         description: "jumbo shrimp, garlic, butter, white wine, garlic pita",
       },
       {
-        name: "Chicken Potstickers",
+        name: "Chicken Dumplings",
         price: 10,
         description: "chicken, green onion, peppers, soy ginger sauce",
       },
@@ -108,9 +103,7 @@ export const menuSections: MenuSection[] = [
         description: "jumbo shrimp, seasoned bread crumbs, tartar sauce",
       },
       {
-        // U+26A1 exactly as printed, with no spaces and no emoji presentation
-        // selector.
-        name: "TGB⚡Wings",
+        name: "Wings",
         price: 10,
         description: "ten wings, choice of sauce, carrots, celery",
         options: ["TGB spice blend | buffalo | bbq"],
@@ -155,15 +148,25 @@ export const menuSections: MenuSection[] = [
         notes: [
           {
             srLabel: "Salad add-ons",
-            lines: ["chicken +$6 | shrimp +$7 | steak +$8"],
+            lines: ["chicken +$6 | shrimp +$7 | salmon +$8 | steak +$8"],
           },
-          {
-            label: "Dressings",
-            lines: [
-              "balsamic vinaigrette | sherry vinaigrette | ranch",
-              "blue cheese | honey mustard | caesar",
-            ],
-          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "pizza",
+    title: "PIZZA",
+    items: [
+      { name: "10” Cheese Pizza", price: 8 },
+      { name: "10” Margarita Pizza", price: 10 },
+    ],
+    notes: [
+      {
+        label: "Toppings - $2 Each",
+        lines: [
+          "pepperoni | chicken | meatball | bacon",
+          "bell pepper | onion | mushroom | jalapeño | fresh garlic",
         ],
       },
     ],
@@ -173,16 +176,17 @@ export const menuSections: MenuSection[] = [
     title: "MAINS",
     items: [
       {
-        name: "Steak Frites",
-        price: 29,
-        description: "12 oz sirloin pub steak, truffle parmesan fries",
+        name: "NY Strip",
+        price: 32,
+        description:
+          "NY strip steak, gravy, mashed potatoes, seasonal vegetables",
       },
       {
         name: "Roast Chicken",
         price: 22,
         glutenFree: true,
         description:
-          "half chicken, fresh herbs, lemon herb butter, roasted potatoes, seasonal vegetables",
+          "half chicken, fresh herbs, gravy, mashed potatoes, seasonal vegetables",
       },
       {
         name: "Lamb Shank",
@@ -192,20 +196,11 @@ export const menuSections: MenuSection[] = [
           "slow-cooked lamb shank, mashed potatoes, garlic spinach",
       },
       {
-        name: "Pan Roasted Salmon",
+        name: "Grilled Salmon",
         price: 28,
         glutenFree: true,
-        description: "atlantic salmon, cauliflower rice, cranberry gastrique",
-      },
-      {
-        name: "Shrimp Scampi",
-        price: 24,
-        description: "jumbo shrimp, garlic, butter, white wine, bucatini",
-      },
-      {
-        name: "Lobster Ravioli",
-        price: 24,
-        description: "lobster, ricotta, roasted red pepper romesco",
+        description:
+          "atlantic salmon, white rice, tomato chutney, seasonal vegetables",
       },
       {
         name: "Garden Fried Rice",
@@ -215,9 +210,34 @@ export const menuSections: MenuSection[] = [
           "fried rice, red pepper, onion, carrot, peas, mushroom, ginger, soy, sesame, sunny-side-egg",
       },
       {
+        name: "Shrimp Scampi",
+        price: 24,
+        description: "jumbo shrimp, garlic, butter, white wine, linguini",
+      },
+      {
+        name: "Lobster Ravioli",
+        price: 24,
+        description: "lobster, ricotta, roasted red pepper romesco",
+      },
+      {
+        name: "Cheese Ravioli",
+        price: 22,
+        description: "ricotta, marinara",
+      },
+      {
         name: "Chicken Parmigiana",
         price: 20,
-        description: "chicken cutlet, marinara, mozzarella, bucatini",
+        description: "chicken cutlet, marinara, mozzarella, linguini",
+      },
+      {
+        name: "Eggplant Parmigiana",
+        price: 20,
+        description: "eggplant cutlet, marinara, mozzarella, linguini",
+      },
+      {
+        name: "Spaghetti and Meatballs",
+        price: 20,
+        description: "spaghetti, meatballs, marinara, parmesan",
       },
       {
         name: "Chicken Rice Bowl",
@@ -236,12 +256,6 @@ export const menuSections: MenuSection[] = [
     id: "handhelds",
     title: "HANDHELDS",
     items: [
-      {
-        name: "Steak Sandwich",
-        price: 18,
-        description:
-          "sliced steak, mushroom, mozzarella, arugula, horseradish cream, semolina roll, fries",
-      },
       {
         name: "Toby Burger",
         price: 16,
@@ -266,33 +280,29 @@ export const menuSections: MenuSection[] = [
         description:
           "seasoned chicken, pico de gallo, cheddar, jack, lime crema, cilantro, flour tortilla, rice",
       },
-      {
-        name: "Vegetable Gyro",
-        price: 12,
-        description:
-          "seasonal vegetables, fresh herbs, romaine, tomato, red onion, tzatziki, homemade pita, fries",
-      },
     ],
     notes: [
-      { lines: ["Substitute an Impossible Burger Patty!"] },
-      { lines: ["Gluten Free Buns Available"], glutenFree: true },
+      {
+        srLabel: "Burger substitutions",
+        lines: [
+          "Substitute an Impossible Burger Patty! | Gluten Free Buns Available",
+        ],
+        glutenFree: true,
+      },
     ],
   },
   {
-    id: "pizza",
-    title: "PIZZA",
+    id: "sides",
+    title: "SIDES",
+    // The menu prints the sides as bare name-and-price lines, with no
+    // descriptions. None are invented here.
     items: [
-      { name: "10” Cheese Pizza", price: 8 },
-      { name: "10” Margarita Pizza", price: 10 },
-    ],
-    notes: [
-      {
-        label: "Toppings - $2 Each",
-        lines: [
-          "pepperoni | chicken | meatball | bacon",
-          "bell pepper | onion | mushroom | jalapeño | fresh garlic",
-        ],
-      },
+      { name: "Creamed Spinach", price: 8 },
+      { name: "Sautéed Broccoli", price: 7 },
+      { name: "Fries", price: 5 },
+      { name: "Truffle Parmesan Fries", price: 7 },
+      { name: "Rice", price: 6 },
+      { name: "Mashed Potatoes", price: 6 },
     ],
   },
 ];
@@ -310,4 +320,8 @@ export const menuDisclaimers = [
   "Consuming raw or undercooked meat, poultry, seafood, shellfish, or eggs may increase your risk of foodborne illness.",
 ];
 
-/* The WiFi credentials are also printed on the menu but are not published here. */
+/*
+ * The guest WiFi network and password are also printed at the foot of the
+ * menu, but are deliberately not published here — the menu page is public and
+ * indexable, and the credentials are for guests in the dining room.
+ */

@@ -27,7 +27,7 @@ const values = [
   {
     title: "Grill & Bar",
     description:
-      "Steak frites, lamb shank, and signature entrées — bold flavors rooted in the American grill tradition.",
+      "NY strip, lamb shank, and signature entrées — bold flavors rooted in the American grill tradition.",
     icon: "🔥",
   },
   {
@@ -260,7 +260,7 @@ export default function Home() {
               From the Grill to the Table
             </h2>
             <p className="lede mt-6 text-cream/75">
-              Steak frites, pan roasted salmon, and lamb shank from the mains,
+              NY strip, grilled salmon, and lamb shank from the mains,
               alongside starters, soups and salads, burgers and handhelds, rice
               bowls, and pizza.
             </p>

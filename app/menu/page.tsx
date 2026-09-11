@@ -8,6 +8,7 @@ import {
   menuGlutenFreeLegend,
 } from "@/data/menu";
 import MenuSectionComponent from "@/components/MenuSection";
+import MenuSwitch from "@/components/MenuSwitch";
 import GlutenFreeMark from "@/components/GlutenFreeMark";
 import Ornament from "@/components/Ornament";
 import OrderOnlineButton from "@/components/OrderOnlineButton";
@@ -50,14 +51,15 @@ export default function MenuPage() {
         <Ornament className="mx-auto mb-7 h-7 w-auto text-gold" />
         <h1 className="heading-xl text-gold">Our Menu</h1>
         <p className="lede mt-6 text-cream/70">
-          Starters, soups and salads, mains, handhelds, and pizza — served
-          daily in {siteConfig.address.city}.
+          Starters, soups and salads, pizza, mains, handhelds, and sides —
+          served daily in {siteConfig.address.city}.
         </p>
         {siteConfig.onlineOrderingEnabled && (
           <div className="mt-8">
             <OrderOnlineButton variant="primary" />
           </div>
         )}
+        <MenuSwitch active="food" />
       </motion.div>
 
       {/* Section navigation */}

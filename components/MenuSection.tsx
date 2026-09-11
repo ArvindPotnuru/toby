@@ -66,7 +66,7 @@ function SectionNote({ note }: { note: MenuNote }) {
     <div>
       {note.label && (
         // Not uppercased: the menu prints these labels in title case
-        // ("Dressings", "Toppings - $2 Each") and that casing is reproduced.
+        // ("Toppings - $2 Each") and that casing is reproduced.
         <h3 className="font-sans text-[0.9375rem] font-semibold tracking-[0.04em] text-gold-light">
           {note.label}
         </h3>
