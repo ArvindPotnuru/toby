@@ -1,6 +1,6 @@
 /**
- * Transcribed verbatim from "Toby Menu NEW - Google Docs.pdf" (page 2) — the
- * bar's own menu is the source of truth.
+ * Transcribed verbatim from "Toby Menu NEW - Sep21.pdf" (page 2) — the bar's
+ * own menu is the source of truth.
  *
  * The printed page sets cocktail names and ingredients in small caps. The
  * ingredient lists are reproduced in the upper case the menu uses; the names
@@ -60,7 +60,7 @@ export const cocktails: Cocktail[] = [
     name: "Hazelnut Night Cap",
     glassType: "coupe",
     ingredients: [
-      "VANILLA VODKA | CRATER LAKE HAZELNUT ESPRESSO | COFFEE",
+      "VANILLA VODKA | CRATER LAKE HAZELNUT ESPRESSO | ESPRESSO",
     ],
   },
   {
@@ -95,8 +95,12 @@ export const cocktails: Cocktail[] = [
   {
     name: "Suckasunny Sangria",
     glassType: "wine",
+    // Two versions under one heading and one price, as the menu prints them.
+    // "CURAÇAO" carries the cedilla here; Empress Of The Lake above prints
+    // "CURACAO" without one. Both are reproduced as printed.
     ingredients: [
-      "ROSÉ | ORANGE VODKA | PEACH | PINEAPPLE | BLACK CURRANT",
+      "ROSÉ SANGRIA: ROSÉ | ORANGE VODKA | PEACH | PINEAPPLE | BLACK CURRANT",
+      "RED SANGRIA: CHIANTI | ORANGE CURAÇAO | PEACH | APPLE | CRANBERRY",
     ],
   },
   {
@@ -105,7 +109,7 @@ export const cocktails: Cocktail[] = [
     ingredients: [
       "PROSECCO | CLUB SODA | YOUR CHOICE:",
       "CAMPARI | APEROL | LIMONCELLO | ST. GERMAIN",
-      "CHINOLA MANGO | CHINOLA PASSION FRUIT | CHINOLA PINEAPPLE | CHINOLA",
+      "CHINOLA MANGO | CHINOLA PASSION FRUIT | CHINOLA PINEAPPLE | CHINOLA GUAVA",
     ],
     note: "All Spritzes Can Be Made NA/Without Alcohol",
   },
@@ -113,8 +117,8 @@ export const cocktails: Cocktail[] = [
 
 export const draftBeer: Beer[] = [
   { name: "Twin Elephant Whammy", style: "Wheat Ale", abv: "5.8%", size: "16 oz", price: 9 },
-  { name: "Czig X Kane", style: "IPA", abv: "7.2%", size: "13 oz", price: 8 },
-  { name: "Little House Rare Candy", style: "IPA", abv: "6.4%", size: "16 oz", price: 8 },
+  { name: "Czig Meister Oktoberfest", style: "Märzen", abv: "5.2%", size: "16 oz", price: 8 },
+  { name: "Other Half Green City", style: "IPA", abv: "7.0%", size: "13 oz", price: 8 },
   { name: "Brix City Fonio Wave", style: "West Coast Pilsner", abv: "4.9%", size: "16 oz", price: 8 },
   { name: "Allagash White", style: "White Ale", abv: "5.2%", size: "16 oz", price: 7 },
   { name: "Equilibrium Photon", style: "Hazy Pale Ale", abv: "4.8%", size: "13 oz", price: 8 },
@@ -139,15 +143,16 @@ export const draftBeerNote =
 
 export const wine = {
   red: [
-    { name: "Bar Dog Cabernet", glass: 10, bottle: 34 },
+    { name: "Bar Dog Cabernet", glass: 8, bottle: 29 },
+    { name: "Austin Cabernet", glass: 12, bottle: 42 },
+    { name: "Bar Dog Pinot Noir", glass: 8, bottle: 29 },
+    { name: "Rascal Pinot Noir", glass: 12, bottle: 36 },
+    { name: "Ken Wright Pinot Noir", glass: 15, bottle: 55 },
     { name: "Cypress Merlot", glass: 10, bottle: 34 },
-    { name: "Rascal Pinot Noir", glass: 10, bottle: 36 },
-    { name: "Frescobaldi Chianti", glass: 10, bottle: 36 },
+    { name: "Frescobaldi Chianti", glass: 12, bottle: 36 },
     { name: "Umani Ronchi Montepulciano", glass: 10, bottle: 34 },
-    { name: "Austin Cabernet", glass: null, bottle: 42 },
-    { name: "Caymus Cabernet 2023", glass: null, bottle: 115 },
+    { name: "Caymus Cabernet 2023", glass: null, bottle: 99 },
     { name: "Jordan Cabernet", glass: null, bottle: 78 },
-    { name: "Ken Wright Pinot Noir", glass: null, bottle: 55 },
     { name: "Flowers Pinot Noir", glass: null, bottle: 78 },
     { name: "Rufino Chianti", glass: null, bottle: 74 },
     { name: "Massolino Barolo", glass: null, bottle: 72 },
@@ -155,15 +160,18 @@ export const wine = {
     { name: "Duckhorn Merlot", glass: null, bottle: 72 },
   ] as Wine[],
   whiteAndRose: [
-    { name: "Man Family Sauvignon Blanc", glass: 10, bottle: 34 },
-    { name: "Aqua Di Venus Pinot Grigio", glass: 10, bottle: 34 },
-    { name: "Austin Chardonnay", glass: 10, bottle: 42 },
-    { name: "Bieler Père & Fils Rosé", glass: 10, bottle: 36 },
+    { name: "Bar Dog Pinot Grigio", glass: 8, bottle: 29 },
+    { name: "Aqua Di Venus Pinot Grigio", glass: 11, bottle: 34 },
+    { name: "Bar Dog Sauvignon Blanc", glass: 8, bottle: 29 },
+    { name: "Jacques Dumont Sancerre", glass: 17, bottle: 62 },
+    { name: "Bar Dog Chardonnay", glass: 8, bottle: 29 },
+    { name: "Austin Chardonnay", glass: 12, bottle: 42 },
     { name: "Botella Chardonnay", glass: null, bottle: 65 },
-    { name: "Jacques Dumont Sancerre", glass: null, bottle: 62 },
+    { name: "Aveleda Fonte Rosé", glass: 8, bottle: 29 },
+    { name: "Bieler Père & Fils Rosé", glass: 10, bottle: 36 },
   ] as Wine[],
   sparkling: [
-    { name: "Sana Marina Prosecco", glass: 10, bottle: 34 },
+    { name: "Santa Marina Prosecco", glass: 9, bottle: 34 },
     { name: "Pierre Chavin Zero Sparkling N.A.", glass: 10, bottle: 34 },
   ] as Wine[],
 };
@@ -177,6 +185,7 @@ export const wineGroups: { title: string; wines: Wine[] }[] = [
 export const bottlesAndCans: Beer[] = [
   { name: "Twin Elephant Nosh Citra/Strata", style: "IPA", abv: "7.5%", size: "16 oz Can", price: 9 },
   { name: "Other Half Broccoli", style: "DDH Imperial IPA", abv: "7.9%", size: "16 oz Can", price: 10 },
+  { name: "Downeast Apple Pie Cider", style: "Unfiltered Cider", abv: "5.0%", size: "12 oz Can", price: 8 },
   { name: "Surfside Iced Tea", style: "Cocktail", abv: "4.5%", size: "12 oz Can", price: 8 },
   { name: "Surfside Lemonade", style: "Cocktail", abv: "4.5%", size: "12 oz Can", price: 8 },
   { name: "Surfside Half & Half", style: "Cocktail", abv: "4.5%", size: "12 oz Can", price: 8 },

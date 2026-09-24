@@ -1,5 +1,5 @@
 /**
- * Transcribed verbatim from "Toby Menu NEW - Google Docs.pdf" (page 1) — the
+ * Transcribed verbatim from "Toby Menu NEW - Sep21.pdf" (page 1) — the
  * kitchen's own menu is the source of truth. Item names, prices, descriptions,
  * and option lists are reproduced exactly as printed, including lowercase
  * descriptions and the menu's own spellings ("Margarita", "tempuraed",
@@ -9,9 +9,10 @@
  * Prices are printed on the menu as plain integers ("Wings | 10"); the
  * currency symbol is added when rendering.
  *
- * `glutenFree` follows the crossed-wheat symbol printed on the menu. Exactly
- * six dishes carry it, and Caesar Salad (homemade crouton) and French Onion
- * Soup deliberately do not.
+ * `glutenFree` follows the crossed-wheat symbol printed on the menu. Four
+ * dishes carry it, and Caesar Salad (homemade crouton) and French Onion Soup
+ * deliberately do not. Roast Chicken carried the symbol on the previous menu
+ * and no longer does.
  */
 
 export type MenuItem = {
@@ -78,12 +79,12 @@ export const menuSections: MenuSection[] = [
       {
         name: "Onion Rings",
         price: 8,
-        description: "chickpea tempuraed onion rings, sriracha ketchup",
+        description: "onion rings, seasoned bread crumbs, sriracha ketchup",
       },
       {
         name: "Mozzarella Sticks",
         price: 9,
-        description: "breaded cheese sticks, marinara",
+        description: "cheese sticks, seasoned bread crumbs, marinara",
       },
       {
         name: "Vegetable Spring Rolls",
@@ -142,7 +143,7 @@ export const menuSections: MenuSection[] = [
             price: 11,
             glutenFree: true,
             description:
-              "arugula, blue cheese crumbles, roasted walnut, dried cranberry, sherry vinaigrette",
+              "arugula, dried cranberry, blue cheese crumbles, roasted walnut, cranberry vinaigrette",
           },
         ],
         notes: [
@@ -176,6 +177,13 @@ export const menuSections: MenuSection[] = [
     title: "MAINS",
     items: [
       {
+        name: "Lamb Shank",
+        price: 27,
+        glutenFree: true,
+        description:
+          "slow-cooked lamb shank, mashed potatoes, garlic spinach",
+      },
+      {
         name: "NY Strip",
         price: 32,
         description:
@@ -184,30 +192,14 @@ export const menuSections: MenuSection[] = [
       {
         name: "Roast Chicken",
         price: 22,
-        glutenFree: true,
         description:
           "half chicken, fresh herbs, gravy, mashed potatoes, seasonal vegetables",
-      },
-      {
-        name: "Lamb Shank",
-        price: 27,
-        glutenFree: true,
-        description:
-          "slow-cooked lamb shank, mashed potatoes, garlic spinach",
       },
       {
         name: "Grilled Salmon",
         price: 28,
         glutenFree: true,
-        description:
-          "atlantic salmon, white rice, tomato chutney, seasonal vegetables",
-      },
-      {
-        name: "Garden Fried Rice",
-        price: 18,
-        glutenFree: true,
-        description:
-          "fried rice, red pepper, onion, carrot, peas, mushroom, ginger, soy, sesame, sunny-side-egg",
+        description: "atlantic salmon, white rice, seasonal vegetables",
       },
       {
         name: "Shrimp Scampi",
@@ -217,7 +209,7 @@ export const menuSections: MenuSection[] = [
       {
         name: "Lobster Ravioli",
         price: 24,
-        description: "lobster, ricotta, roasted red pepper romesco",
+        description: "lobster, ricotta, sundried tomato, peas, cream",
       },
       {
         name: "Cheese Ravioli",
@@ -260,19 +252,13 @@ export const menuSections: MenuSection[] = [
         name: "Toby Burger",
         price: 16,
         description:
-          "brisket, chuck & short rib blend, arugula, tomato, red onion, american cheese, black garlic aioli, brioche, fries",
+          "brisket, chuck & short rib blend, mixed greens, tomato, red onion, choice of cheese, brioche, fries",
       },
       {
         name: "Bacon Blu Burger",
         price: 17,
         description:
           "brisket, chuck & short rib blend, bacon onion jam, blue cheese crumbles, bacon, mixed greens, brioche, fries",
-      },
-      {
-        name: "Mushroom Swiss Burger",
-        price: 16,
-        description:
-          "brisket, chuck & short rib blend, mushroom, swiss, arugula, truffle mayo, brioche, fries",
       },
       {
         name: "Toby Tacos",
@@ -297,12 +283,12 @@ export const menuSections: MenuSection[] = [
     // The menu prints the sides as bare name-and-price lines, with no
     // descriptions. None are invented here.
     items: [
-      { name: "Creamed Spinach", price: 8 },
-      { name: "Sautéed Broccoli", price: 7 },
+      { name: "Mashed Potatoes", price: 6 },
+      { name: "Rice", price: 6 },
       { name: "Fries", price: 5 },
       { name: "Truffle Parmesan Fries", price: 7 },
-      { name: "Rice", price: 6 },
-      { name: "Mashed Potatoes", price: 6 },
+      { name: "Spinach", price: 7 },
+      { name: "Broccoli", price: 7 },
     ],
   },
 ];
