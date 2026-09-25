@@ -1,5 +1,6 @@
 import { siteConfig } from "@/lib/seo-config";
 import BrandLogo from "@/components/BrandLogo";
+import { HoursCompact } from "@/components/Hours";
 import OrderOnlineButton from "@/components/OrderOnlineButton";
 import {
   FacebookIcon,
@@ -20,7 +21,7 @@ export default function Footer() {
             <p className="text-cream/80 text-sm leading-relaxed">
               {siteConfig.address.full}
             </p>
-            <p className="text-cream/80 text-sm mt-2">{siteConfig.hours}</p>
+            <HoursCompact className="text-cream/80 text-sm mt-2" />
             <p className="text-cream/80 text-sm mt-2">
               {siteConfig.phones.map((phone, idx) => (
                 <span key={phone.tel}>

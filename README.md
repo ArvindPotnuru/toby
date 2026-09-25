@@ -2,7 +2,7 @@
 
 The official website for Toby Grill and Bar — a neighborhood grill and bar at 275 Route 10 East, Suite 230, Succasunna, NJ. Now open and welcoming guests.
 
-Hours: Open Daily 11:30 AM – 12:00 AM.
+Kitchen: Mon–Sat 11:30 AM–10:00 PM; Sun 11:30 AM–9:30 PM. Bar: open until midnight daily.
 
 Deployment check: GitHub-to-Vercel production deployment trigger.
 

@@ -18,6 +18,16 @@ export default function JsonLd() {
       postalCode: siteConfig.address.zip,
       addressCountry: "US",
     },
+    /*
+     * The overall business hours — when the room is open, 11:30 AM to
+     * midnight. Deliberately not the kitchen's hours: the kitchen stops
+     * serving at 10:00 PM (9:30 PM on Sunday) while the bar stays open, so
+     * reporting the kitchen's close here would tell search engines the
+     * restaurant shuts earlier than it does.
+     *
+     * Schema.org has no established property for a separate kitchen
+     * schedule, so the kitchen hours are published in the page copy only.
+     */
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: [
@@ -29,8 +39,8 @@ export default function JsonLd() {
         "Saturday",
         "Sunday",
       ],
-      opens: "11:30",
-      closes: "00:00",
+      opens: siteConfig.hours.venue.opens,
+      closes: siteConfig.hours.venue.closes,
     },
     priceRange: "$$",
     paymentAccepted: "Mastercard, Visa, American Express",

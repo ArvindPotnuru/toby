@@ -7,6 +7,7 @@ import RestaurantExterior from "@/components/RestaurantExterior";
 import { OrderOnlinePrompt } from "@/components/OrderOnlineButton";
 import { siteConfig } from "@/lib/seo-config";
 import Ornament from "@/components/Ornament";
+import { HoursDetail } from "@/components/Hours";
 import {
   FacebookIcon,
   InstagramIcon,
@@ -53,12 +54,7 @@ export default function ContactPage() {
                   </p>
                   <p>{siteConfig.address.full}</p>
                 </div>
-                <div>
-                  <p className="text-gold-light font-medium text-sm uppercase tracking-wider mb-1">
-                    Hours
-                  </p>
-                  <p>{siteConfig.hours}</p>
-                </div>
+                <HoursDetail labelClassName="text-gold-light font-medium text-sm uppercase tracking-wider mb-1" />
                 <div>
                   <p className="text-gold-light font-medium text-sm uppercase tracking-wider mb-1">
                     Phone

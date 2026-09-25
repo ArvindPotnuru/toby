@@ -7,6 +7,7 @@ import Hero from "@/components/Hero";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import MapEmbed from "@/components/MapEmbed";
 import Ornament from "@/components/Ornament";
+import { HoursDetail } from "@/components/Hours";
 import RestaurantExterior from "@/components/RestaurantExterior";
 import { OrderOnlinePrompt } from "@/components/OrderOnlineButton";
 import { siteConfig } from "@/lib/seo-config";
@@ -341,10 +342,7 @@ export default function Home() {
                   <p className="eyebrow mb-2 text-gold-light">Address</p>
                   <p>{siteConfig.address.full}</p>
                 </div>
-                <div>
-                  <p className="eyebrow mb-2 text-gold-light">Hours</p>
-                  <p>{siteConfig.hours}</p>
-                </div>
+                <HoursDetail labelClassName="eyebrow mb-2 text-gold-light" />
                 <div>
                   <p className="eyebrow mb-2 text-gold-light">Email</p>
                   <a
