@@ -11,6 +11,7 @@ const navLinks = [
   { href: "/about", label: "Chef Story" },
   { href: "/menu", label: "Menu" },
   { href: "/events", label: "Events" },
+  { href: "/careers", label: "Careers" },
   { href: "/contact", label: "Contact" },
 ];
 

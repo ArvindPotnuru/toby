@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { siteConfig } from "@/lib/seo-config";
 import BrandLogo from "@/components/BrandLogo";
 import { HoursCompact } from "@/components/Hours";
@@ -89,6 +90,15 @@ export default function Footer() {
                 <YelpIcon />
               </a>
             </div>
+
+            <p className="mt-6 text-sm">
+              <Link
+                href="/careers"
+                className="text-cream/80 underline transition-colors hover:text-gold-light"
+              >
+                Careers
+              </Link>
+            </p>
           </div>
         </div>
 
