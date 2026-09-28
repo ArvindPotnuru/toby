@@ -103,7 +103,7 @@ export async function POST(request: Request) {
       from,
       to,
       replyTo: email,
-      subject: "New message from Toby Grill and Bar website",
+      subject: `Website Message – ${name}`,
       text: textBody,
     });
 
