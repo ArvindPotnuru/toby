@@ -61,8 +61,16 @@ export async function POST(request: Request) {
     const from = process.env.CONTACT_EMAIL_FROM;
 
     if (!apiKey || !from) {
+      // Name the variable that is actually missing, so this is diagnosable
+      // from the logs without guesswork. Values are never logged.
+      const missing = [
+        !apiKey && "RESEND_API_KEY",
+        !from && "CONTACT_EMAIL_FROM",
+      ].filter(Boolean);
       console.error(
-        "Contact form email is not configured. Set RESEND_API_KEY and CONTACT_EMAIL_FROM in Vercel."
+        `Contact form email is not configured. Missing in this environment: ${missing.join(
+          ", "
+        )}. Set it in Vercel and redeploy.`
       );
       return NextResponse.json(
         {
