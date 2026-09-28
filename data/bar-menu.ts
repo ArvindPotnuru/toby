@@ -116,7 +116,6 @@ export const cocktails: Cocktail[] = [
 ];
 
 export const draftBeer: Beer[] = [
-  { name: "Twin Elephant Whammy", style: "Wheat Ale", abv: "5.8%", size: "16 oz", price: 9 },
   { name: "Czig Meister Oktoberfest", style: "Märzen", abv: "5.2%", size: "16 oz", price: 8 },
   { name: "Other Half Green City", style: "IPA", abv: "7.0%", size: "13 oz", price: 8 },
   { name: "Brix City Ciao Bella", style: "Italian Pilsner", abv: "5.25%", size: "16 oz", price: 8 },
