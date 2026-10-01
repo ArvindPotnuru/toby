@@ -121,6 +121,7 @@ export const draftBeer: Beer[] = [
   { name: "Brix City Ciao Bella", style: "Italian Pilsner", abv: "5.25%", size: "16 oz", price: 8 },
   { name: "Allagash White", style: "White Ale", abv: "5.2%", size: "16 oz", price: 7 },
   { name: "Autodidact Daylily", style: "Hazy Pale Ale", abv: "5.80%", size: "16 oz", price: 8 },
+  { name: "Equilibrium eMCee", style: "IPA", abv: "6.0%", size: "16 oz", price: 9 },
   { name: "Kane Head High", style: "IPA", abv: "6.6%", size: "16 oz", price: 8 },
   { name: "Downeast Cider", style: "Unfiltered Cider", abv: "5.1%", size: "16 oz", price: 7 },
   { name: "Guinness", style: "Dry Irish Stout", abv: "4.2%", size: "20 oz", price: 8 },
