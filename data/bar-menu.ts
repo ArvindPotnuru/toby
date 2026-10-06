@@ -122,6 +122,7 @@ export const draftBeer: Beer[] = [
   { name: "Allagash White", style: "White Ale", abv: "5.2%", size: "16 oz", price: 7 },
   { name: "Autodidact Daylily", style: "Hazy Pale Ale", abv: "5.80%", size: "16 oz", price: 8 },
   { name: "Equilibrium eMCee", style: "IPA", abv: "6.0%", size: "16 oz", price: 9 },
+  { name: "Fat Orange Cat Bavarian Kittens", style: "Märzen", abv: "5.5%", size: "16 oz", price: 8 },
   { name: "Kane Head High", style: "IPA", abv: "6.6%", size: "16 oz", price: 8 },
   { name: "Downeast Cider", style: "Unfiltered Cider", abv: "5.1%", size: "16 oz", price: 7 },
   { name: "Guinness", style: "Dry Irish Stout", abv: "4.2%", size: "20 oz", price: 8 },
@@ -185,6 +186,7 @@ export const wineGroups: { title: string; wines: Wine[] }[] = [
 export const bottlesAndCans: Beer[] = [
   { name: "Twin Elephant Nosh Citra/Strata", style: "IPA", abv: "7.5%", size: "16 oz Can", price: 9 },
   { name: "Other Half Broccoli", style: "DDH Imperial IPA", abv: "7.9%", size: "16 oz Can", price: 10 },
+  { name: "Brix City Yam Jams", style: "Purple Ube IPA", abv: "8%", size: "16 oz Can", price: 10 },
   { name: "Downeast Apple Pie Cider", style: "Unfiltered Cider", abv: "5.0%", size: "12 oz Can", price: 8 },
   { name: "Surfside Iced Tea", style: "Cocktail", abv: "4.5%", size: "12 oz Can", price: 8 },
   { name: "Surfside Lemonade", style: "Cocktail", abv: "4.5%", size: "12 oz Can", price: 8 },
