@@ -51,7 +51,14 @@ export const siteConfig = {
     { display: "(862) 219-5199", tel: "+18622195199" },
   ],
   email: "admin@tobygrillandbar.com",
-  onlineOrderingEnabled: false,
+  /**
+   * Gates every Order Online call to action — the header, the mobile menu and
+   * its sticky bar, the footer, and the prompts on the home, menu and contact
+   * pages. Turning this off hides all of them at once and removes the padding
+   * the sticky bar needs, so the flag is the only switch that should ever be
+   * touched to pause ordering.
+   */
+  onlineOrderingEnabled: true,
   orderOnlineUrl:
     "https://order.toasttab.com/online/toby-grill-and-bar-275-new-jersey-10-suite-230",
   openGraphImage: "/images/toby-logo.png",
