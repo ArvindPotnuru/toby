@@ -1,23 +1,29 @@
 /**
- * Transcribed verbatim from "Toby Menu NEW - Sep21.pdf" (page 1) — the
- * kitchen's own menu is the source of truth. Item names, prices, descriptions,
- * and option lists are reproduced exactly as printed, including lowercase
- * descriptions and the menu's own spellings ("Margarita", "tempuraed",
- * "pico de gallo") and its hyphen in "Toppings - $2 Each". Do not "correct"
- * this copy.
+ * Transcribed verbatim from "Oct-15-Toby Menu NEW - Google Docs.pdf" (pages 1
+ * and 2) — the kitchen's own menu is the source of truth. Item names, prices,
+ * descriptions, and option lists are reproduced exactly as printed, including
+ * the lowercase descriptions and the menu's own spellings ("pico de gallo",
+ * "Monterey Jack"). Do not "correct" this copy.
  *
  * Prices are printed on the menu as plain integers ("Wings | 10"); the
- * currency symbol is added when rendering.
+ * currency symbol is added when rendering. The two soups print two prices
+ * each, with no size labels against them, so both are shown as printed.
  *
  * `glutenFree` follows the crossed-wheat symbol printed on the menu. Four
- * dishes carry it, and Caesar Salad (homemade crouton) and French Onion Soup
- * deliberately do not. Roast Chicken carried the symbol on the previous menu
- * and no longer does.
+ * dishes carry it. Caesar Salad (homemade crouton) and French Onion Soup
+ * deliberately do not. Roast Chicken gained the symbol on this menu and
+ * Grilled Salmon lost it.
  */
 
 export type MenuItem = {
   name: string;
   price: number;
+  /**
+   * A second price, for the soups the menu prints as "10/15". The menu gives
+   * no size labels for the two, so none are invented — both are shown as
+   * printed.
+   */
+  secondPrice?: number;
   description?: string;
   glutenFree?: boolean;
   /** Option list printed directly beneath this item — the wing sauces. */
@@ -25,10 +31,10 @@ export type MenuItem = {
 };
 
 /**
- * An option list printed under a group of items: salad add-ons, pizza
- * toppings, the handhelds substitutions. `label` is only set where the menu
- * prints a heading above the lines; `srLabel` names the unlabelled ones for
- * screen readers without adding visible copy.
+ * An option list printed under a group of items: the salad add-ons, the
+ * handhelds substitutions, the soft drink choices. `label` is only set where
+ * the menu prints a heading above the lines; `srLabel` names the unlabelled
+ * ones for screen readers without adding visible copy.
  */
 export type MenuNote = {
   label?: string;
@@ -118,8 +124,8 @@ export const menuSections: MenuSection[] = [
       {
         title: "Soups",
         items: [
-          { name: "French Onion Soup", price: 10 },
-          { name: "Soup of the Day", price: 8 },
+          { name: "French Onion Soup", price: 10, secondPrice: 15 },
+          { name: "Tomato Soup", price: 8, secondPrice: 13 },
         ],
       },
       {
@@ -156,23 +162,6 @@ export const menuSections: MenuSection[] = [
     ],
   },
   {
-    id: "pizza",
-    title: "PIZZA",
-    items: [
-      { name: "10” Cheese Pizza", price: 8 },
-      { name: "10” Margarita Pizza", price: 10 },
-    ],
-    notes: [
-      {
-        label: "Toppings - $2 Each",
-        lines: [
-          "pepperoni | chicken | meatball | bacon",
-          "bell pepper | onion | mushroom | jalapeño | fresh garlic",
-        ],
-      },
-    ],
-  },
-  {
     id: "mains",
     title: "MAINS",
     items: [
@@ -187,18 +176,18 @@ export const menuSections: MenuSection[] = [
         name: "NY Strip",
         price: 32,
         description:
-          "NY strip steak, gravy, mashed potatoes, seasonal vegetables",
+          "sliced NY strip steak, gravy, mashed potatoes, seasonal vegetables",
       },
       {
         name: "Roast Chicken",
         price: 22,
+        glutenFree: true,
         description:
           "half chicken, fresh herbs, gravy, mashed potatoes, seasonal vegetables",
       },
       {
         name: "Grilled Salmon",
         price: 28,
-        glutenFree: true,
         description: "atlantic salmon, white rice, seasonal vegetables",
       },
       {
@@ -229,7 +218,7 @@ export const menuSections: MenuSection[] = [
       {
         name: "Spaghetti and Meatballs",
         price: 20,
-        description: "spaghetti, meatballs, marinara, parmesan",
+        description: "spaghetti, meatballs, marinara",
       },
       {
         name: "Chicken Rice Bowl",
@@ -264,7 +253,7 @@ export const menuSections: MenuSection[] = [
         name: "Toby Tacos",
         price: 14,
         description:
-          "seasoned chicken, pico de gallo, cheddar, jack, lime crema, cilantro, flour tortilla, rice",
+          "seasoned chicken, pico de gallo, cheddar, Monterey Jack, lime crema, cilantro, flour tortilla, rice",
       },
     ],
     notes: [
@@ -289,6 +278,25 @@ export const menuSections: MenuSection[] = [
       { name: "Truffle Parmesan Fries", price: 7 },
       { name: "Spinach", price: 7 },
       { name: "Broccoli", price: 7 },
+    ],
+  },
+  {
+    id: "soft-drinks",
+    title: "SOFT DRINKS",
+    // The menu prints no prices for these, so none are shown. They are listed
+    // the way the menu lists them — as two labelled runs of choices — which is
+    // the same treatment the wing sauces and handhelds substitutions use.
+    notes: [
+      {
+        label: "Fountain",
+        lines: [
+          "Coke | Diet Coke | Coke Zero | Sprite | Seagrams Ginger Ale | Fuze Lemon Tea | Minute Maid Lemonade",
+        ],
+      },
+      {
+        label: "Glass Bottles",
+        lines: ["Cane Sugar Coke | Jarritos Grapefruit Soda"],
+      },
     ],
   },
 ];

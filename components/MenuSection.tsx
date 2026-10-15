@@ -14,6 +14,16 @@ function formatPrice(price: number): string {
   return `$${price}`;
 }
 
+/**
+ * Soups carry two prices, printed on the menu as "10/15" with no size labels.
+ * Both are shown, separated the same way, rather than guessing at cup/bowl.
+ */
+function priceLabel(item: MenuItem): string {
+  return item.secondPrice === undefined
+    ? formatPrice(item.price)
+    : `${formatPrice(item.price)} / ${formatPrice(item.secondPrice)}`;
+}
+
 function MenuItemRow({ item, index }: { item: MenuItem; index: number }) {
   return (
     <motion.li
@@ -33,7 +43,7 @@ function MenuItemRow({ item, index }: { item: MenuItem; index: number }) {
           aria-hidden
         />
         <span className="shrink-0 font-sans text-[1.0625rem] tabular-nums text-cream/90 md:text-lg">
-          {formatPrice(item.price)}
+          {priceLabel(item)}
         </span>
       </div>
 
@@ -160,8 +170,19 @@ export default function MenuSection({ section }: { section: MenuSection }) {
         )}
       </div>
 
+      {/*
+        The rule separates the notes from the dishes above them. A section made
+        only of notes — soft drinks — has nothing to separate, so it is omitted
+        rather than drawing a line straight under the heading.
+      */}
       {section.notes && (
-        <div className="mt-10 border-t border-cream/10 pt-7">
+        <div
+          className={
+            section.items || section.groups
+              ? "mt-10 border-t border-cream/10 pt-7"
+              : undefined
+          }
+        >
           <NoteList notes={section.notes} />
         </div>
       )}

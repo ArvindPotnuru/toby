@@ -120,8 +120,18 @@ export function BeerList({ beers }: { beers: Beer[] }) {
           className="break-inside-avoid"
         >
           <div className="flex items-baseline gap-3">
-            <span className="font-sans text-[1.0625rem] font-semibold leading-snug tracking-[0.01em] text-cream md:text-lg">
+            <span className="min-w-0 font-sans text-[1.0625rem] font-semibold leading-snug tracking-[0.01em] text-cream md:text-lg">
               {beer.name}
+              {/*
+                Where the brewery is, in the same quiet type the wine regions
+                use, so the two halves of the bar menu read alike. Omitted for
+                the few the menu gives no town for.
+              */}
+              {beer.location && (
+                <span className="block font-normal text-[0.8125rem] tracking-normal text-cream/50">
+                  {beer.location}
+                </span>
+              )}
             </span>
             <span
               className="mb-1 min-w-4 flex-1 self-end border-b border-dotted border-cream/25"
@@ -174,8 +184,12 @@ export function WineList({
         {wines.map((w) => (
           <li key={w.name} className="py-3">
             <div className="flex items-baseline gap-3">
-              <span className="font-sans text-[1.0625rem] leading-snug text-cream md:text-lg">
+              <span className="min-w-0 font-sans text-[1.0625rem] leading-snug text-cream md:text-lg">
                 {w.name}
+                {/* Region, in the same quiet type the beer details use. */}
+                <span className="block text-[0.8125rem] text-cream/50">
+                  {w.region}
+                </span>
               </span>
               <span
                 className="mb-1 hidden min-w-4 flex-1 self-end border-b border-dotted border-cream/20 md:block"

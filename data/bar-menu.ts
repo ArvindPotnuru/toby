@@ -1,18 +1,21 @@
 /**
- * Transcribed verbatim from "Toby Menu NEW - Sep21.pdf" (page 2) — the bar's
- * own menu is the source of truth.
+ * Transcribed verbatim from "Oct-15-Toby Menu NEW - Google Docs.pdf" (pages 3
+ * and 4) — the bar's own menu is the source of truth.
  *
  * The printed page sets cocktail names and ingredients in small caps. The
  * ingredient lists are reproduced in the upper case the menu uses; the names
  * are stored in the title case they read as, and the styling is left to CSS.
  * Brands, spellings, and punctuation are exactly as printed — including
  * "Michter?... Hardly Know ‘Er", "Suckasunny Sangria", "CURACAO" without a
- * cedilla, and the trailing "CHINOLA" on the spritz line.
+ * cedilla while the red sangria prints "CURAÇAO" with one.
  *
  * Prices are printed as plain integers; the currency symbol is added when
  * rendering. Wine shows a glass price and a bottle price, and the menu prints
- * an en dash where a wine is bottle-only — `glass: null` models that. NA
- * products print no ABV, so `abv` is omitted rather than guessed.
+ * an en dash where a wine is bottle-only — `glass: null` models that.
+ *
+ * This menu prints a home town beside every beer and a region beneath every
+ * wine, so both carry that detail. A few beers are given no town and the
+ * canned cocktails none at all, which is why `location` is optional.
  */
 
 /** Which glass the printed menu draws beside each cocktail. */
@@ -36,12 +39,20 @@ export type Beer = {
   style: string;
   /** Omitted for the NA products, which print no ABV. */
   abv?: string;
+  /**
+   * Where the brewery is, as the menu prints it beside the style. Omitted for
+   * the handful the menu gives no town for — Corona Extra, the Sierra Nevada
+   * Trail Pass line, and the canned cocktails.
+   */
+  location?: string;
   size: string;
   price: number;
 };
 
 export type Wine = {
   name: string;
+  /** Where the wine comes from, as the menu prints it beneath the name. */
+  region: string;
   /** `null` where the menu prints an en dash — bottle only. */
   glass: number | null;
   bottle: number;
@@ -67,7 +78,7 @@ export const cocktails: Cocktail[] = [
     name: "Murder Hornet",
     glassType: "rocks",
     ingredients: [
-      "BAR HILL GIN | YUZU LIQUEUR | SRIRACHA | HONEY | LEMON",
+      "BARR HILL GIN | YUZU LIQUEUR | SRIRACHA | HONEY | LEMON",
     ],
   },
   {
@@ -79,7 +90,7 @@ export const cocktails: Cocktail[] = [
     ],
   },
   {
-    name: "Empress Of The Lake",
+    name: "Empress of the Lake",
     glassType: "coupe",
     ingredients: [
       "EMPRESS GIN | PINEAPPLE SHRUB | ORANGE CURACAO | LEMON | PROSECCO",
@@ -109,31 +120,30 @@ export const cocktails: Cocktail[] = [
     ingredients: [
       "PROSECCO | CLUB SODA | YOUR CHOICE:",
       "CAMPARI | APEROL | LIMONCELLO | ST. GERMAIN",
-      "CHINOLA MANGO | CHINOLA PASSION FRUIT | CHINOLA PINEAPPLE | CHINOLA GUAVA",
+      "CHINOLA: MANGO | PASSION FRUIT | PINEAPPLE | GUAVA",
     ],
     note: "All Spritzes Can Be Made NA/Without Alcohol",
   },
 ];
 
 export const draftBeer: Beer[] = [
-  { name: "Czig Meister Oktoberfest", style: "Märzen", abv: "5.2%", size: "16 oz", price: 8 },
-  { name: "Other Half Green City", style: "IPA", abv: "7.0%", size: "13 oz", price: 8 },
-  { name: "Brix City Ciao Bella", style: "Italian Pilsner", abv: "5.25%", size: "16 oz", price: 8 },
-  { name: "Allagash White", style: "White Ale", abv: "5.2%", size: "16 oz", price: 7 },
-  { name: "Autodidact Daylily", style: "Hazy Pale Ale", abv: "5.80%", size: "16 oz", price: 8 },
-  { name: "Equilibrium eMCee", style: "IPA", abv: "6.0%", size: "16 oz", price: 9 },
-  { name: "Fat Orange Cat Bavarian Kittens", style: "Märzen", abv: "5.5%", size: "16 oz", price: 8 },
-  { name: "Czig Meister Deep Sea Fissure", style: "NEIPA", abv: "7.1%", size: "13 oz", price: 8 },
-  { name: "Kane Head High", style: "IPA", abv: "6.6%", size: "16 oz", price: 8 },
-  { name: "Downeast Cider", style: "Unfiltered Cider", abv: "5.1%", size: "16 oz", price: 7 },
-  { name: "Guinness", style: "Dry Irish Stout", abv: "4.2%", size: "20 oz", price: 8 },
-  { name: "Kona Big Wave", style: "Golden Ale", abv: "4.4%", size: "16 oz", price: 7 },
-  { name: "Michelob Ultra", style: "Light Lager", abv: "4.2%", size: "16 oz", price: 6 },
-  { name: "Bud Light", style: "Light Lager", abv: "4.2%", size: "16 oz", price: 6 },
-  { name: "Stella Artois", style: "Lager", abv: "5.2%", size: "16 oz", price: 7 },
-  { name: "Coors Light", style: "Light Lager", abv: "4.2%", size: "16 oz", price: 6 },
-  { name: "Miller Lite", style: "Light Lager", abv: "4.2%", size: "16 oz", price: 6 },
-  { name: "Yuengling", style: "Amber Lager", abv: "4.5%", size: "16 oz", price: 6 },
+  { name: "Czig Meister Oktoberfest", style: "Märzen", abv: "5.2%", location: "Hackettstown, NJ", size: "16 oz", price: 8 },
+  { name: "Other Half Green City", style: "IPA", abv: "7.0%", location: "Brooklyn, NY", size: "13 oz", price: 8 },
+  { name: "Brix City Ciao Bella", style: "Italian Pilsner", abv: "5.25%", location: "Little Ferry, NJ", size: "16 oz", price: 8 },
+  { name: "Allagash White", style: "White Ale", abv: "5.2%", location: "Portland, ME", size: "16 oz", price: 7 },
+  { name: "Autodidact Daylily", style: "Hazy Pale Ale", abv: "5.8%", location: "Morris Plains, NJ", size: "16 oz", price: 8 },
+  { name: "Equilibrium eMCee", style: "IPA", abv: "6%", location: "Middletown, NY", size: "16 oz", price: 9 },
+  { name: "Fat Orange Cat Bavarian Kittens", style: "Märzen", abv: "5.5%", location: "North Haven, CT", size: "16 oz", price: 8 },
+  { name: "Czig Meister Deep Sea Fissure", style: "NEIPA", abv: "7.1%", location: "Hackettstown, NJ", size: "13 oz", price: 8 },
+  { name: "Kane Head High", style: "IPA", abv: "6.6%", location: "Ocean Township, NJ", size: "16 oz", price: 8 },
+  { name: "Downeast Original", style: "Unfiltered Cider", abv: "5.1%", location: "Boston, MA", size: "16 oz", price: 7 },
+  { name: "Guinness", style: "Dry Irish Stout", abv: "4.2%", location: "Dublin, Ireland", size: "20 oz", price: 8 },
+  { name: "Kona Big Wave", style: "Golden Ale", abv: "4.4%", location: "Kailua-Kona, HI", size: "16 oz", price: 7 },
+  { name: "Michelob Ultra", style: "Light Lager", abv: "4.2%", location: "St. Louis, MO", size: "16 oz", price: 6 },
+  { name: "Stella Artois", style: "Lager", abv: "5.2%", location: "Leuven, Belgium", size: "16 oz", price: 7 },
+  { name: "Coors Light", style: "Light Lager", abv: "4.2%", location: "Golden, CO", size: "16 oz", price: 6 },
+  { name: "Miller Lite", style: "Light Lager", abv: "4.2%", location: "Milwaukee, WI", size: "16 oz", price: 6 },
+  { name: "Yuengling", style: "Amber Lager", abv: "4.5%", location: "Pottsville, PA", size: "16 oz", price: 6 },
 ];
 
 /**
@@ -144,37 +154,39 @@ export const draftBeerNote =
   "Ask your server about rotating seasonal beers and what's new on tap.";
 
 export const wine = {
+  // The final menu groups the reds by grape — cabernets, then pinot noirs,
+  // merlots, chiantis — rather than by whether a glass pour is offered.
   red: [
-    { name: "Bar Dog Cabernet", glass: 8, bottle: 29 },
-    { name: "Austin Cabernet", glass: 12, bottle: 42 },
-    { name: "Bar Dog Pinot Noir", glass: 8, bottle: 29 },
-    { name: "Rascal Pinot Noir", glass: 12, bottle: 36 },
-    { name: "Ken Wright Pinot Noir", glass: 15, bottle: 55 },
-    { name: "Cypress Merlot", glass: 10, bottle: 34 },
-    { name: "Frescobaldi Chianti", glass: 12, bottle: 36 },
-    { name: "Umani Ronchi Montepulciano", glass: 10, bottle: 34 },
-    { name: "Caymus Cabernet 2023", glass: null, bottle: 99 },
-    { name: "Jordan Cabernet", glass: null, bottle: 78 },
-    { name: "Flowers Pinot Noir", glass: null, bottle: 78 },
-    { name: "Rufino Chianti", glass: null, bottle: 74 },
-    { name: "Massolino Barolo", glass: null, bottle: 72 },
-    { name: "Prisoner Red Blend", glass: null, bottle: 76 },
-    { name: "Duckhorn Merlot", glass: null, bottle: 72 },
+    { name: "Bar Dog Cabernet Sauvignon", region: "California, USA", glass: 8, bottle: 29 },
+    { name: "Austin Hope Cabernet Sauvignon", region: "Paso Robles, CA", glass: 12, bottle: 42 },
+    { name: "Jordan Cabernet Sauvignon", region: "Alexander Valley, CA", glass: null, bottle: 78 },
+    { name: "Bar Dog Pinot Noir", region: "California, USA", glass: 8, bottle: 29 },
+    { name: "Rascal Pinot Noir", region: "Oregon, USA", glass: 12, bottle: 36 },
+    { name: "Ken Wright Pinot Noir", region: "Willamette Valley, OR", glass: 15, bottle: 55 },
+    { name: "Flowers Pinot Noir", region: "Sonoma Coast, CA", glass: null, bottle: 78 },
+    { name: "Cypress Merlot", region: "California, USA", glass: 10, bottle: 34 },
+    { name: "Duckhorn Merlot", region: "Napa Valley, CA", glass: null, bottle: 72 },
+    { name: "Frescobaldi Chianti", region: "Tuscany, Italy", glass: 12, bottle: 36 },
+    { name: "Ruffino Chianti", region: "Tuscany, Italy", glass: null, bottle: 74 },
+    { name: "Umani Ronchi Montepulciano", region: "Abruzzo, Italy", glass: 10, bottle: 34 },
+    { name: "Caymus Cabernet 2023", region: "Napa Valley, CA", glass: null, bottle: 99 },
+    { name: "Massolino Barolo", region: "Piedmont, Italy", glass: null, bottle: 72 },
+    { name: "The Prisoner Red Blend", region: "California, USA", glass: null, bottle: 76 },
   ] as Wine[],
   whiteAndRose: [
-    { name: "Bar Dog Pinot Grigio", glass: 8, bottle: 29 },
-    { name: "Aqua Di Venus Pinot Grigio", glass: 11, bottle: 34 },
-    { name: "Bar Dog Sauvignon Blanc", glass: 8, bottle: 29 },
-    { name: "Jacques Dumont Sancerre", glass: 17, bottle: 62 },
-    { name: "Bar Dog Chardonnay", glass: 8, bottle: 29 },
-    { name: "Austin Chardonnay", glass: 12, bottle: 42 },
-    { name: "Botella Chardonnay", glass: null, bottle: 65 },
-    { name: "Aveleda Fonte Rosé", glass: 8, bottle: 29 },
-    { name: "Bieler Père & Fils Rosé", glass: 10, bottle: 36 },
+    { name: "Bar Dog Pinot Grigio", region: "California, USA", glass: 8, bottle: 29 },
+    { name: "Aqua di Venus Pinot Grigio", region: "Friuli, Italy", glass: 11, bottle: 34 },
+    { name: "Bar Dog Sauvignon Blanc", region: "California, USA", glass: 8, bottle: 29 },
+    { name: "Jacques Dumont Sancerre", region: "Loire Valley, France", glass: 17, bottle: 62 },
+    { name: "Bar Dog Chardonnay", region: "California, USA", glass: 8, bottle: 29 },
+    { name: "Austin Hope Chardonnay", region: "California, USA", glass: 12, bottle: 42 },
+    { name: "Botella Chardonnay", region: "California, USA", glass: null, bottle: 65 },
+    { name: "Aveleda Fonte Rosé", region: "Vinho Verde, Portugal", glass: 8, bottle: 29 },
+    { name: "Bieler Père & Fils Rosé", region: "Provence, France", glass: 10, bottle: 36 },
   ] as Wine[],
   sparkling: [
-    { name: "Santa Marina Prosecco", glass: 9, bottle: 34 },
-    { name: "Pierre Chavin Zero Sparkling N.A.", glass: 10, bottle: 34 },
+    { name: "Santa Marina Prosecco", region: "Veneto, Italy", glass: 9, bottle: 34 },
+    { name: "Pierre Chavin Zero Sparkling N.A.", region: "France", glass: 10, bottle: 34 },
   ] as Wine[],
 };
 
@@ -185,31 +197,34 @@ export const wineGroups: { title: string; wines: Wine[] }[] = [
 ];
 
 export const bottlesAndCans: Beer[] = [
-  { name: "Twin Elephant Nosh Citra/Strata", style: "IPA", abv: "7.5%", size: "16 oz Can", price: 9 },
-  { name: "Other Half Broccoli", style: "DDH Imperial IPA", abv: "7.9%", size: "16 oz Can", price: 10 },
-  { name: "Brix City Yam Jams", style: "Purple Ube IPA", abv: "8%", size: "16 oz Can", price: 10 },
-  { name: "Czig Meister Pumpkin Foot", style: "Pumpkin Brown Ale", abv: "5.5%", size: "16 oz Can", price: 10 },
-  { name: "Downeast Apple Pie Cider", style: "Unfiltered Cider", abv: "5.0%", size: "12 oz Can", price: 8 },
-  { name: "Surfside Iced Tea", style: "Cocktail", abv: "4.5%", size: "12 oz Can", price: 8 },
-  { name: "Surfside Lemonade", style: "Cocktail", abv: "4.5%", size: "12 oz Can", price: 8 },
-  { name: "Surfside Half & Half", style: "Cocktail", abv: "4.5%", size: "12 oz Can", price: 8 },
-  { name: "High Noon Black Cherry", style: "Cocktail", abv: "4.5%", size: "12 oz Can", price: 8 },
-  { name: "High Noon Pineapple", style: "Cocktail", abv: "4.5%", size: "12 oz Can", price: 8 },
-  { name: "Superlyte Fruit Punch", style: "Cocktail", abv: "4.5%", size: "12 oz Can", price: 8 },
-  { name: "Superlyte Blue Chill", style: "Cocktail", abv: "4.5%", size: "12 oz Can", price: 8 },
-  { name: "Corona Extra Btl", style: "Light Lager", abv: "4.6%", size: "12 oz Bottle", price: 6 },
-  { name: "Heineken Btl", style: "Light Lager", abv: "5.0%", size: "12 oz Bottle", price: 6 },
-  { name: "Bud Light", style: "Light Lager", abv: "4.2%", size: "12 oz Bottle", price: 5 },
-  { name: "Budweiser", style: "Lager", abv: "5.0%", size: "12 oz Bottle", price: 5 },
-  { name: "Coors Light", style: "Light Lager", abv: "4.2%", size: "12 oz Bottle", price: 5 },
-  { name: "Michelob Ultra", style: "Light Lager", abv: "4.2%", size: "12 oz Bottle", price: 5 },
-  { name: "Miller High Life", style: "Lager", abv: "4.6%", size: "12 oz Bottle", price: 5 },
-  { name: "Miller Lite", style: "Light Lager", abv: "4.2%", size: "12 oz Bottle", price: 5 },
-  { name: "Blue Moon", style: "White Ale", abv: "5.4%", size: "12 oz Bottle", price: 6 },
-  // The three NA products print no ABV on the menu; none is invented.
-  { name: "Guinness 0.0", style: "NA Stout", size: "14.9 oz Can", price: 7 },
-  { name: "Fat Orange Cat Free Kittens NA", style: "NA IPA", size: "12 oz Bottle", price: 5 },
-  { name: "Heineken 0.0 Btl", style: "NA Lager", size: "12 oz Bottle", price: 5 },
+  { name: "Twin Elephant Nosh Citra/Strata", style: "IPA", abv: "7.5%", location: "Chatham, NJ", size: "16 oz Can", price: 10 },
+  { name: "Other Half Broccoli", style: "DDH Imperial IPA", abv: "7.9%", location: "Brooklyn, NY", size: "16 oz Can", price: 10 },
+  { name: "Brix City Yam Jams", style: "Purple Ube IPA", abv: "8.0%", location: "Little Ferry, NJ", size: "16 oz Can", price: 10 },
+  { name: "Czig Meister Pumpkin Foot", style: "Pumpkin Brown Ale", abv: "5.5%", location: "Hackettstown, NJ", size: "16 oz Can", price: 9 },
+  { name: "Downeast Apple Pie", style: "Unfiltered Cider", abv: "5.0%", location: "Boston, MA", size: "12 oz Can", price: 8 },
+  // The canned cocktails each carry their own base spirit and format on the
+  // final menu rather than a shared "Cocktail".
+  { name: "Surfside Iced Tea", style: "Vodka Cocktail", abv: "4.5%", size: "12 oz Can", price: 8 },
+  { name: "Surfside Lemonade", style: "Vodka Cocktail", abv: "4.5%", size: "12 oz Can", price: 8 },
+  { name: "Surfside Half & Half", style: "Vodka Cocktail", abv: "4.5%", size: "12 oz Can", price: 8 },
+  { name: "High Noon Black Cherry", style: "Vodka Seltzer", abv: "4.5%", size: "12 oz Can", price: 8 },
+  { name: "High Noon Pineapple", style: "Vodka Seltzer", abv: "4.5%", size: "12 oz Can", price: 8 },
+  { name: "Superlyte Fruit Punch", style: "Vodka Sports Drink", abv: "4.5%", size: "12 oz Can", price: 8 },
+  { name: "Superlyte Blue Chill", style: "Vodka Sports Drink", abv: "4.5%", size: "12 oz Can", price: 8 },
+  { name: "Corona Extra", style: "Light Lager", abv: "4.6%", size: "12 oz Bottle", price: 6 },
+  { name: "Heineken", style: "Light Lager", abv: "5.0%", location: "Amsterdam, Netherlands", size: "12 oz Bottle", price: 6 },
+  { name: "Bud Light", style: "Light Lager", abv: "4.2%", location: "St. Louis, MO", size: "12 oz Bottle", price: 5 },
+  { name: "Budweiser", style: "Lager", abv: "5.0%", location: "St. Louis, MO", size: "12 oz Bottle", price: 5 },
+  // The final menu prices these three the same in bottle as on draft.
+  { name: "Coors Light", style: "Light Lager", abv: "4.2%", location: "Golden, CO", size: "12 oz Bottle", price: 6 },
+  { name: "Michelob Ultra", style: "Light Lager", abv: "4.2%", location: "St. Louis, MO", size: "12 oz Bottle", price: 6 },
+  { name: "Miller High Life", style: "Lager", abv: "4.6%", location: "Milwaukee, WI", size: "12 oz Bottle", price: 5 },
+  { name: "Miller Lite", style: "Light Lager", abv: "4.2%", location: "Milwaukee, WI", size: "12 oz Bottle", price: 6 },
+  { name: "Blue Moon", style: "White Ale", abv: "5.4%", location: "Golden, CO", size: "12 oz Bottle", price: 6 },
+  // The final menu does print an ABV for the non-alcoholic beers.
+  { name: "Guinness 0.0", style: "NA Stout", abv: "0.0%", location: "Dublin, Ireland", size: "14.9 oz Can", price: 7 },
+  { name: "Sierra Nevada Trail Pass", style: "NA: Hazy IPA | Juicy IPA | Brewveza | Golden", abv: "0.5%", size: "12 oz Can", price: 5 },
+  { name: "Heineken 0.0", style: "NA Lager", abv: "0.0%", location: "Amsterdam, Netherlands", size: "12 oz Bottle", price: 5 },
 ];
 
 /** Section ids, shared by the page and its in-page navigation. */
