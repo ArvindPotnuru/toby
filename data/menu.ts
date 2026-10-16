@@ -10,9 +10,9 @@
  * each, with no size labels against them, so both are shown as printed.
  *
  * `glutenFree` follows the crossed-wheat symbol printed on the menu. Four
- * dishes carry it. Caesar Salad (homemade crouton) and French Onion Soup
- * deliberately do not. Roast Chicken gained the symbol on this menu and
- * Grilled Salmon lost it.
+ * dishes carry it — the two salads, the lamb shank and the salmon. Caesar
+ * Salad (homemade crouton), French Onion Soup and Roast Chicken deliberately
+ * do not.
  */
 
 export type MenuItem = {
@@ -181,13 +181,13 @@ export const menuSections: MenuSection[] = [
       {
         name: "Roast Chicken",
         price: 22,
-        glutenFree: true,
         description:
           "half chicken, fresh herbs, gravy, mashed potatoes, seasonal vegetables",
       },
       {
         name: "Grilled Salmon",
         price: 28,
+        glutenFree: true,
         description: "atlantic salmon, white rice, seasonal vegetables",
       },
       {
