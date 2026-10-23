@@ -13,16 +13,23 @@ import Link from "next/link";
  */
 
 const tabs = [
-  { href: "/menu", label: "Food Menu" },
-  { href: "/bar-menu", label: "Bar Menu" },
-];
+  { key: "food", href: "/menu", label: "Food Menu" },
+  { key: "bar", href: "/bar-menu", label: "Bar Menu" },
+  { key: "happy-hour", href: "/happy-hour", label: "Happy Hour" },
+] as const;
 
-export default function MenuSwitch({ active }: { active: "food" | "bar" }) {
-  const activeHref = active === "food" ? "/menu" : "/bar-menu";
+export default function MenuSwitch({
+  active,
+}: {
+  active: (typeof tabs)[number]["key"];
+}) {
+  const activeHref = tabs.find((t) => t.key === active)?.href;
 
   return (
+    // Wraps on narrow screens rather than overflowing, now that a third menu
+    // has joined the two.
     <nav aria-label="Menu" className="mt-9 flex justify-center">
-      <ul className="flex list-none items-center gap-1 rounded-full border border-cream/15 p-1">
+      <ul className="flex list-none flex-wrap items-center justify-center gap-1 rounded-full border border-cream/15 p-1">
         {tabs.map(({ href, label }) => {
           const isActive = href === activeHref;
           return (

@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/seo-config";
+import { happyHourSchedule } from "@/data/happy-hour";
 
 /**
  * Kitchen and bar hours, rendered from the shared config so every page agrees.
@@ -31,6 +32,23 @@ export function HoursDetail({
         <p>{siteConfig.hours.bar}</p>
         <p className="mt-1 text-sm text-cream/60">
           {siteConfig.hours.barNote}
+        </p>
+      </div>
+
+      {/*
+        Happy hour is a price window, not an opening time, so it is labelled
+        and listed apart from the two above rather than alongside them.
+      */}
+      <div>
+        <p className={labelClassName}>Happy Hour</p>
+        <p>
+          {happyHourSchedule[0].days}, {happyHourSchedule[0].hours}
+        </p>
+        <p className="mt-1">
+          <span className="text-cream/60">
+            {happyHourSchedule[1].title}:{" "}
+          </span>
+          {happyHourSchedule[1].days}, {happyHourSchedule[1].hours}
         </p>
       </div>
     </>

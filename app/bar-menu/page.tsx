@@ -19,6 +19,7 @@ import {
 } from "@/components/BarMenuSection";
 import CocktailGlassSprite from "@/components/CocktailGlassSprite";
 import MenuSwitch from "@/components/MenuSwitch";
+import HappyHourCallout from "@/components/HappyHourCallout";
 import Ornament from "@/components/Ornament";
 import { siteConfig } from "@/lib/seo-config";
 
@@ -67,6 +68,10 @@ export default function BarMenuPage() {
         </p>
         <MenuSwitch active="bar" />
       </motion.div>
+
+      <div className="mx-auto mt-10 max-w-2xl px-6">
+        <HappyHourCallout heading="Happy Hour is here" />
+      </div>
 
       {/* Section navigation */}
       <nav

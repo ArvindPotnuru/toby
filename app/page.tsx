@@ -8,6 +8,7 @@ import NewsletterSignup from "@/components/NewsletterSignup";
 import MapEmbed from "@/components/MapEmbed";
 import Ornament from "@/components/Ornament";
 import { HoursDetail } from "@/components/Hours";
+import { happyHourSchedule } from "@/data/happy-hour";
 import RestaurantExterior from "@/components/RestaurantExterior";
 import { OrderOnlinePrompt } from "@/components/OrderOnlineButton";
 import { siteConfig } from "@/lib/seo-config";
@@ -272,6 +273,32 @@ export default function Home() {
                 className="inline-block rounded-none bg-cream px-10 py-4 font-sans text-[0.7rem] uppercase tracking-[0.28em] text-charcoal transition-colors duration-300 hover:bg-warm-brown focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal-light"
               >
                 View the Menu
+              </Link>
+            </div>
+
+            {/*
+              Happy hour, kept to the two windows and a link. The menu itself
+              lives on its own page rather than being repeated here.
+            */}
+            <div className="mt-12 border-t border-cream/15 pt-10">
+              <dl className="mx-auto grid max-w-lg gap-5 text-left sm:grid-cols-2">
+                {happyHourSchedule.map((slot) => (
+                  <div key={slot.title}>
+                    <dt className="font-sans text-xs uppercase tracking-[0.18em] text-gold-light">
+                      {slot.title}
+                    </dt>
+                    <dd className="mt-1.5 text-sm text-cream/80">
+                      <span className="block">{slot.days}</span>
+                      <span className="block tabular-nums">{slot.hours}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <Link
+                href="/happy-hour"
+                className="mt-7 inline-block font-sans text-[0.7rem] uppercase tracking-[0.28em] text-cream underline underline-offset-4 transition-colors hover:text-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal-light"
+              >
+                View Happy Hour Menu
               </Link>
             </div>
           </div>

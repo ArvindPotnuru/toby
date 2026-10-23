@@ -9,6 +9,7 @@ import {
 } from "@/data/menu";
 import MenuSectionComponent from "@/components/MenuSection";
 import MenuSwitch from "@/components/MenuSwitch";
+import HappyHourCallout from "@/components/HappyHourCallout";
 import GlutenFreeMark from "@/components/GlutenFreeMark";
 import Ornament from "@/components/Ornament";
 import OrderOnlineButton from "@/components/OrderOnlineButton";
@@ -61,6 +62,10 @@ export default function MenuPage() {
         )}
         <MenuSwitch active="food" />
       </motion.div>
+
+      <div className="mx-auto mt-10 max-w-2xl px-6">
+        <HappyHourCallout heading="Looking for Happy Hour?" />
+      </div>
 
       {/* Section navigation */}
       <nav
