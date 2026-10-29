@@ -127,9 +127,9 @@ export function BeerList({ beers }: { beers: Beer[] }) {
                 use, so the two halves of the bar menu read alike. Omitted for
                 the few the menu gives no town for.
               */}
-              {beer.location && (
+              {(beer.brewery ?? beer.location) && (
                 <span className="block font-normal text-[0.8125rem] tracking-normal text-cream/50">
-                  {beer.location}
+                  {beer.brewery ?? beer.location}
                 </span>
               )}
             </span>

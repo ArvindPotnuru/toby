@@ -45,6 +45,13 @@ export type Beer = {
    * Trail Pass line, and the canned cocktails.
    */
   location?: string;
+  /**
+   * Who brewed it, for the beers whose name does not already say. Every other
+   * entry leads with its brewery — "Kane Head High", "Allagash White" — so
+   * only a house-branded beer needs this. Shown in the same line as
+   * `location`, which it replaces, rather than adding a row of its own.
+   */
+  brewery?: string;
   size: string;
   price: number;
 };
@@ -127,7 +134,7 @@ export const cocktails: Cocktail[] = [
 ];
 
 export const draftBeer: Beer[] = [
-  { name: "Czig Meister Oktoberfest", style: "Märzen", abv: "5.2%", location: "Hackettstown, NJ", size: "16 oz", price: 8 },
+  { name: "Toby Amber Ale", style: "Amber Ale", abv: "5.2%", brewery: "Czig Meister Brewing", size: "16 oz", price: 7 },
   { name: "Other Half Green City", style: "IPA", abv: "7.0%", location: "Brooklyn, NY", size: "13 oz", price: 8 },
   { name: "Brix City Ciao Bella", style: "Italian Pilsner", abv: "5.25%", location: "Little Ferry, NJ", size: "16 oz", price: 8 },
   { name: "Allagash White", style: "White Ale", abv: "5.2%", location: "Portland, ME", size: "16 oz", price: 7 },
