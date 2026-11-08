@@ -141,7 +141,7 @@ export const draftBeer: Beer[] = [
   { name: "Autodidact Daylily", style: "Hazy Pale Ale", abv: "5.8%", location: "Morris Plains, NJ", size: "16 oz", price: 8 },
   { name: "Equilibrium eMCee", style: "IPA", abv: "6%", location: "Middletown, NY", size: "16 oz", price: 9 },
   { name: "Fat Orange Cat Bavarian Kittens", style: "Märzen", abv: "5.5%", location: "North Haven, CT", size: "16 oz", price: 8 },
-  { name: "Czig Meister Deep Sea Fissure", style: "NEIPA", abv: "7.1%", location: "Hackettstown, NJ", size: "13 oz", price: 8 },
+  { name: "Abomination Juice Monster", style: "NEIPA", abv: "6.8%", location: "North Haven, CT", size: "16 oz", price: 7 },
   { name: "Kane Head High", style: "IPA", abv: "6.6%", location: "Ocean Township, NJ", size: "16 oz", price: 8 },
   { name: "Downeast Original", style: "Unfiltered Cider", abv: "5.1%", location: "Boston, MA", size: "16 oz", price: 7 },
   { name: "Guinness", style: "Dry Irish Stout", abv: "4.2%", location: "Dublin, Ireland", size: "20 oz", price: 8 },
@@ -165,10 +165,10 @@ export const wine = {
   // merlots, chiantis — rather than by whether a glass pour is offered.
   red: [
     { name: "Bar Dog Cabernet Sauvignon", region: "California, USA", glass: 8, bottle: 29 },
-    { name: "Austin Hope Cabernet Sauvignon", region: "Paso Robles, CA", glass: 12, bottle: 42 },
+    { name: "Joel Gott Cabernet Sauvignon", region: "California, USA", glass: 12, bottle: 45 },
     { name: "Jordan Cabernet Sauvignon", region: "Alexander Valley, CA", glass: null, bottle: 78 },
     { name: "Bar Dog Pinot Noir", region: "California, USA", glass: 8, bottle: 29 },
-    { name: "Rascal Pinot Noir", region: "Oregon, USA", glass: 12, bottle: 36 },
+    { name: "J. Lohr Pinot Noir", region: "Monterey, CA", glass: 12, bottle: 36 },
     { name: "Ken Wright Pinot Noir", region: "Willamette Valley, OR", glass: 15, bottle: 55 },
     { name: "Flowers Pinot Noir", region: "Sonoma Coast, CA", glass: null, bottle: 78 },
     { name: "Cypress Merlot", region: "California, USA", glass: 10, bottle: 34 },
@@ -204,8 +204,8 @@ export const wineGroups: { title: string; wines: Wine[] }[] = [
 ];
 
 export const bottlesAndCans: Beer[] = [
-  { name: "Twin Elephant Nosh Citra/Strata", style: "IPA", abv: "7.5%", location: "Chatham, NJ", size: "16 oz Can", price: 10 },
-  { name: "Other Half Broccoli", style: "DDH Imperial IPA", abv: "7.9%", location: "Brooklyn, NY", size: "16 oz Can", price: 10 },
+  { name: "KCBC School of Croc IPA", style: "IPA", abv: "7.2%", location: "Brooklyn, NY", size: "16 oz Can", price: 10 },
+  { name: "Drekker & Trillium Dawn of A New Error IPA", style: "IPA", abv: "6.5%", location: "Fargo, ND", size: "16 oz Can", price: 10 },
   { name: "Brix City Yam Jams", style: "Purple Ube IPA", abv: "8.0%", location: "Little Ferry, NJ", size: "16 oz Can", price: 10 },
   { name: "Czig Meister Pumpkin Foot", style: "Pumpkin Brown Ale", abv: "5.5%", location: "Hackettstown, NJ", size: "16 oz Can", price: 9 },
   { name: "Downeast Apple Pie", style: "Unfiltered Cider", abv: "5.0%", location: "Boston, MA", size: "12 oz Can", price: 8 },
@@ -230,7 +230,7 @@ export const bottlesAndCans: Beer[] = [
   { name: "Blue Moon", style: "White Ale", abv: "5.4%", location: "Golden, CO", size: "12 oz Bottle", price: 6 },
   // The final menu does print an ABV for the non-alcoholic beers.
   { name: "Guinness 0.0", style: "NA Stout", abv: "0.0%", location: "Dublin, Ireland", size: "14.9 oz Can", price: 7 },
-  { name: "Sierra Nevada Trail Pass", style: "NA: Hazy IPA | Juicy IPA | Brewveza | Golden", abv: "0.5%", size: "12 oz Can", price: 5 },
+  { name: "Sierra Nevada Trail Pass", style: "NA: Juicy IPA | Brewveza | Golden", abv: "0.5%", size: "12 oz Can", price: 5 },
   { name: "Heineken 0.0", style: "NA Lager", abv: "0.0%", location: "Amsterdam, Netherlands", size: "12 oz Bottle", price: 5 },
 ];
 
