@@ -111,9 +111,4 @@ export const happyHourFood: HappyHourItem[] = [
     price: 6,
     description: "cheese sticks, seasoned bread crumbs, marinara",
   },
-  {
-    name: "Chicken + Shrimp Roll Ups",
-    price: 10,
-    description: "chicken, shrimp, cheddar, Monterey Jack, crispy flour tortilla",
-  },
 ];
