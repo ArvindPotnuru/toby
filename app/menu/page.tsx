@@ -9,7 +9,9 @@ import {
 } from "@/data/menu";
 import MenuSectionComponent from "@/components/MenuSection";
 import MenuSwitch from "@/components/MenuSwitch";
-import HappyHourCallout from "@/components/HappyHourCallout";
+import SpecialCallout from "@/components/SpecialCallout";
+import { happyHourShort } from "@/data/happy-hour";
+import { lunchSpecial, lunchSpecialPrice } from "@/data/lunch-special";
 import GlutenFreeMark from "@/components/GlutenFreeMark";
 import Ornament from "@/components/Ornament";
 import OrderOnlineButton from "@/components/OrderOnlineButton";
@@ -63,8 +65,24 @@ export default function MenuPage() {
         <MenuSwitch active="food" />
       </motion.div>
 
-      <div className="mx-auto mt-10 max-w-2xl px-6">
-        <HappyHourCallout heading="Looking for Happy Hour?" />
+      <div className="mx-auto mt-10 grid max-w-4xl gap-4 px-6 md:grid-cols-2">
+        <SpecialCallout
+          heading={`Lunch Special — ${lunchSpecialPrice}`}
+          lines={[
+            lunchSpecial.offer,
+            `${lunchSpecial.availability.short} · ${lunchSpecial.dineInOnly}`,
+          ]}
+          href="/lunch-special"
+          cta="View Lunch Special"
+        />
+        <SpecialCallout
+          heading="Looking for Happy Hour?"
+          lines={[
+            `Happy Hour ${happyHourShort.afternoon} · Late Night ${happyHourShort.lateNight}`,
+          ]}
+          href="/happy-hour"
+          cta="View Happy Hour Menu"
+        />
       </div>
 
       {/* Section navigation */}

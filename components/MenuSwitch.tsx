@@ -16,6 +16,7 @@ const tabs = [
   { key: "food", href: "/menu", label: "Food Menu" },
   { key: "bar", href: "/bar-menu", label: "Bar Menu" },
   { key: "happy-hour", href: "/happy-hour", label: "Happy Hour" },
+  { key: "lunch-special", href: "/lunch-special", label: "Lunch Special" },
 ] as const;
 
 export default function MenuSwitch({

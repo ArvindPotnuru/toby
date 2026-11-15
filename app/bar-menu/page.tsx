@@ -19,7 +19,8 @@ import {
 } from "@/components/BarMenuSection";
 import CocktailGlassSprite from "@/components/CocktailGlassSprite";
 import MenuSwitch from "@/components/MenuSwitch";
-import HappyHourCallout from "@/components/HappyHourCallout";
+import SpecialCallout from "@/components/SpecialCallout";
+import { happyHourShort } from "@/data/happy-hour";
 import Ornament from "@/components/Ornament";
 import { siteConfig } from "@/lib/seo-config";
 
@@ -70,7 +71,14 @@ export default function BarMenuPage() {
       </motion.div>
 
       <div className="mx-auto mt-10 max-w-2xl px-6">
-        <HappyHourCallout heading="Happy Hour is here" />
+        <SpecialCallout
+          heading="Happy Hour is here"
+          lines={[
+            `Happy Hour ${happyHourShort.afternoon} · Late Night ${happyHourShort.lateNight}`,
+          ]}
+          href="/happy-hour"
+          cta="View Happy Hour Menu"
+        />
       </div>
 
       {/* Section navigation */}

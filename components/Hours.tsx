@@ -1,5 +1,6 @@
 import { siteConfig } from "@/lib/seo-config";
 import { happyHourSchedule } from "@/data/happy-hour";
+import { lunchSpecial } from "@/data/lunch-special";
 
 /**
  * Kitchen and bar hours, rendered from the shared config so every page agrees.
@@ -49,6 +50,20 @@ export function HoursDetail({
             {happyHourSchedule[1].title}:{" "}
           </span>
           {happyHourSchedule[1].days}, {happyHourSchedule[1].hours}
+        </p>
+      </div>
+
+      {/*
+        Also a promotional window rather than an opening time, and dine-in
+        only, so the condition is stated alongside the hours.
+      */}
+      <div>
+        <p className={labelClassName}>Lunch Special</p>
+        <p>
+          {lunchSpecial.availability.days}, {lunchSpecial.availability.hours}
+        </p>
+        <p className="mt-1 text-sm text-cream/60">
+          {lunchSpecial.dineInOnly}
         </p>
       </div>
     </>

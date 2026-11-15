@@ -9,6 +9,7 @@ import MapEmbed from "@/components/MapEmbed";
 import Ornament from "@/components/Ornament";
 import { HoursDetail } from "@/components/Hours";
 import { happyHourSchedule } from "@/data/happy-hour";
+import { lunchSpecial, lunchSpecialPrice } from "@/data/lunch-special";
 import RestaurantExterior from "@/components/RestaurantExterior";
 import { OrderOnlinePrompt } from "@/components/OrderOnlineButton";
 import { siteConfig } from "@/lib/seo-config";
@@ -299,6 +300,33 @@ export default function Home() {
                 className="mt-7 inline-block font-sans text-[0.7rem] uppercase tracking-[0.28em] text-cream underline underline-offset-4 transition-colors hover:text-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal-light"
               >
                 View Happy Hour Menu
+              </Link>
+            </div>
+
+            {/*
+              The lunch special, balanced against happy hour above it. The
+              dine-in condition travels with the times, since the offer is not
+              available for takeout.
+            */}
+            <div className="mt-12 border-t border-cream/15 pt-10">
+              <p className="font-sans text-xs uppercase tracking-[0.18em] text-gold-light">
+                Lunch Special
+              </p>
+              <p className="mt-3 text-cream/85">
+                Choose Two for {lunchSpecialPrice} — Sandwich · Soup · Salad
+              </p>
+              <p className="mt-1.5 text-sm text-cream/75">
+                <span className="block">{lunchSpecial.availability.days}</span>
+                <span className="block tabular-nums">
+                  {lunchSpecial.availability.hours}
+                </span>
+                <span className="block">{lunchSpecial.dineInOnly}</span>
+              </p>
+              <Link
+                href="/lunch-special"
+                className="mt-7 inline-block font-sans text-[0.7rem] uppercase tracking-[0.28em] text-cream underline underline-offset-4 transition-colors hover:text-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal-light"
+              >
+                View Lunch Special
               </Link>
             </div>
           </div>
