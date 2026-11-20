@@ -5,6 +5,12 @@
  * the lowercase descriptions and the menu's own spellings ("pico de gallo",
  * "Monterey Jack"). Do not "correct" this copy.
  *
+ * One exception: the Kids Menu section is not on the printed menu at all. It
+ * is published only on Toast Online Ordering, and is transcribed from there.
+ * Its own comment records that. Toast is the source of truth for that section
+ * and the printed PDF for every other one, so the two are checked separately
+ * whenever either changes.
+ *
  * Prices are printed on the menu as plain integers ("Wings | 10"); the
  * currency symbol is added when rendering. The two soups print two prices
  * each, with no size labels against them, so both are shown as printed.
@@ -57,6 +63,13 @@ export type MenuGroup = {
 export type MenuSection = {
   id: string;
   title: string;
+  /**
+   * A condition that applies to every item in the section, stated once under
+   * the heading rather than repeated against each dish. Only for conditions
+   * that genuinely cover the whole section — anything narrower belongs in
+   * `notes`, or on the item itself.
+   */
+  intro?: string;
   items?: MenuItem[];
   groups?: MenuGroup[];
   notes?: MenuNote[];
@@ -264,6 +277,34 @@ export const menuSections: MenuSection[] = [
         ],
         glutenFree: true,
       },
+    ],
+  },
+  {
+    id: "kids-menu",
+    title: "KIDS MENU",
+    /*
+     * From Toast Online Ordering, not the printed menu. Toast gives all six
+     * items the same price and the same description, which is just the item's
+     * own name followed by "served with choice of drink, side, and ice
+     * cream." Printing that six times would read as the name twice over, so
+     * the condition is stated once above the list instead — the same way the
+     * menu handles its other section-wide option lists.
+     *
+     * This only holds while every item carries the condition. If Toast ever
+     * publishes a kids item without the drink/side/ice cream, the sentence
+     * has to move back onto the individual items.
+     *
+     * Toast lists no descriptions beyond that sentence, and no age limits or
+     * portion sizes, so none are invented here.
+     */
+    intro: "Served with choice of drink, side, and ice cream.",
+    items: [
+      { name: "Kids Cheese Pizza", price: 8 },
+      { name: "Kids Mac & Cheese", price: 8 },
+      { name: "Kids Chicken Fingers", price: 8 },
+      { name: "Kids Grilled Chicken", price: 8 },
+      { name: "Kids Cheeseburger", price: 8 },
+      { name: "Kids Spaghetti & Meatballs", price: 8 },
     ],
   },
   {

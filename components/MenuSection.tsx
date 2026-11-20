@@ -158,7 +158,18 @@ export default function MenuSection({ section }: { section: MenuSection }) {
         {section.title}
       </h2>
 
-      <div className="mt-9">
+      {/*
+        A condition covering every dish below sits directly under the heading,
+        so it is read before the items rather than after them. Set in italics
+        to mark it as a note about the section rather than a dish on it.
+      */}
+      {section.intro && (
+        <p className="mt-5 max-w-prose font-sans text-[0.9375rem] italic leading-relaxed text-cream/70">
+          {section.intro}
+        </p>
+      )}
+
+      <div className={section.intro ? "mt-7" : "mt-9"}>
         {section.groups ? (
           <div className="space-y-12">
             {section.groups.map((group, idx) => (

@@ -54,8 +54,8 @@ export default function MenuPage() {
         <Ornament className="mx-auto mb-7 h-7 w-auto text-gold" />
         <h1 className="heading-xl text-gold">Our Menu</h1>
         <p className="lede mt-6 text-cream/70">
-          Starters, soups and salads, mains, handhelds, sides, and soft drinks
-          — served daily in {siteConfig.address.city}.
+          Starters, soups and salads, mains, handhelds, a kids menu, sides,
+          and soft drinks — served daily in {siteConfig.address.city}.
         </p>
         {siteConfig.onlineOrderingEnabled && (
           <div className="mt-8">
