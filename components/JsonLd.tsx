@@ -20,9 +20,9 @@ export default function JsonLd() {
     },
     /*
      * The overall business hours — when the room is open, 11:30 AM to
-     * midnight. Deliberately not the kitchen's hours: the kitchen stops
-     * serving at 10:00 PM (9:30 PM on Sunday) while the bar stays open, so
-     * reporting the kitchen's close here would tell search engines the
+     * 10:30 PM, every day. Deliberately not the kitchen's hours: the kitchen
+     * stops serving at 10:00 PM while the bar stays open another half hour,
+     * so reporting the kitchen's close here would tell search engines the
      * restaurant shuts earlier than it does.
      *
      * Schema.org has no established property for a separate kitchen

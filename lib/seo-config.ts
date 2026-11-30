@@ -20,28 +20,27 @@ export const siteConfig = {
     full: "275 Route 10 East, Suite 230, Succasunna, NJ 07876",
   },
   /**
-   * The kitchen and the bar keep different hours: the bar stays open after the
-   * kitchen stops serving, so the two are published separately.
+   * The single source of truth for every published schedule. Nothing else in
+   * the codebase hardcodes an opening or closing time.
    *
-   * `venue` is the overall business hours, used for the Restaurant structured
-   * data — the whole room is open 11:30 AM to midnight, which is what a search
-   * engine should report, not the kitchen's earlier close.
+   * Both open at 11:30 AM and run to the same closing time every day of the
+   * week, so `daily` carries the kitchen's schedule as the headline and the
+   * bar's extra half hour rides underneath it as `barNote`. One block with a
+   * footnote, rather than two near-identical blocks differing only in their
+   * last 30 minutes.
    *
-   * No separate opening time has been provided for the bar itself. 11:30 AM is
-   * the only opening time on record, and it belongs to the venue, so the bar
-   * is published as a closing time only rather than guessing that it opens
-   * when the kitchen does.
+   * `venue` is when the room is open, in the 24-hour form the Restaurant
+   * structured data needs — so it closes at 22:30 with the bar, not at 22:00
+   * with the kitchen. Schema.org has no property for a separate kitchen
+   * schedule, so the kitchen's earlier close is page copy only.
    */
   hours: {
-    kitchen: [
-      { days: "Monday – Saturday", time: "11:30 AM – 10:00 PM" },
-      { days: "Sunday", time: "11:30 AM – 9:30 PM" },
-    ],
-    /** One-line form for tight spaces such as the footer. */
-    kitchenCompact: "Mon–Sat 11:30 AM–10:00 PM; Sun 11:30 AM–9:30 PM",
-    bar: "Open until midnight daily",
-    barNote: "The bar stays open after the kitchen closes.",
-    venue: { opens: "11:30", closes: "00:00" },
+    daily: "Monday – Sunday: 11:30 AM – 10:00 PM",
+    barNote: "Bar open until 10:30 PM.",
+    /** One-line forms for tight spaces such as the footer. */
+    dailyCompact: "11:30 AM–10:00 PM daily",
+    barCompact: "Bar open until 10:30 PM",
+    venue: { opens: "11:30", closes: "22:30" },
   },
   // Broad positioning used in the homepage <title>. Intentionally not a cuisine
   // classification — Toby is a neighborhood grill and bar with a varied menu.

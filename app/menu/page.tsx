@@ -77,9 +77,7 @@ export default function MenuPage() {
         />
         <SpecialCallout
           heading="Looking for Happy Hour?"
-          lines={[
-            `Happy Hour ${happyHourShort.afternoon} · Late Night ${happyHourShort.lateNight}`,
-          ]}
+          lines={[`Happy Hour ${happyHourShort}`]}
           href="/happy-hour"
           cta="View Happy Hour Menu"
         />

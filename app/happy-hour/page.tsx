@@ -113,24 +113,15 @@ export default function HappyHourPage() {
         <h1 className="heading-xl text-gold">Happy Hour</h1>
 
         {/*
-          A description list rather than styled lines, so the pairing of each
-          window with its hours survives without the visual formatting.
+          The one window, as plain lines. The heading above already names it
+          "Happy Hour", so no label is repeated here.
         */}
-        <dl className="mt-8 grid gap-6 sm:grid-cols-2">
-          {happyHourSchedule.map((slot) => (
-            <div key={slot.title}>
-              <dt className="font-sans text-xs uppercase tracking-[0.18em] text-gold-light">
-                {slot.title}
-              </dt>
-              <dd className="mt-2 text-cream/85">
-                <span className="block">{slot.days}</span>
-                <span className="block tabular-nums">{slot.hours}</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <p className="mt-7 text-cream/85">
+          <span className="block">{happyHourSchedule.days}</span>
+          <span className="block tabular-nums">{happyHourSchedule.hours}</span>
+        </p>
 
-        <p className="mt-7 text-sm leading-relaxed text-cream/70">
+        <p className="mt-5 text-sm leading-relaxed text-cream/70">
           {happyHourNote}
         </p>
 
@@ -153,8 +144,7 @@ export default function HappyHourPage() {
 
         <div className="mt-20 border-t border-cream/15 pt-9 text-center">
           <p className="mx-auto max-w-2xl text-sm leading-relaxed text-cream/60">
-            Happy Hour pricing applies during the hours above. Please inform
-            your server of any allergies.
+            Please inform your server of any allergies.
           </p>
         </div>
       </div>

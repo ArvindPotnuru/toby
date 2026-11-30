@@ -73,9 +73,7 @@ export default function BarMenuPage() {
       <div className="mx-auto mt-10 max-w-2xl px-6">
         <SpecialCallout
           heading="Happy Hour is here"
-          lines={[
-            `Happy Hour ${happyHourShort.afternoon} · Late Night ${happyHourShort.lateNight}`,
-          ]}
+          lines={[`Happy Hour ${happyHourShort}`]}
           href="/happy-hour"
           cta="View Happy Hour Menu"
         />

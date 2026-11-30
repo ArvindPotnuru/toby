@@ -30,26 +30,29 @@ export type HappyHourItem = {
 };
 
 /**
- * Both windows run the same menu, which is the thing guests most often get
- * wrong, so the page says so explicitly rather than implying it by layout.
+ * One window, so this is a single object rather than a list. The late-night
+ * sitting that used to run Sunday – Thursday, 9:00 PM – 11:00 PM has been
+ * discontinued: the bar now closes at 10:00 PM every day, leaving no late
+ * night for it to occupy.
+ *
+ * `title` is the label the hours panel prints above these times, where happy
+ * hour sits alongside the kitchen and bar schedules and needs naming.
  */
-export const happyHourSchedule = [
-  { title: "Happy Hour", days: "Monday – Thursday", hours: "3:00 PM – 6:00 PM" },
-  {
-    title: "Late Night Happy Hour",
-    days: "Sunday – Thursday",
-    hours: "9:00 PM – 11:00 PM",
-  },
-];
-
-/** Condensed to one line for the callouts and the hours panel. */
-export const happyHourShort = {
-  afternoon: "Mon–Thu 3–6 PM",
-  lateNight: "Sun–Thu 9–11 PM",
+export const happyHourSchedule = {
+  title: "Happy Hour",
+  days: "Monday – Thursday",
+  hours: "3:00 PM – 6:00 PM",
 };
 
+/** Condensed to one line for the callouts and the hours panel. */
+export const happyHourShort = "Mon–Thu 3–6 PM";
+
+/**
+ * Printed above the specials. It deliberately does not repeat the days and
+ * times, which are set out directly above it on the page.
+ */
 export const happyHourNote =
-  "Enjoy the same Happy Hour menu during our afternoon and late-night hours.";
+  "Happy Hour prices apply to the drinks and food below.";
 
 export const happyHourDrinks: HappyHourItem[] = [
   { name: "Kane Head High", price: 6 },

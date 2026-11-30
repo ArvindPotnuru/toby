@@ -3,11 +3,12 @@ import { happyHourSchedule } from "@/data/happy-hour";
 import { lunchSpecial } from "@/data/lunch-special";
 
 /**
- * Kitchen and bar hours, rendered from the shared config so every page agrees.
+ * Opening hours, rendered from the shared config so every page agrees.
  *
- * The bar closes later than the kitchen, so the two are always labelled and
- * never merged into a single line. The bar has no published opening time, so
- * only its closing time is shown.
+ * The kitchen and the bar open together and differ only in their last half
+ * hour, so they share one block: the kitchen's schedule as the headline, the
+ * bar's later close as a footnote beneath it — the same quiet treatment the
+ * lunch special's dine-in condition gets.
  *
  * `labelClassName` is passed in rather than fixed here: the home page and the
  * contact page style their field labels differently, and both keep their own
@@ -21,16 +22,8 @@ export function HoursDetail({
   return (
     <>
       <div>
-        <p className={labelClassName}>Kitchen Hours</p>
-        {siteConfig.hours.kitchen.map((row) => (
-          <p key={row.days}>
-            {row.days}: {row.time}
-          </p>
-        ))}
-      </div>
-      <div>
-        <p className={labelClassName}>Bar Hours</p>
-        <p>{siteConfig.hours.bar}</p>
+        <p className={labelClassName}>Kitchen &amp; Bar</p>
+        <p>{siteConfig.hours.daily}</p>
         <p className="mt-1 text-sm text-cream/60">
           {siteConfig.hours.barNote}
         </p>
@@ -38,18 +31,12 @@ export function HoursDetail({
 
       {/*
         Happy hour is a price window, not an opening time, so it is labelled
-        and listed apart from the two above rather than alongside them.
+        and listed apart from the hours above rather than alongside them.
       */}
       <div>
-        <p className={labelClassName}>Happy Hour</p>
+        <p className={labelClassName}>{happyHourSchedule.title}</p>
         <p>
-          {happyHourSchedule[0].days}, {happyHourSchedule[0].hours}
-        </p>
-        <p className="mt-1">
-          <span className="text-cream/60">
-            {happyHourSchedule[1].title}:{" "}
-          </span>
-          {happyHourSchedule[1].days}, {happyHourSchedule[1].hours}
+          {happyHourSchedule.days}, {happyHourSchedule.hours}
         </p>
       </div>
 
@@ -71,17 +58,18 @@ export function HoursDetail({
 }
 
 /**
- * The same information condensed to two lines, for the footer.
+ * The same information condensed for the footer: the one schedule, with the
+ * bar footnote kept as its own quieter line rather than dropped.
  */
 export function HoursCompact({ className = "" }: { className?: string }) {
   return (
     <>
       <p className={className}>
-        <span className="text-cream/60">Kitchen:</span>{" "}
-        {siteConfig.hours.kitchenCompact}
+        <span className="text-cream/60">Hours:</span>{" "}
+        {siteConfig.hours.dailyCompact}
       </p>
       <p className={className}>
-        <span className="text-cream/60">Bar:</span> {siteConfig.hours.bar}
+        <span className="text-cream/60">{siteConfig.hours.barCompact}</span>
       </p>
     </>
   );
