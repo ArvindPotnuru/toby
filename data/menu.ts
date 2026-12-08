@@ -306,6 +306,18 @@ export const menuSections: MenuSection[] = [
       { name: "Kids Cheeseburger", price: 8 },
       { name: "Kids Spaghetti & Meatballs", price: 8 },
     ],
+    /*
+     * The side that comes with the meal, so these are choices rather than
+     * priced dishes — nothing here is the paid Sides section below, which
+     * keeps its own prices. Printed beneath the entrées on the card, and in
+     * the card's order.
+     */
+    notes: [
+      {
+        label: "Choice of Side",
+        lines: ["Mashed Potatoes | Rice | Fries | Veggies | Salad | Pasta"],
+      },
+    ],
   },
   {
     id: "sides",

@@ -88,15 +88,28 @@ export default function LunchSpecialPage() {
 
               {/*
                 No prices against the options: the two picks are priced
-                together in the heading above.
+                together in the heading above. The one exception is a
+                surcharge, printed against the entry it applies to and read
+                out as "additional" so it cannot be mistaken for the price of
+                the dish.
               */}
               <ul className="mt-7 grid list-none gap-x-16 gap-y-4 lg:grid-cols-2">
                 {course.options.map((option) => (
-                  <li
-                    key={option}
-                    className="font-sans text-[1.0625rem] font-semibold leading-snug tracking-[0.01em] text-cream md:text-lg"
-                  >
-                    {option}
+                  <li key={option.name} className="break-inside-avoid">
+                    <span className="font-sans text-[1.0625rem] font-semibold leading-snug tracking-[0.01em] text-cream md:text-lg">
+                      {option.name}
+                    </span>
+                    {option.surcharge !== undefined && (
+                      <span className="ml-2 font-sans text-[0.9375rem] tabular-nums text-gold-light">
+                        <span className="sr-only">additional </span>+$
+                        {option.surcharge}
+                      </span>
+                    )}
+                    {option.note && (
+                      <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-cream/65">
+                        {option.note}
+                      </p>
+                    )}
                   </li>
                 ))}
               </ul>
