@@ -1,6 +1,6 @@
 /**
- * Transcribed verbatim from "Oct-15-Toby Menu NEW - Google Docs.pdf" (pages 1
- * and 2) — the kitchen's own menu is the source of truth. Item names, prices,
+ * Transcribed verbatim from "Toby Menu NEW 12_1_26.pdf" (pages 1 and 2) — the
+ * kitchen's own menu is the source of truth. Item names, prices,
  * descriptions, and option lists are reproduced exactly as printed, including
  * the lowercase descriptions and the menu's own spellings ("pico de gallo",
  * "Monterey Jack"). Do not "correct" this copy.
@@ -98,7 +98,7 @@ export const menuSections: MenuSection[] = [
       {
         name: "Onion Rings",
         price: 8,
-        description: "onion rings, seasoned bread crumbs, sriracha ketchup",
+        description: "onion rings, TGB spices",
       },
       {
         name: "Mozzarella Sticks",
@@ -127,6 +127,12 @@ export const menuSections: MenuSection[] = [
         price: 10,
         description: "ten wings, choice of sauce, carrots, celery",
         options: ["TGB spice blend | buffalo | bbq"],
+      },
+      {
+        name: "Hummus",
+        price: 11,
+        // No comma before "and" — the card prints it that way.
+        description: "fresh pita, celery, carrots and olives",
       },
     ],
   },
@@ -168,7 +174,7 @@ export const menuSections: MenuSection[] = [
         notes: [
           {
             srLabel: "Salad add-ons",
-            lines: ["chicken +$6 | shrimp +$7 | salmon +$8 | steak +$8"],
+            lines: ["chicken +$6 | shrimp +$7 | salmon +$8 | steak +$9"],
           },
         ],
       },
@@ -233,13 +239,16 @@ export const menuSections: MenuSection[] = [
         price: 20,
         description: "spaghetti, meatballs, marinara",
       },
+      // The card prints the spice choice inside the dish name, so it is kept
+      // there rather than moved into the description.
       {
-        name: "Chicken Rice Bowl",
+        name: "Chicken Rice Bowl (Choice of Spice Level)",
         price: 20,
-        description: "chicken stew, yogurt, spices, tomato, rice, pita",
+        description:
+          "chicken stew, tomato, onion, cardamom, spices, rice, pita",
       },
       {
-        name: "Lamb or Goat Rice Bowl",
+        name: "Lamb or Goat Rice Bowl (Choice of Spice Level)",
         price: 22,
         description:
           "choice lamb or goat stew, tomato, onion, cardamom, spices, rice, pita",
@@ -260,7 +269,7 @@ export const menuSections: MenuSection[] = [
         name: "Bacon Blu Burger",
         price: 17,
         description:
-          "brisket, chuck & short rib blend, bacon onion jam, blue cheese crumbles, bacon, mixed greens, brioche, fries",
+          "brisket, chuck & short rib blend, blue cheese crumbles, bacon, mixed greens, brioche, fries",
       },
       {
         name: "Toby Tacos",
@@ -273,7 +282,7 @@ export const menuSections: MenuSection[] = [
       {
         srLabel: "Burger substitutions",
         lines: [
-          "Substitute an Impossible Burger Patty! | Gluten Free Buns Available",
+          "Substitute a Veggie Burger Patty! | Gluten Free Buns Available",
         ],
         glutenFree: true,
       },
@@ -329,8 +338,11 @@ export const menuSections: MenuSection[] = [
       { name: "Rice", price: 6 },
       { name: "Fries", price: 5 },
       { name: "Truffle Parmesan Fries", price: 7 },
+      { name: "Macaroni Salad", price: 6 },
       { name: "Spinach", price: 7 },
       { name: "Broccoli", price: 7 },
+      { name: "Coleslaw", price: 6 },
+      { name: "Mixed Veggies", price: 6 },
     ],
   },
   {
@@ -350,6 +362,10 @@ export const menuSections: MenuSection[] = [
         label: "Glass Bottles",
         lines: ["Cane Sugar Coke | Jarritos Grapefruit Soda"],
       },
+      {
+        label: "Bottled Water",
+        lines: ["Evian Still | Sanpellegrino Sparkling"],
+      },
     ],
   },
 ];
@@ -363,6 +379,9 @@ export const menuGlutenFreeLegend = "Gluten Free";
  * menus in many jurisdictions, so it is published here too.
  */
 export const menuDisclaimers = [
+  // Printed as a continuation of the gluten-free legend above it, which is
+  // where it renders: directly beneath the crossed-wheat key.
+  "Other items can be modified to become gluten-free. Please ask your server or bartender.",
   "Please inform your server of any allergies.",
   "Consuming raw or undercooked meat, poultry, seafood, shellfish, or eggs may increase your risk of foodborne illness.",
 ];

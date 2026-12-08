@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 import {
   barSections,
   bottlesAndCans,
-  cocktailPrice,
   cocktails,
   draftBeer,
   draftBeerNote,
@@ -108,11 +107,7 @@ export default function BarMenuPage() {
 
       <div className="mx-auto max-w-5xl px-6">
         <div className="mt-16 space-y-16 md:space-y-20">
-          <BarSection
-            id="cocktails"
-            title="Cocktails"
-            priceNote={`${cocktailPrice}`}
-          >
+          <BarSection id="cocktails" title="Cocktails">
             <CocktailList cocktails={cocktails} />
           </BarSection>
 

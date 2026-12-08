@@ -11,17 +11,15 @@ function price(value: number): string {
 
 /**
  * Section shell, matching the food menu's headings so both halves read as one
- * document. `priceNote` renders the "| 15" the cocktail heading prints.
+ * document.
  */
 export function BarSection({
   id,
   title,
-  priceNote,
   children,
 }: {
   id: string;
   title: string;
-  priceNote?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -35,14 +33,6 @@ export function BarSection({
     >
       <h2 className="font-serif text-[1.75rem] font-normal uppercase tracking-[0.16em] text-gold md:text-[2rem]">
         {title}
-        {priceNote && (
-          <>
-            <span className="mx-3 text-cream/30" aria-hidden>
-              |
-            </span>
-            <span className="text-cream/90">{priceNote}</span>
-          </>
-        )}
       </h2>
       <div className="mt-9">{children}</div>
     </motion.section>
@@ -50,9 +40,9 @@ export function BarSection({
 }
 
 /**
- * Cocktails: name beside its glass illustration, ingredients beneath. The
- * price is printed once in the section heading, as on the menu, so it is not
- * repeated per drink.
+ * Cocktails: name beside its glass illustration, ingredients beneath, price
+ * on the right. The card prices each drink separately, so the price sits with
+ * the drink and leads with the same dotted rule the beer and wine lists use.
  */
 export function CocktailList({ cocktails }: { cocktails: Cocktail[] }) {
   return (
@@ -71,10 +61,19 @@ export function CocktailList({ cocktails }: { cocktails: Cocktail[] }) {
               type={drink.glassType}
               className="mt-0.5 text-cream/55"
             />
-            <div className="min-w-0">
-              <h3 className="font-sans text-[1.0625rem] font-semibold leading-snug tracking-[0.01em] text-cream md:text-lg">
-                {drink.name}
-              </h3>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-baseline gap-3">
+                <h3 className="min-w-0 font-sans text-[1.0625rem] font-semibold leading-snug tracking-[0.01em] text-cream md:text-lg">
+                  {drink.name}
+                </h3>
+                <span
+                  className="mb-1 min-w-4 flex-1 self-end border-b border-dotted border-cream/25"
+                  aria-hidden
+                />
+                <span className="shrink-0 font-sans text-[1.0625rem] tabular-nums text-cream/90 md:text-lg">
+                  {price(drink.price)}
+                </span>
+              </div>
               {drink.ingredients.map((line) => (
                 <p
                   key={line}
@@ -123,13 +122,14 @@ export function BeerList({ beers }: { beers: Beer[] }) {
             <span className="min-w-0 font-sans text-[1.0625rem] font-semibold leading-snug tracking-[0.01em] text-cream md:text-lg">
               {beer.name}
               {/*
-                Where the brewery is, in the same quiet type the wine regions
-                use, so the two halves of the bar menu read alike. Omitted for
-                the few the menu gives no town for.
+                Who brewed it and where, in the same quiet type the wine
+                regions use, so the two halves of the bar menu read alike.
+                Either may be missing: most beers lead with their brewery in
+                the name and so carry only a town, and a few carry neither.
               */}
-              {(beer.brewery ?? beer.location) && (
+              {(beer.brewery || beer.location) && (
                 <span className="block font-normal text-[0.8125rem] tracking-normal text-cream/50">
-                  {beer.brewery ?? beer.location}
+                  {[beer.brewery, beer.location].filter(Boolean).join(" · ")}
                 </span>
               )}
             </span>
