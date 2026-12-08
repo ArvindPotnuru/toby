@@ -60,6 +60,13 @@ export const siteConfig = {
   onlineOrderingEnabled: true,
   orderOnlineUrl:
     "https://order.toasttab.com/online/toby-grill-and-bar-275-new-jersey-10-suite-230",
+  /**
+   * GA4 measurement ID for the Google tag. Not a secret — it is served to
+   * every visitor in the page, so it sits here with the rest of the public
+   * site configuration rather than in an environment variable. Blank it to
+   * remove the tag from the whole site.
+   */
+  googleAnalyticsId: "G-3477PDZZKC",
   openGraphImage: "/images/toby-logo.png",
   social: {
     instagram: "https://www.instagram.com/tobygrillandbar/",

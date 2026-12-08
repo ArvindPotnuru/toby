@@ -4,6 +4,7 @@ import { SITE_LIVE, siteConfig } from "@/lib/seo-config";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 import MotionProvider from "@/components/MotionProvider";
 import { OrderOnlineSticky } from "@/components/OrderOnlineButton";
 import "./globals.css";
@@ -62,6 +63,7 @@ export default function RootLayout({
     <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
       <body className="antialiased bg-charcoal text-cream font-sans">
         <JsonLd />
+        <GoogleAnalytics />
         <MotionProvider>
           <Navbar />
           <main
