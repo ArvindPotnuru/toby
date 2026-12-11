@@ -11,6 +11,8 @@ import { HoursDetail } from "@/components/Hours";
 import { happyHourSchedule } from "@/data/happy-hour";
 import { lunchSpecial, lunchSpecialPrice } from "@/data/lunch-special";
 import RestaurantExterior from "@/components/RestaurantExterior";
+import RewardsAnnouncement from "@/components/RewardsAnnouncement";
+import HomeRewardsSection from "@/components/HomeRewardsSection";
 import { OrderOnlinePrompt } from "@/components/OrderOnlineButton";
 import { siteConfig } from "@/lib/seo-config";
 
@@ -61,6 +63,13 @@ export default function Home() {
   return (
     <>
       <Hero />
+
+      {/*
+        The rewards band sits directly under the hero: high on the page, in the
+        flow rather than pinned over the header, and switchable from the site
+        config.
+      */}
+      <RewardsAnnouncement />
 
       {/* Visit Toby Grill & Bar */}
       <motion.section
@@ -328,6 +337,13 @@ export default function Home() {
           </div>
         </div>
       </motion.section>
+
+      {/*
+        Toby Rewards — after the menu, happy hour and lunch promotions, so the
+        three reasons to come in are read before the reason to come back, and
+        before the page moves on to the practical details.
+      */}
+      <HomeRewardsSection />
 
       {/*
         Now Open — a dark photographic band that echoes the hero, so the page

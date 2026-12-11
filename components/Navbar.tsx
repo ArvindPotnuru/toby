@@ -6,10 +6,18 @@ import { useState, useEffect } from "react";
 import BrandLogo from "@/components/BrandLogo";
 import OrderOnlineButton from "@/components/OrderOnlineButton";
 import { siteConfig } from "@/lib/seo-config";
+import { trackRewardsEvent } from "@/lib/analytics";
 
+/**
+ * `feature` marks a link that carries a little more weight than its
+ * neighbours. The brand palette is black on white, so there is no accent
+ * colour to colour it with: prominence comes from full-strength ink and a
+ * heavier weight against the others' 80%, plus a small marker dot.
+ */
 const navLinks = [
   { href: "/about", label: "Chef Story" },
   { href: "/menu", label: "Menu" },
+  { href: "/rewards", label: "Rewards", feature: true },
   { href: "/events", label: "Events" },
   { href: "/careers", label: "Careers" },
   { href: "/contact", label: "Contact" },
@@ -59,18 +67,49 @@ export default function Navbar() {
           />
         </Link>
 
-        {/* Desktop navigation */}
-        <div className="hidden items-center gap-8 md:flex">
+        {/*
+          Desktop navigation.
+
+          Six links plus Order Online and View Menu need about 1080px at the
+          original gap-8. It used to switch on at md (768px), which left the
+          row crowded on tablets and small laptops even before Rewards joined
+          it, so it now switches at lg and takes the full gap back at xl.
+        */}
+        <div className="hidden items-center gap-5 lg:flex xl:gap-8">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={`font-sans text-xs uppercase tracking-[0.2em] transition-colors ${
+              aria-current={pathname === link.href ? "page" : undefined}
+              onClick={
+                link.feature
+                  ? () =>
+                      trackRewardsEvent(
+                        "rewards_learn_more_click",
+                        "navigation"
+                      )
+                  : undefined
+              }
+              className={`flex items-center gap-1.5 font-sans text-xs uppercase tracking-[0.2em] transition-colors ${
+                link.feature ? "font-semibold" : ""
+              } ${
                 overHero
-                  ? "text-white/85 hover:text-white"
-                  : "text-cream/80 hover:text-cream"
+                  ? link.feature
+                    ? "text-white hover:text-white"
+                    : "text-white/85 hover:text-white"
+                  : link.feature
+                    ? "text-cream hover:text-gold-light"
+                    : "text-cream/80 hover:text-cream"
               }`}
             >
+              {link.feature && (
+                <span
+                  aria-hidden
+                  className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                    overHero ? "bg-white" : "bg-gold"
+                  }`}
+                />
+              )}
               {link.label}
             </Link>
           ))}
@@ -96,7 +135,7 @@ export default function Navbar() {
           aria-expanded={isOpen}
           aria-controls="mobile-menu"
           aria-label={isOpen ? "Close menu" : "Open menu"}
-          className={`flex h-10 w-10 items-center justify-center md:hidden ${
+          className={`flex h-10 w-10 items-center justify-center lg:hidden ${
             overHero ? "text-white" : "text-cream"
           }`}
         >
@@ -135,16 +174,32 @@ export default function Navbar() {
       {isOpen && (
         <div
           id="mobile-menu"
-          className="border-t border-cream/10 bg-charcoal/98 backdrop-blur-sm md:hidden"
+          className="border-t border-cream/10 bg-charcoal/98 backdrop-blur-sm lg:hidden"
         >
           <div className="mx-auto flex max-w-6xl flex-col px-6 py-4">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                onClick={() => setIsOpen(false)}
-                className="border-b border-cream/10 py-4 font-sans text-sm uppercase tracking-[0.2em] text-cream/80 transition-colors hover:text-cream"
+                onClick={() => {
+                  setIsOpen(false);
+                  if (link.feature) {
+                    trackRewardsEvent("rewards_learn_more_click", "navigation");
+                  }
+                }}
+                aria-current={pathname === link.href ? "page" : undefined}
+                className={`flex items-center gap-2 border-b border-cream/10 py-4 font-sans text-sm uppercase tracking-[0.2em] transition-colors ${
+                  link.feature
+                    ? "font-semibold text-cream"
+                    : "text-cream/80 hover:text-cream"
+                }`}
               >
+                {link.feature && (
+                  <span
+                    aria-hidden
+                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-gold"
+                  />
+                )}
                 {link.label}
               </Link>
             ))}

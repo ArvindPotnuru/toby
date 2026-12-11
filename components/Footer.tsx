@@ -4,6 +4,11 @@ import BrandLogo from "@/components/BrandLogo";
 import { HoursCompact } from "@/components/Hours";
 import OrderOnlineButton from "@/components/OrderOnlineButton";
 import {
+  CheckRewardsLink,
+  JoinRewardsLink,
+} from "@/components/RewardsButtons";
+import { rewardsProgram } from "@/data/rewards";
+import {
   FacebookIcon,
   InstagramIcon,
   TikTokIcon,
@@ -91,14 +96,43 @@ export default function Footer() {
               </a>
             </div>
 
-            <p className="mt-6 text-sm">
-              <Link
-                href="/careers"
-                className="text-cream/80 underline transition-colors hover:text-gold-light"
-              >
-                Careers
-              </Link>
-            </p>
+            {/*
+              Rewards sits above Careers: /rewards for the programme itself,
+              then the two Toast links members actually came for.
+            */}
+            <nav aria-label="Rewards and careers" className="mt-6">
+              <ul className="list-none space-y-2 text-sm md:text-right">
+                <li>
+                  <Link
+                    href="/rewards"
+                    className="text-cream/80 underline underline-offset-4 transition-colors hover:text-gold-light"
+                  >
+                    {rewardsProgram.name}
+                  </Link>
+                </li>
+                <li>
+                  <JoinRewardsLink
+                    placement="footer"
+                    label="Join Rewards"
+                    className="text-cream/80"
+                  />
+                </li>
+                <li>
+                  <CheckRewardsLink
+                    placement="footer"
+                    className="text-cream/80"
+                  />
+                </li>
+                <li>
+                  <Link
+                    href="/careers"
+                    className="text-cream/80 underline underline-offset-4 transition-colors hover:text-gold-light"
+                  >
+                    Careers
+                  </Link>
+                </li>
+              </ul>
+            </nav>
           </div>
         </div>
 

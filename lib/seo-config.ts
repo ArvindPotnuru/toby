@@ -61,6 +61,23 @@ export const siteConfig = {
   orderOnlineUrl:
     "https://order.toasttab.com/online/toby-grill-and-bar-275-new-jersey-10-suite-230",
   /**
+   * Toast handles the loyalty programme end to end — registration, customer
+   * details, membership and reward tracking all live there. The site only
+   * links out; it holds no member data of its own and has no account system.
+   */
+  /**
+   * The compact rewards band beneath the home page hero. Set to false to take
+   * it down without editing the page; the /rewards page and every other
+   * rewards link stay in place.
+   */
+  rewardsAnnouncementEnabled: true,
+  rewards: {
+    signupUrl:
+      "https://www.toasttab.com/toby-grill-and-bar-275-new-jersey-10-suite-230/rewardsSignup",
+    lookupUrl:
+      "https://www.toasttab.com/toby-grill-and-bar-275-new-jersey-10-suite-230/rewardsLookup",
+  },
+  /**
    * GA4 measurement ID for the Google tag. Not a secret — it is served to
    * every visitor in the page, so it sits here with the rest of the public
    * site configuration rather than in an environment variable. Blank it to
